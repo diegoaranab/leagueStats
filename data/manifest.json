@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "loltee_scraper",
-    "generated_at_utc": "2026-12-18T18:29:22.191483+00:00"
+    "generated_at_utc": "2026-12-19T06:12:21.620184+00:00"
   },
   "supported": {
     "regions": [
@@ -44,11 +44,11 @@
       "window": "current",
       "path": "/data/na/iron/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:47:19.644149+00:00",
+      "generated_at_utc": "2026-12-19T05:30:45.933887+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 78
+      "champion_count": 79
     },
     {
       "mode": "solo",
@@ -57,11 +57,11 @@
       "window": "7d",
       "path": "/data/na/iron/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:47:50.198951+00:00",
+      "generated_at_utc": "2026-12-19T05:31:17.424472+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 85
+      "champion_count": 83
     },
     {
       "mode": "solo",
@@ -70,11 +70,11 @@
       "window": "14d",
       "path": "/data/na/iron/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:48:26.568031+00:00",
+      "generated_at_utc": "2026-12-19T05:31:53.633138+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 80
+      "champion_count": 74
     },
     {
       "mode": "solo",
@@ -83,7 +83,20 @@
       "window": "current",
       "path": "/data/na/bronze/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:49:06.620976+00:00",
+      "generated_at_utc": "2026-12-19T05:32:32.979444+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 91
+    },
+    {
+      "mode": "solo",
+      "region": "na",
+      "tier": "bronze",
+      "window": "7d",
+      "path": "/data/na/bronze/7d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:33:10.225605+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -93,23 +106,10 @@
       "mode": "solo",
       "region": "na",
       "tier": "bronze",
-      "window": "7d",
-      "path": "/data/na/bronze/7d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T17:49:43.693820+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 94
-    },
-    {
-      "mode": "solo",
-      "region": "na",
-      "tier": "bronze",
       "window": "14d",
       "path": "/data/na/bronze/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:50:25.061933+00:00",
+      "generated_at_utc": "2026-12-19T05:33:51.929902+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -122,11 +122,11 @@
       "window": "current",
       "path": "/data/na/silver/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:51:06.580665+00:00",
+      "generated_at_utc": "2026-12-19T05:34:32.893178+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 104
+      "champion_count": 111
     },
     {
       "mode": "solo",
@@ -135,11 +135,11 @@
       "window": "7d",
       "path": "/data/na/silver/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:51:46.916402+00:00",
+      "generated_at_utc": "2026-12-19T05:35:12.454442+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 103
+      "champion_count": 102
     },
     {
       "mode": "solo",
@@ -148,11 +148,11 @@
       "window": "14d",
       "path": "/data/na/silver/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:52:29.002444+00:00",
+      "generated_at_utc": "2026-12-19T05:35:54.082700+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 108
+      "champion_count": 102
     },
     {
       "mode": "solo",
@@ -161,7 +161,20 @@
       "window": "current",
       "path": "/data/na/gold/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:53:09.611073+00:00",
+      "generated_at_utc": "2026-12-19T05:36:34.862047+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 114
+    },
+    {
+      "mode": "solo",
+      "region": "na",
+      "tier": "gold",
+      "window": "7d",
+      "path": "/data/na/gold/7d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:37:15.078999+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -171,49 +184,10 @@
       "mode": "solo",
       "region": "na",
       "tier": "gold",
-      "window": "7d",
-      "path": "/data/na/gold/7d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T17:53:50.209559+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 115
-    },
-    {
-      "mode": "solo",
-      "region": "na",
-      "tier": "gold",
       "window": "14d",
       "path": "/data/na/gold/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:54:31.686511+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 120
-    },
-    {
-      "mode": "solo",
-      "region": "na",
-      "tier": "platinum",
-      "window": "current",
-      "path": "/data/na/platinum/current.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T17:55:12.411129+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 119
-    },
-    {
-      "mode": "solo",
-      "region": "na",
-      "tier": "platinum",
-      "window": "7d",
-      "path": "/data/na/platinum/7d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T17:55:52.319421+00:00",
+      "generated_at_utc": "2026-12-19T05:37:56.222236+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -223,14 +197,40 @@
       "mode": "solo",
       "region": "na",
       "tier": "platinum",
-      "window": "14d",
-      "path": "/data/na/platinum/14d.json",
+      "window": "current",
+      "path": "/data/na/platinum/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:56:33.549803+00:00",
+      "generated_at_utc": "2026-12-19T05:38:36.967119+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 118
+      "champion_count": 121
+    },
+    {
+      "mode": "solo",
+      "region": "na",
+      "tier": "platinum",
+      "window": "7d",
+      "path": "/data/na/platinum/7d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:39:16.310734+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 116
+    },
+    {
+      "mode": "solo",
+      "region": "na",
+      "tier": "platinum",
+      "window": "14d",
+      "path": "/data/na/platinum/14d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:39:57.716642+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 123
     },
     {
       "mode": "solo",
@@ -239,7 +239,7 @@
       "window": "current",
       "path": "/data/na/emerald/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:57:12.725411+00:00",
+      "generated_at_utc": "2026-12-19T05:40:36.400361+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -252,11 +252,11 @@
       "window": "7d",
       "path": "/data/na/emerald/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:57:50.574804+00:00",
+      "generated_at_utc": "2026-12-19T05:41:13.688911+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 115
+      "champion_count": 114
     },
     {
       "mode": "solo",
@@ -265,7 +265,7 @@
       "window": "14d",
       "path": "/data/na/emerald/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:58:31.231792+00:00",
+      "generated_at_utc": "2026-12-19T05:41:53.718079+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -278,11 +278,11 @@
       "window": "current",
       "path": "/data/na/diamond/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:59:08.196400+00:00",
+      "generated_at_utc": "2026-12-19T05:42:30.783278+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 122
+      "champion_count": 123
     },
     {
       "mode": "solo",
@@ -291,33 +291,7 @@
       "window": "7d",
       "path": "/data/na/diamond/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T17:59:42.993674+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 115
-    },
-    {
-      "mode": "solo",
-      "region": "na",
-      "tier": "diamond",
-      "window": "14d",
-      "path": "/data/na/diamond/14d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:00:22.157794+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 129
-    },
-    {
-      "mode": "solo",
-      "region": "na",
-      "tier": "master",
-      "window": "current",
-      "path": "/data/na/master/current.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:00:55.551565+00:00",
+      "generated_at_utc": "2026-12-19T05:43:05.345463+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -326,15 +300,41 @@
     {
       "mode": "solo",
       "region": "na",
+      "tier": "diamond",
+      "window": "14d",
+      "path": "/data/na/diamond/14d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:43:44.082217+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 128
+    },
+    {
+      "mode": "solo",
+      "region": "na",
+      "tier": "master",
+      "window": "current",
+      "path": "/data/na/master/current.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:44:18.094400+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 113
+    },
+    {
+      "mode": "solo",
+      "region": "na",
       "tier": "master",
       "window": "7d",
       "path": "/data/na/master/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:01:28.886433+00:00",
+      "generated_at_utc": "2026-12-19T05:44:50.935278+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 109
+      "champion_count": 108
     },
     {
       "mode": "solo",
@@ -343,11 +343,11 @@
       "window": "14d",
       "path": "/data/na/master/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:02:18.427938+00:00",
+      "generated_at_utc": "2026-12-19T05:45:27.586527+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 117
+      "champion_count": 118
     },
     {
       "mode": "solo",
@@ -356,11 +356,11 @@
       "window": "current",
       "path": "/data/lan/iron/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:02:46.760373+00:00",
+      "generated_at_utc": "2026-12-19T05:45:56.518672+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 86
+      "champion_count": 87
     },
     {
       "mode": "solo",
@@ -369,11 +369,11 @@
       "window": "7d",
       "path": "/data/lan/iron/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:03:13.951189+00:00",
+      "generated_at_utc": "2026-12-19T05:46:23.137377+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 70
+      "champion_count": 72
     },
     {
       "mode": "solo",
@@ -382,11 +382,11 @@
       "window": "14d",
       "path": "/data/lan/iron/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:03:44.544816+00:00",
+      "generated_at_utc": "2026-12-19T05:46:53.693026+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 84
+      "champion_count": 87
     },
     {
       "mode": "solo",
@@ -395,11 +395,11 @@
       "window": "current",
       "path": "/data/lan/bronze/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:04:17.932096+00:00",
+      "generated_at_utc": "2026-12-19T05:47:26.696595+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 92
+      "champion_count": 91
     },
     {
       "mode": "solo",
@@ -408,7 +408,7 @@
       "window": "7d",
       "path": "/data/lan/bronze/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:04:49.997626+00:00",
+      "generated_at_utc": "2026-12-19T05:47:59.073617+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -421,33 +421,7 @@
       "window": "14d",
       "path": "/data/lan/bronze/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:05:25.647808+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 89
-    },
-    {
-      "mode": "solo",
-      "region": "lan",
-      "tier": "silver",
-      "window": "current",
-      "path": "/data/lan/silver/current.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:06:00.705111+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 95
-    },
-    {
-      "mode": "solo",
-      "region": "lan",
-      "tier": "silver",
-      "window": "7d",
-      "path": "/data/lan/silver/7d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:06:34.177278+00:00",
+      "generated_at_utc": "2026-12-19T05:48:34.204577+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -457,10 +431,49 @@
       "mode": "solo",
       "region": "lan",
       "tier": "silver",
+      "window": "current",
+      "path": "/data/lan/silver/current.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:49:08.781265+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 93
+    },
+    {
+      "mode": "solo",
+      "region": "lan",
+      "tier": "silver",
+      "window": "7d",
+      "path": "/data/lan/silver/7d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:49:41.708687+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 91
+    },
+    {
+      "mode": "solo",
+      "region": "lan",
+      "tier": "silver",
       "window": "14d",
       "path": "/data/lan/silver/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:07:11.115634+00:00",
+      "generated_at_utc": "2026-12-19T05:50:18.916512+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 93
+    },
+    {
+      "mode": "solo",
+      "region": "lan",
+      "tier": "gold",
+      "window": "current",
+      "path": "/data/lan/gold/current.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:50:55.567613+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -470,27 +483,14 @@
       "mode": "solo",
       "region": "lan",
       "tier": "gold",
-      "window": "current",
-      "path": "/data/lan/gold/current.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:07:48.105382+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 95
-    },
-    {
-      "mode": "solo",
-      "region": "lan",
-      "tier": "gold",
       "window": "7d",
       "path": "/data/lan/gold/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:08:22.167933+00:00",
+      "generated_at_utc": "2026-12-19T05:51:29.323792+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 94
+      "champion_count": 97
     },
     {
       "mode": "solo",
@@ -499,7 +499,7 @@
       "window": "14d",
       "path": "/data/lan/gold/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:09:00.095732+00:00",
+      "generated_at_utc": "2026-12-19T05:52:06.609673+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -512,11 +512,11 @@
       "window": "current",
       "path": "/data/lan/platinum/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:09:36.497687+00:00",
+      "generated_at_utc": "2026-12-19T05:52:42.472638+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 109
+      "champion_count": 110
     },
     {
       "mode": "solo",
@@ -525,11 +525,11 @@
       "window": "7d",
       "path": "/data/lan/platinum/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:10:11.310497+00:00",
+      "generated_at_utc": "2026-12-19T05:53:16.848933+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 105
+      "champion_count": 100
     },
     {
       "mode": "solo",
@@ -538,7 +538,7 @@
       "window": "14d",
       "path": "/data/lan/platinum/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:10:48.998419+00:00",
+      "generated_at_utc": "2026-12-19T05:53:54.399607+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -551,7 +551,7 @@
       "window": "current",
       "path": "/data/lan/emerald/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:11:23.926595+00:00",
+      "generated_at_utc": "2026-12-19T05:54:28.780009+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -564,46 +564,7 @@
       "window": "7d",
       "path": "/data/lan/emerald/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:11:58.004223+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 95
-    },
-    {
-      "mode": "solo",
-      "region": "lan",
-      "tier": "emerald",
-      "window": "14d",
-      "path": "/data/lan/emerald/14d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:12:34.330890+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 105
-    },
-    {
-      "mode": "solo",
-      "region": "lan",
-      "tier": "diamond",
-      "window": "current",
-      "path": "/data/lan/diamond/current.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:13:06.343074+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 103
-    },
-    {
-      "mode": "solo",
-      "region": "lan",
-      "tier": "diamond",
-      "window": "7d",
-      "path": "/data/lan/diamond/7d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:13:36.945154+00:00",
+      "generated_at_utc": "2026-12-19T05:55:02.473983+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -612,15 +573,54 @@
     {
       "mode": "solo",
       "region": "lan",
+      "tier": "emerald",
+      "window": "14d",
+      "path": "/data/lan/emerald/14d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:55:38.373788+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 106
+    },
+    {
+      "mode": "solo",
+      "region": "lan",
+      "tier": "diamond",
+      "window": "current",
+      "path": "/data/lan/diamond/current.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:56:10.086551+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 104
+    },
+    {
+      "mode": "solo",
+      "region": "lan",
+      "tier": "diamond",
+      "window": "7d",
+      "path": "/data/lan/diamond/7d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T05:56:40.258095+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 95
+    },
+    {
+      "mode": "solo",
+      "region": "lan",
       "tier": "diamond",
       "window": "14d",
       "path": "/data/lan/diamond/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:14:11.005690+00:00",
+      "generated_at_utc": "2026-12-19T05:57:14.051564+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 109
+      "champion_count": 107
     },
     {
       "mode": "solo",
@@ -629,11 +629,11 @@
       "window": "current",
       "path": "/data/lan/master/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:14:41.535774+00:00",
+      "generated_at_utc": "2026-12-19T05:57:45.007137+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 95
+      "champion_count": 93
     },
     {
       "mode": "solo",
@@ -642,11 +642,11 @@
       "window": "7d",
       "path": "/data/lan/master/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:15:09.836747+00:00",
+      "generated_at_utc": "2026-12-19T05:58:13.689637+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 88
+      "champion_count": 90
     },
     {
       "mode": "solo",
@@ -655,11 +655,11 @@
       "window": "14d",
       "path": "/data/lan/master/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:15:41.783524+00:00",
+      "generated_at_utc": "2026-12-19T05:58:45.518280+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 96
+      "champion_count": 95
     },
     {
       "mode": "solo",
@@ -668,11 +668,11 @@
       "window": "current",
       "path": "/data/las/iron/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:16:11.038804+00:00",
+      "generated_at_utc": "2026-12-19T05:59:14.424473+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 83
+      "champion_count": 82
     },
     {
       "mode": "solo",
@@ -681,11 +681,11 @@
       "window": "7d",
       "path": "/data/las/iron/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:16:38.703454+00:00",
+      "generated_at_utc": "2026-12-19T05:59:42.504921+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 75
+      "champion_count": 79
     },
     {
       "mode": "solo",
@@ -694,11 +694,11 @@
       "window": "14d",
       "path": "/data/las/iron/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:17:09.145744+00:00",
+      "generated_at_utc": "2026-12-19T06:00:12.637195+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 80
+      "champion_count": 81
     },
     {
       "mode": "solo",
@@ -707,11 +707,11 @@
       "window": "current",
       "path": "/data/las/bronze/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:17:44.080396+00:00",
+      "generated_at_utc": "2026-12-19T06:00:47.120697+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 83
+      "champion_count": 84
     },
     {
       "mode": "solo",
@@ -720,11 +720,11 @@
       "window": "7d",
       "path": "/data/las/bronze/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:18:17.290173+00:00",
+      "generated_at_utc": "2026-12-19T06:01:19.452212+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 83
+      "champion_count": 82
     },
     {
       "mode": "solo",
@@ -733,11 +733,11 @@
       "window": "14d",
       "path": "/data/las/bronze/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:18:52.848046+00:00",
+      "generated_at_utc": "2026-12-19T06:01:54.745852+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 87
+      "champion_count": 83
     },
     {
       "mode": "solo",
@@ -746,11 +746,11 @@
       "window": "current",
       "path": "/data/las/silver/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:19:28.464822+00:00",
+      "generated_at_utc": "2026-12-19T06:02:30.791664+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 101
+      "champion_count": 102
     },
     {
       "mode": "solo",
@@ -759,11 +759,11 @@
       "window": "7d",
       "path": "/data/las/silver/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:20:02.723008+00:00",
+      "generated_at_utc": "2026-12-19T06:03:05.136096+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 93
+      "champion_count": 97
     },
     {
       "mode": "solo",
@@ -772,7 +772,20 @@
       "window": "14d",
       "path": "/data/las/silver/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:20:39.826235+00:00",
+      "generated_at_utc": "2026-12-19T06:03:41.701166+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 94
+    },
+    {
+      "mode": "solo",
+      "region": "las",
+      "tier": "gold",
+      "window": "current",
+      "path": "/data/las/gold/current.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T06:04:18.238216+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -782,10 +795,10 @@
       "mode": "solo",
       "region": "las",
       "tier": "gold",
-      "window": "current",
-      "path": "/data/las/gold/current.json",
+      "window": "7d",
+      "path": "/data/las/gold/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:21:16.828701+00:00",
+      "generated_at_utc": "2026-12-19T06:04:52.597391+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -795,27 +808,14 @@
       "mode": "solo",
       "region": "las",
       "tier": "gold",
-      "window": "7d",
-      "path": "/data/las/gold/7d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:21:51.640741+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 99
-    },
-    {
-      "mode": "solo",
-      "region": "las",
-      "tier": "gold",
       "window": "14d",
       "path": "/data/las/gold/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:22:30.095505+00:00",
+      "generated_at_utc": "2026-12-19T06:05:30.834667+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 102
+      "champion_count": 98
     },
     {
       "mode": "solo",
@@ -824,11 +824,11 @@
       "window": "current",
       "path": "/data/las/platinum/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:23:07.147915+00:00",
+      "generated_at_utc": "2026-12-19T06:06:07.369043+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 106
+      "champion_count": 104
     },
     {
       "mode": "solo",
@@ -837,11 +837,11 @@
       "window": "7d",
       "path": "/data/las/platinum/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:23:42.220515+00:00",
+      "generated_at_utc": "2026-12-19T06:06:42.146599+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 102
+      "champion_count": 104
     },
     {
       "mode": "solo",
@@ -850,7 +850,33 @@
       "window": "14d",
       "path": "/data/las/platinum/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:24:19.973795+00:00",
+      "generated_at_utc": "2026-12-19T06:07:19.652978+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 108
+    },
+    {
+      "mode": "solo",
+      "region": "las",
+      "tier": "emerald",
+      "window": "current",
+      "path": "/data/las/emerald/current.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T06:07:54.937410+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 111
+    },
+    {
+      "mode": "solo",
+      "region": "las",
+      "tier": "emerald",
+      "window": "7d",
+      "path": "/data/las/emerald/7d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T06:08:29.515327+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -860,75 +886,10 @@
       "mode": "solo",
       "region": "las",
       "tier": "emerald",
-      "window": "current",
-      "path": "/data/las/emerald/current.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:24:55.491545+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 110
-    },
-    {
-      "mode": "solo",
-      "region": "las",
-      "tier": "emerald",
-      "window": "7d",
-      "path": "/data/las/emerald/7d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:25:29.652651+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 106
-    },
-    {
-      "mode": "solo",
-      "region": "las",
-      "tier": "emerald",
       "window": "14d",
       "path": "/data/las/emerald/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:26:06.128980+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 111
-    },
-    {
-      "mode": "solo",
-      "region": "las",
-      "tier": "diamond",
-      "window": "current",
-      "path": "/data/las/diamond/current.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:26:37.983418+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 102
-    },
-    {
-      "mode": "solo",
-      "region": "las",
-      "tier": "diamond",
-      "window": "7d",
-      "path": "/data/las/diamond/7d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:27:08.545310+00:00",
-      "is_partial": false,
-      "failed_lanes": [],
-      "warnings": [],
-      "champion_count": 95
-    },
-    {
-      "mode": "solo",
-      "region": "las",
-      "tier": "diamond",
-      "window": "14d",
-      "path": "/data/las/diamond/14d.json",
-      "status": "ok",
-      "generated_at_utc": "2026-12-18T18:27:43.583088+00:00",
+      "generated_at_utc": "2026-12-19T06:09:06.117356+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -937,11 +898,50 @@
     {
       "mode": "solo",
       "region": "las",
+      "tier": "diamond",
+      "window": "current",
+      "path": "/data/las/diamond/current.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T06:09:37.665350+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 107
+    },
+    {
+      "mode": "solo",
+      "region": "las",
+      "tier": "diamond",
+      "window": "7d",
+      "path": "/data/las/diamond/7d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T06:10:08.656415+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 97
+    },
+    {
+      "mode": "solo",
+      "region": "las",
+      "tier": "diamond",
+      "window": "14d",
+      "path": "/data/las/diamond/14d.json",
+      "status": "ok",
+      "generated_at_utc": "2026-12-19T06:10:43.086999+00:00",
+      "is_partial": false,
+      "failed_lanes": [],
+      "warnings": [],
+      "champion_count": 110
+    },
+    {
+      "mode": "solo",
+      "region": "las",
       "tier": "master",
       "window": "current",
       "path": "/data/las/master/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:28:15.126273+00:00",
+      "generated_at_utc": "2026-12-19T06:11:14.939572+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
@@ -954,11 +954,11 @@
       "window": "7d",
       "path": "/data/las/master/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:28:45.215797+00:00",
+      "generated_at_utc": "2026-12-19T06:11:45.000413+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 87
+      "champion_count": 93
     },
     {
       "mode": "solo",
@@ -967,11 +967,11 @@
       "window": "14d",
       "path": "/data/las/master/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-18T18:29:17.930331+00:00",
+      "generated_at_utc": "2026-12-19T06:12:17.231179+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 98
+      "champion_count": 100
     },
     {
       "mode": "teamplay",
@@ -980,7 +980,7 @@
       "window": "current",
       "path": "/data/teamplay/na/iron/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:21.984954+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.470347+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -995,13 +995,13 @@
       "window": "7d",
       "path": "/data/teamplay/na/iron/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:21.987560+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.472411+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 35
+      "champion_count": 34
     },
     {
       "mode": "teamplay",
@@ -1010,7 +1010,37 @@
       "window": "14d",
       "path": "/data/teamplay/na/iron/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:21.989964+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.474172+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 32
+    },
+    {
+      "mode": "teamplay",
+      "region": "na",
+      "tier": "bronze",
+      "window": "current",
+      "path": "/data/teamplay/na/bronze/current.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.475825+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 36
+    },
+    {
+      "mode": "teamplay",
+      "region": "na",
+      "tier": "bronze",
+      "window": "7d",
+      "path": "/data/teamplay/na/bronze/7d.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.477700+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1022,46 +1052,16 @@
       "mode": "teamplay",
       "region": "na",
       "tier": "bronze",
-      "window": "current",
-      "path": "/data/teamplay/na/bronze/current.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:21.992305+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 37
-    },
-    {
-      "mode": "teamplay",
-      "region": "na",
-      "tier": "bronze",
-      "window": "7d",
-      "path": "/data/teamplay/na/bronze/7d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:21.994845+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 37
-    },
-    {
-      "mode": "teamplay",
-      "region": "na",
-      "tier": "bronze",
       "window": "14d",
       "path": "/data/teamplay/na/bronze/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:21.997354+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.479469+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 39
+      "champion_count": 34
     },
     {
       "mode": "teamplay",
@@ -1070,7 +1070,22 @@
       "window": "current",
       "path": "/data/teamplay/na/silver/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:21.999927+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.481268+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 43
+    },
+    {
+      "mode": "teamplay",
+      "region": "na",
+      "tier": "silver",
+      "window": "7d",
+      "path": "/data/teamplay/na/silver/7d.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.483464+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1082,31 +1097,16 @@
       "mode": "teamplay",
       "region": "na",
       "tier": "silver",
-      "window": "7d",
-      "path": "/data/teamplay/na/silver/7d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.002594+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 41
-    },
-    {
-      "mode": "teamplay",
-      "region": "na",
-      "tier": "silver",
       "window": "14d",
       "path": "/data/teamplay/na/silver/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.005414+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.485455+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 39
+      "champion_count": 35
     },
     {
       "mode": "teamplay",
@@ -1115,7 +1115,7 @@
       "window": "current",
       "path": "/data/teamplay/na/gold/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.008191+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.487365+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1130,7 +1130,52 @@
       "window": "7d",
       "path": "/data/teamplay/na/gold/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.011286+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.489658+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 40
+    },
+    {
+      "mode": "teamplay",
+      "region": "na",
+      "tier": "gold",
+      "window": "14d",
+      "path": "/data/teamplay/na/gold/14d.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.491741+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 43
+    },
+    {
+      "mode": "teamplay",
+      "region": "na",
+      "tier": "platinum",
+      "window": "current",
+      "path": "/data/teamplay/na/platinum/current.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.493951+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 45
+    },
+    {
+      "mode": "teamplay",
+      "region": "na",
+      "tier": "platinum",
+      "window": "7d",
+      "path": "/data/teamplay/na/platinum/7d.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.496229+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1141,62 +1186,17 @@
     {
       "mode": "teamplay",
       "region": "na",
-      "tier": "gold",
-      "window": "14d",
-      "path": "/data/teamplay/na/gold/14d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.014293+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 47
-    },
-    {
-      "mode": "teamplay",
-      "region": "na",
-      "tier": "platinum",
-      "window": "current",
-      "path": "/data/teamplay/na/platinum/current.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.017420+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 46
-    },
-    {
-      "mode": "teamplay",
-      "region": "na",
-      "tier": "platinum",
-      "window": "7d",
-      "path": "/data/teamplay/na/platinum/7d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.020572+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 46
-    },
-    {
-      "mode": "teamplay",
-      "region": "na",
       "tier": "platinum",
       "window": "14d",
       "path": "/data/teamplay/na/platinum/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.023642+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.498466+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 48
+      "champion_count": 50
     },
     {
       "mode": "teamplay",
@@ -1205,13 +1205,13 @@
       "window": "current",
       "path": "/data/teamplay/na/emerald/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.026796+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.500895+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 57
+      "champion_count": 54
     },
     {
       "mode": "teamplay",
@@ -1220,13 +1220,13 @@
       "window": "7d",
       "path": "/data/teamplay/na/emerald/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.030282+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.503413+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 53
+      "champion_count": 49
     },
     {
       "mode": "teamplay",
@@ -1235,7 +1235,7 @@
       "window": "14d",
       "path": "/data/teamplay/na/emerald/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.033721+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.505774+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1250,13 +1250,13 @@
       "window": "current",
       "path": "/data/teamplay/na/diamond/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.037235+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.508276+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 55
+      "champion_count": 53
     },
     {
       "mode": "teamplay",
@@ -1265,13 +1265,13 @@
       "window": "7d",
       "path": "/data/teamplay/na/diamond/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.040735+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.510751+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 55
+      "champion_count": 52
     },
     {
       "mode": "teamplay",
@@ -1280,7 +1280,7 @@
       "window": "14d",
       "path": "/data/teamplay/na/diamond/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.044226+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.513220+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1295,7 +1295,7 @@
       "window": "current",
       "path": "/data/teamplay/na/master/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.047788+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.515858+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1310,7 +1310,22 @@
       "window": "7d",
       "path": "/data/teamplay/na/master/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.051029+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.518230+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 51
+    },
+    {
+      "mode": "teamplay",
+      "region": "na",
+      "tier": "master",
+      "window": "14d",
+      "path": "/data/teamplay/na/master/14d.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.520582+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1320,27 +1335,12 @@
     },
     {
       "mode": "teamplay",
-      "region": "na",
-      "tier": "master",
-      "window": "14d",
-      "path": "/data/teamplay/na/master/14d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.054305+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 52
-    },
-    {
-      "mode": "teamplay",
       "region": "lan",
       "tier": "iron",
       "window": "current",
       "path": "/data/teamplay/lan/iron/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.057467+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.522973+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1355,13 +1355,13 @@
       "window": "7d",
       "path": "/data/teamplay/lan/iron/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.060165+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.525032+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 36
+      "champion_count": 38
     },
     {
       "mode": "teamplay",
@@ -1370,37 +1370,7 @@
       "window": "14d",
       "path": "/data/teamplay/lan/iron/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.062469+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 41
-    },
-    {
-      "mode": "teamplay",
-      "region": "lan",
-      "tier": "bronze",
-      "window": "current",
-      "path": "/data/teamplay/lan/bronze/current.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.065077+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 42
-    },
-    {
-      "mode": "teamplay",
-      "region": "lan",
-      "tier": "bronze",
-      "window": "7d",
-      "path": "/data/teamplay/lan/bronze/7d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.067825+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.526832+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1412,25 +1382,40 @@
       "mode": "teamplay",
       "region": "lan",
       "tier": "bronze",
-      "window": "14d",
-      "path": "/data/teamplay/lan/bronze/14d.json",
+      "window": "current",
+      "path": "/data/teamplay/lan/bronze/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.070577+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.528834+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 40
+      "champion_count": 43
     },
     {
       "mode": "teamplay",
       "region": "lan",
-      "tier": "silver",
-      "window": "current",
-      "path": "/data/teamplay/lan/silver/current.json",
+      "tier": "bronze",
+      "window": "7d",
+      "path": "/data/teamplay/lan/bronze/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.073218+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.530859+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 42
+    },
+    {
+      "mode": "teamplay",
+      "region": "lan",
+      "tier": "bronze",
+      "window": "14d",
+      "path": "/data/teamplay/lan/bronze/14d.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.532829+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1442,10 +1427,10 @@
       "mode": "teamplay",
       "region": "lan",
       "tier": "silver",
-      "window": "7d",
-      "path": "/data/teamplay/lan/silver/7d.json",
+      "window": "current",
+      "path": "/data/teamplay/lan/silver/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.075848+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.534667+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1457,16 +1442,31 @@
       "mode": "teamplay",
       "region": "lan",
       "tier": "silver",
-      "window": "14d",
-      "path": "/data/teamplay/lan/silver/14d.json",
+      "window": "7d",
+      "path": "/data/teamplay/lan/silver/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.078274+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.536590+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 40
+      "champion_count": 36
+    },
+    {
+      "mode": "teamplay",
+      "region": "lan",
+      "tier": "silver",
+      "window": "14d",
+      "path": "/data/teamplay/lan/silver/14d.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.538418+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 36
     },
     {
       "mode": "teamplay",
@@ -1475,13 +1475,13 @@
       "window": "current",
       "path": "/data/teamplay/lan/gold/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.080920+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.540237+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 39
+      "champion_count": 37
     },
     {
       "mode": "teamplay",
@@ -1490,7 +1490,7 @@
       "window": "7d",
       "path": "/data/teamplay/lan/gold/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.083553+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.542155+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1505,13 +1505,13 @@
       "window": "14d",
       "path": "/data/teamplay/lan/gold/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.086276+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.544177+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 34
+      "champion_count": 33
     },
     {
       "mode": "teamplay",
@@ -1520,13 +1520,13 @@
       "window": "current",
       "path": "/data/teamplay/lan/platinum/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.088781+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.545999+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 47
+      "champion_count": 49
     },
     {
       "mode": "teamplay",
@@ -1535,13 +1535,13 @@
       "window": "7d",
       "path": "/data/teamplay/lan/platinum/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.091825+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.548265+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 50
+      "champion_count": 45
     },
     {
       "mode": "teamplay",
@@ -1550,13 +1550,13 @@
       "window": "14d",
       "path": "/data/teamplay/lan/platinum/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.094912+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.550414+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 46
+      "champion_count": 43
     },
     {
       "mode": "teamplay",
@@ -1565,7 +1565,7 @@
       "window": "current",
       "path": "/data/teamplay/lan/emerald/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.097853+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.552511+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1580,7 +1580,7 @@
       "window": "7d",
       "path": "/data/teamplay/lan/emerald/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.100650+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.554574+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1595,13 +1595,13 @@
       "window": "14d",
       "path": "/data/teamplay/lan/emerald/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.103428+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.556596+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 49
+      "champion_count": 48
     },
     {
       "mode": "teamplay",
@@ -1610,22 +1610,7 @@
       "window": "current",
       "path": "/data/teamplay/lan/diamond/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.106600+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 47
-    },
-    {
-      "mode": "teamplay",
-      "region": "lan",
-      "tier": "diamond",
-      "window": "7d",
-      "path": "/data/teamplay/lan/diamond/7d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.109622+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.558932+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1637,10 +1622,25 @@
       "mode": "teamplay",
       "region": "lan",
       "tier": "diamond",
+      "window": "7d",
+      "path": "/data/teamplay/lan/diamond/7d.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.561153+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 45
+    },
+    {
+      "mode": "teamplay",
+      "region": "lan",
+      "tier": "diamond",
       "window": "14d",
       "path": "/data/teamplay/lan/diamond/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.112613+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.563269+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1655,13 +1655,13 @@
       "window": "current",
       "path": "/data/teamplay/lan/master/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.115656+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.565525+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 50
+      "champion_count": 47
     },
     {
       "mode": "teamplay",
@@ -1670,22 +1670,7 @@
       "window": "7d",
       "path": "/data/teamplay/lan/master/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.118621+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 50
-    },
-    {
-      "mode": "teamplay",
-      "region": "lan",
-      "tier": "master",
-      "window": "14d",
-      "path": "/data/teamplay/lan/master/14d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.121600+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.567658+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1695,18 +1680,33 @@
     },
     {
       "mode": "teamplay",
-      "region": "las",
-      "tier": "iron",
-      "window": "current",
-      "path": "/data/teamplay/las/iron/current.json",
+      "region": "lan",
+      "tier": "master",
+      "window": "14d",
+      "path": "/data/teamplay/lan/master/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.124398+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.569734+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 39
+      "champion_count": 43
+    },
+    {
+      "mode": "teamplay",
+      "region": "las",
+      "tier": "iron",
+      "window": "current",
+      "path": "/data/teamplay/las/iron/current.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.571717+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 36
     },
     {
       "mode": "teamplay",
@@ -1715,7 +1715,7 @@
       "window": "7d",
       "path": "/data/teamplay/las/iron/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.126907+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.573523+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1730,13 +1730,13 @@
       "window": "14d",
       "path": "/data/teamplay/las/iron/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.129231+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.575255+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 40
+      "champion_count": 38
     },
     {
       "mode": "teamplay",
@@ -1745,7 +1745,7 @@
       "window": "current",
       "path": "/data/teamplay/las/bronze/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.131711+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.577040+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1760,7 +1760,7 @@
       "window": "7d",
       "path": "/data/teamplay/las/bronze/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.134265+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.578929+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1775,13 +1775,13 @@
       "window": "14d",
       "path": "/data/teamplay/las/bronze/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.136722+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.580693+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 37
+      "champion_count": 35
     },
     {
       "mode": "teamplay",
@@ -1790,13 +1790,13 @@
       "window": "current",
       "path": "/data/teamplay/las/silver/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.139231+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.582580+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 39
+      "champion_count": 38
     },
     {
       "mode": "teamplay",
@@ -1805,22 +1805,7 @@
       "window": "7d",
       "path": "/data/teamplay/las/silver/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.141889+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 37
-    },
-    {
-      "mode": "teamplay",
-      "region": "las",
-      "tier": "silver",
-      "window": "14d",
-      "path": "/data/teamplay/las/silver/14d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.144445+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.584577+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1831,11 +1816,26 @@
     {
       "mode": "teamplay",
       "region": "las",
+      "tier": "silver",
+      "window": "14d",
+      "path": "/data/teamplay/las/silver/14d.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.586429+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 35
+    },
+    {
+      "mode": "teamplay",
+      "region": "las",
       "tier": "gold",
       "window": "current",
       "path": "/data/teamplay/las/gold/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.146969+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.588211+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -1850,13 +1850,13 @@
       "window": "7d",
       "path": "/data/teamplay/las/gold/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.149452+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.590020+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 40
+      "champion_count": 37
     },
     {
       "mode": "teamplay",
@@ -1865,13 +1865,13 @@
       "window": "14d",
       "path": "/data/teamplay/las/gold/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.152158+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.591915+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 42
+      "champion_count": 38
     },
     {
       "mode": "teamplay",
@@ -1880,13 +1880,13 @@
       "window": "current",
       "path": "/data/teamplay/las/platinum/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.154971+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.593856+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 45
+      "champion_count": 43
     },
     {
       "mode": "teamplay",
@@ -1895,13 +1895,13 @@
       "window": "7d",
       "path": "/data/teamplay/las/platinum/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.157932+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.595949+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 46
+      "champion_count": 44
     },
     {
       "mode": "teamplay",
@@ -1910,13 +1910,13 @@
       "window": "14d",
       "path": "/data/teamplay/las/platinum/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.160881+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.598062+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 42
+      "champion_count": 44
     },
     {
       "mode": "teamplay",
@@ -1925,13 +1925,13 @@
       "window": "current",
       "path": "/data/teamplay/las/emerald/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.163717+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.600218+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 51
+      "champion_count": 49
     },
     {
       "mode": "teamplay",
@@ -1940,13 +1940,13 @@
       "window": "7d",
       "path": "/data/teamplay/las/emerald/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.166917+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.602518+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 49
+      "champion_count": 48
     },
     {
       "mode": "teamplay",
@@ -1955,13 +1955,13 @@
       "window": "14d",
       "path": "/data/teamplay/las/emerald/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.170099+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.604757+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 49
+      "champion_count": 47
     },
     {
       "mode": "teamplay",
@@ -1970,13 +1970,13 @@
       "window": "current",
       "path": "/data/teamplay/las/diamond/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.173241+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.606998+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 53
+      "champion_count": 54
     },
     {
       "mode": "teamplay",
@@ -1985,7 +1985,7 @@
       "window": "7d",
       "path": "/data/teamplay/las/diamond/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.176395+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.609389+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -2000,13 +2000,13 @@
       "window": "14d",
       "path": "/data/teamplay/las/diamond/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.179353+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.611633+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 58
+      "champion_count": 54
     },
     {
       "mode": "teamplay",
@@ -2015,22 +2015,7 @@
       "window": "current",
       "path": "/data/teamplay/las/master/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.182699+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 49
-    },
-    {
-      "mode": "teamplay",
-      "region": "las",
-      "tier": "master",
-      "window": "7d",
-      "path": "/data/teamplay/las/master/7d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.185645+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.614039+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
@@ -2042,16 +2027,31 @@
       "mode": "teamplay",
       "region": "las",
       "tier": "master",
-      "window": "14d",
-      "path": "/data/teamplay/las/master/14d.json",
+      "window": "7d",
+      "path": "/data/teamplay/las/master/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-18T18:29:22.188478+00:00",
+      "generated_at_utc": "2026-12-19T06:12:21.616093+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 47
+      "champion_count": 39
+    },
+    {
+      "mode": "teamplay",
+      "region": "las",
+      "tier": "master",
+      "window": "14d",
+      "path": "/data/teamplay/las/master/14d.json",
+      "status": "partial",
+      "generated_at_utc": "2026-12-19T06:12:21.617992+00:00",
+      "is_partial": true,
+      "failed_lanes": [],
+      "warnings": [
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "champion_count": 44
     }
   ]
 }
