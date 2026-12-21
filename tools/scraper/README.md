@@ -38,7 +38,7 @@ metadata and deterministic ordering. No full scrape is needed to test this featu
 
 ## Oracle CSV reliability validation
 
-`loltee-oracle-download` retrieves the official 2026 CSV using authenticated
+`loltee-oracle-download` retrieves the configured official CSV using authenticated
 Google Drive API access. On failure it uses a validated, checksum-verified cache
 whose original download is no older than the configured limit (48 hours in
 production); otherwise it fails. Install with `pip install -e tools/scraper`.
@@ -51,3 +51,31 @@ cache eligibility; latest-match age is observational and does not gate productio
 The isolated GitHub workflow `oracle-download-validation.yml` exposes this
 validation only through `workflow_dispatch` and does not generate or publish
 application data.
+
+### Oracle season change
+
+`src/loltee_scraper/oracle_season.py` selects the active year explicitly.
+The diagnostic and both data workflows use that selection. The CSV path,
+cache file and cache key prefix derive from the year. The 2026 cache stays
+compatible. A new year starts with a separate cache.
+
+1. Confirm the new file ID against the official Oracle's Elixir publication.
+   In a separate candidate branch, add it to `DRIVE_FILES` and set
+   `ACTIVE_SEASON` to that year. Update the default and missing-year tests
+   for the reviewed change. Keep the previous mapping for rollback.
+2. Run the scraper tests and **Validate Authenticated Oracle Download**
+   on the candidate commit. Verify the ID, MD5, size, SHA-256, valid rows,
+   games, and last match. A fresh download can contain old games. Keep the
+   minimum size, record ratio, year and date checks unchanged.
+3. Run **Validate Data Generation** on that same branch. Require a live
+   authenticated result for cutover evidence. Check the filtered Teamplay
+   games, actual patches, warnings and nonempty rankings in the preview.
+   The production validator must accept all 72 Solo and 72 Teamplay files.
+   No eligible games or missing datasets block cutover. With fewer than three
+   patches or incomplete rows, document the coverage and obtain acceptance
+   before switching. Otherwise wait for more data.
+4. Keep production on its validated season until the separate activation PR
+   passes review and CI. After merge verify automatic Pages, the deployed
+   manifest, Oracle timestamps and coverage. To roll back, revert the activation
+   through a reviewed PR and recheck the previous source and Pages. Never copy
+   a cache between years or extend the 48-hour limit.

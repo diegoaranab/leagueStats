@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Callable, Sequence
 
 from loltee_scraper.oracle_drive_api import download_authenticated
+from loltee_scraper.oracle_season import ACTIVE_SEASON
 
 
 REQUIRED_COLUMNS = frozenset(
@@ -178,7 +179,7 @@ def validate_oracle_csv(
     path: Path,
     *,
     not_after: datetime | None = None,
-    expected_year: int = 2026,
+    expected_year: int = ACTIVE_SEASON.year,
     min_bytes: int = 1_000_000,
     max_bytes: int = 1_000_000_000,
     min_records: int = 12,
@@ -273,7 +274,7 @@ def validate_oracle_csv(
     required_valid = max(min_records, math.ceil(row_count * min_valid_ratio))
     if valid_record_count < required_valid:
         raise CsvValidationError(
-            "CSV does not contain enough valid 2026 Oracle records "
+            f"CSV does not contain enough valid {expected_year} Oracle records "
             f"({valid_record_count}/{row_count}; required {required_valid})"
         )
     if not games or last_match is None:
@@ -296,7 +297,7 @@ class OracleDownloader:
         attempts: int = 3,
         backoff_seconds: float = 2.0,
         timeout_seconds: float = 180.0,
-        expected_year: int = 2026,
+        expected_year: int = ACTIVE_SEASON.year,
         min_bytes: int = 1_000_000,
         max_bytes: int = 1_000_000_000,
         min_records: int = 12,
@@ -591,7 +592,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--output", required=True, type=Path)
     parser.add_argument("--metadata", required=True, type=Path)
     parser.add_argument("--cache", type=Path)
-    parser.add_argument("--expected-year", type=int, default=2026)
+    parser.add_argument("--expected-year", type=int, default=ACTIVE_SEASON.year)
     parser.add_argument("--attempts", type=int, default=3)
     parser.add_argument("--backoff-seconds", type=float, default=2.0)
     parser.add_argument("--timeout-seconds", type=float, default=180.0)
@@ -612,6 +613,11 @@ def build_parser() -> argparse.ArgumentParser:
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.require_production_current and (
+        args.expected_year != ACTIVE_SEASON.year or args.file_id != ACTIVE_SEASON.file_id
+    ):
+        print("Oracle source does not match the active season", file=sys.stderr)
+        return 1
     downloader = OracleDownloader(
         attempts=args.attempts,
         backoff_seconds=args.backoff_seconds,

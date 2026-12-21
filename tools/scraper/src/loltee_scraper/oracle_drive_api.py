@@ -13,10 +13,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Sequence
 
+from loltee_scraper.oracle_season import ACTIVE_SEASON
 
-FILE_ID = "1hnpbrUpBMS1TZI7IovfpKeZfWJH1Aptm"
 TOKEN_URL = "https://oauth2.googleapis.com/token"
-FILE_URL = f"https://www.googleapis.com/drive/v3/files/{FILE_ID}"
 MAX_BYTES = 1_000_000_000
 
 
@@ -128,9 +127,11 @@ def run_diagnostic(metadata_path: Path, *, max_bytes: int = MAX_BYTES, timeout: 
     try:
         with tempfile.TemporaryDirectory(prefix="oracle-drive-") as directory:
             path = Path(directory) / "download.csv"
-            safe = download_authenticated(FILE_ID, path, max_bytes=max_bytes, timeout=timeout)
+            safe = download_authenticated(
+                ACTIVE_SEASON.file_id, path, max_bytes=max_bytes, timeout=timeout
+            )
             now = datetime.now(timezone.utc)
-            report = validate_oracle_csv(path, not_after=now, expected_year=2026)
+            report = validate_oracle_csv(path, not_after=now, expected_year=ACTIVE_SEASON.year)
             result = {"state": "VALIDATED", "source": "google-drive-api-oauth", **safe,
                       "downloaded_at": now.isoformat().replace("+00:00", "Z"),
                       "sha256": report.sha256, "row_count": report.row_count,

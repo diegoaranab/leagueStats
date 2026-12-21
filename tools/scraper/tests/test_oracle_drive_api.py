@@ -16,6 +16,7 @@ import loltee_scraper
 loltee_scraper.__path__.insert(0, str(SOURCE_ROOT / "loltee_scraper"))
 
 from loltee_scraper import oracle_drive_api as drive
+from loltee_scraper.oracle_season import DRIVE_FILES, resolve_season
 from test_oracle_download import write_csv, NOW
 
 CREDS = {"GOOGLE_DRIVE_CLIENT_ID": "synthetic-client-id", "GOOGLE_DRIVE_CLIENT_SECRET": "synthetic-client-secret", "GOOGLE_DRIVE_REFRESH_TOKEN": "synthetic-refresh-token"}
@@ -30,6 +31,9 @@ class Response(io.BytesIO):
 
 class OracleDriveTests(unittest.TestCase):
     def setUp(self):
+        season = patch.object(drive, "ACTIVE_SEASON", resolve_season(2026))
+        season.start()
+        self.addCleanup(season.stop)
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
@@ -37,7 +41,7 @@ class OracleDriveTests(unittest.TestCase):
         write_csv(csv_path, match_at=NOW.replace(month=1, day=1))
         lines = csv_path.read_bytes().splitlines(keepends=True)
         self.csv = lines[0] + b"".join(lines[1:] * 500)
-        self.metadata = {"id": drive.FILE_ID, "name": "oracle.csv", "mimeType": "text/csv", "size": str(len(self.csv)), "md5Checksum": hashlib.md5(self.csv, usedforsecurity=False).hexdigest(), "modifiedTime": "2026-10-14T12:00:00Z", "version": "1"}
+        self.metadata = {"id": drive.ACTIVE_SEASON.file_id, "name": "oracle.csv", "mimeType": "text/csv", "size": str(len(self.csv)), "md5Checksum": hashlib.md5(self.csv, usedforsecurity=False).hexdigest(), "modifiedTime": "2026-10-14T12:00:00Z", "version": "1"}
         self.output = self.root / "metadata.json"
         self.env = patch.dict("os.environ", CREDS)
         self.env.start()
@@ -52,6 +56,22 @@ class OracleDriveTests(unittest.TestCase):
             result = drive.run_diagnostic(self.output, max_bytes=max_bytes)
             return result, opener.open.call_args_list
 
+    def test_candidate_season_checks_both_drive_identity_and_csv_year(self):
+        with patch.dict(DRIVE_FILES, {2027: "synthetic-2027"}):
+            candidate = resolve_season(2027)
+        data = self.csv.replace(b"2026", b"2027")
+        metadata = {**self.metadata, "id": candidate.file_id,
+                    "md5Checksum": hashlib.md5(data, usedforsecurity=False).hexdigest()}
+        with patch.object(drive, "ACTIVE_SEASON", candidate), patch.object(drive, "datetime") as clock:
+            clock.now.return_value = NOW.replace(year=2027)
+            result, calls = self.execute(metadata=metadata, data=data)
+            self.assertEqual(result["file_id"], candidate.file_id)
+            self.assertTrue(all(candidate.file_id in call.args[0].full_url for call in calls[1:]))
+            self.assertTrue(result["last_match_at"].startswith("2027-"))
+            with self.assertRaises(drive.DiagnosticError):
+                self.execute(metadata={**self.metadata, "id": candidate.file_id})
+            self.assertFalse(self.output.exists())
+
     def test_success_streams_and_validates_with_authenticated_requests(self):
         result, calls = self.execute()
         self.assertEqual(len(calls), 3)
@@ -60,7 +80,7 @@ class OracleDriveTests(unittest.TestCase):
         self.assertIn(b"grant_type=refresh_token", token_request.data)
         for call in calls[1:]:
             self.assertEqual(call.args[0].get_header("Authorization"), "Bearer " + ACCESS)
-            self.assertIn(drive.FILE_ID, call.args[0].full_url)
+            self.assertIn(drive.ACTIVE_SEASON.file_id, call.args[0].full_url)
         self.assertIn("alt=media", calls[2].args[0].full_url)
         self.assertTrue(result["md5_verified"])
         self.assertEqual(result["local_size"], len(self.csv))
@@ -115,20 +135,20 @@ class OracleDriveTests(unittest.TestCase):
 
     def test_production_resolver_runs_authenticated_integrity_and_csv_validation(self):
         from loltee_scraper.oracle_download import OracleDownloader, DownloadState
-        downloader = OracleDownloader(attempts=1, min_bytes=1, cache_max_age_hours=48, now=lambda: NOW)
+        downloader = OracleDownloader(attempts=1, expected_year=2026, min_bytes=1, cache_max_age_hours=48, now=lambda: NOW)
         output, cache, meta = (self.root / name for name in ("output.csv", "cache.csv", "result.json"))
         def run(metadata, data):
             responses = [Response(json.dumps({"access_token": ACCESS, "token_type": "Bearer"}).encode()),
                          Response(json.dumps(metadata).encode()), Response(data)]
             with patch("urllib.request.build_opener") as build:
                 build.return_value.open.side_effect = responses
-                result = downloader.resolve(file_id=drive.FILE_ID, output_path=output, metadata_path=meta, cache_path=cache)
+                result = downloader.resolve(file_id=drive.ACTIVE_SEASON.file_id, output_path=output, metadata_path=meta, cache_path=cache)
                 calls = build.return_value.open.call_args_list
             return result, calls
         result, calls = run(self.metadata, self.csv)
         self.assertEqual((result.state, result.source), (DownloadState.FRESH, "google-drive-api-oauth"))
         self.assertTrue(result.cache_updated and result.checksum_verified)
-        self.assertTrue(all(drive.FILE_ID in call.args[0].full_url for call in calls[1:]))
+        self.assertTrue(all(drive.ACTIVE_SEASON.file_id in call.args[0].full_url for call in calls[1:]))
         self.assertGreater(result.data_age_seconds, 24 * 3600)
         for secret in (*CREDS.values(), ACCESS, "Bearer " + ACCESS):
             self.assertNotIn(secret, meta.read_text())
@@ -141,7 +161,7 @@ class OracleDriveTests(unittest.TestCase):
 
     def test_diagnostic_metadata_contains_only_leaguestats_observations(self):
         result, _ = self.execute()
-        self.assertEqual(result["file_id"], drive.FILE_ID)
+        self.assertEqual(result["file_id"], drive.ACTIVE_SEASON.file_id)
         self.assertIn("last_match_at", result)
         self.assertEqual(set(result) - {"state", "source", "file_id", "file_name", "mime_type", "drive_size", "local_size", "drive_md5_checksum", "md5_verified", "drive_modified_time", "drive_version", "downloaded_at", "sha256", "row_count", "valid_record_count", "game_count", "last_match_at"}, set())
 

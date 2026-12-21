@@ -41,7 +41,7 @@ REQUIRED_FIELDS = [
 ]
 
 
-def write_csv(path: Path, *, match_at: datetime = NOW, games: int = 2) -> None:
+def write_csv(path: Path, *, match_at: datetime = NOW, games: int = 2, year: int = 2026) -> None:
     with path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=REQUIRED_FIELDS)
         writer.writeheader()
@@ -53,7 +53,7 @@ def write_csv(path: Path, *, match_at: datetime = NOW, games: int = 2) -> None:
                         "gameid": gameid,
                         "datacompleteness": "complete",
                         "league": "LCS",
-                        "year": "2026",
+                        "year": str(year),
                         "date": match_at.strftime("%Y-%m-%d %H:%M:%S"),
                         "patch": "16.20",
                         "participantid": str(participant),
@@ -76,7 +76,7 @@ def write_csv(path: Path, *, match_at: datetime = NOW, games: int = 2) -> None:
                         "gameid": gameid,
                         "datacompleteness": "complete",
                         "league": "LCS",
-                        "year": "2026",
+                        "year": str(year),
                         "date": match_at.strftime("%Y-%m-%d %H:%M:%S"),
                         "patch": "16.20",
                         "side": side,
@@ -116,8 +116,10 @@ class OracleDownloadTests(unittest.TestCase):
         self.cache = self.root / "cache.csv"
         self.metadata = self.root / "metadata.json"
 
-    def resolve(self, fetch, now=NOW):
-        downloader = OracleDownloader(attempts=1, min_bytes=1, cache_max_age_hours=48, now=lambda: now)
+    def resolve(self, fetch, now=NOW, year=2026):
+        downloader = OracleDownloader(
+            attempts=1, expected_year=year, min_bytes=1, cache_max_age_hours=48, now=lambda: now
+        )
         with patch("loltee_scraper.oracle_download.download_authenticated", side_effect=fetch):
             return downloader.resolve(file_id="official-id", output_path=self.output,
                                       metadata_path=self.metadata, cache_path=self.cache)
@@ -152,6 +154,17 @@ class OracleDownloadTests(unittest.TestCase):
         self.assertEqual(cache_meta.read_bytes(), before)
         self.assertNotIn("synthetic", json.dumps(result.to_dict()))
         self.assertNotIn("synthetic", self.metadata.read_text())
+
+    def test_current_cache_from_another_season_is_rejected(self):
+        rollover = datetime(2027, 1, 1, tzinfo=timezone.utc)
+        self.assertEqual(self.resolve(self.live, now=rollover).state, DownloadState.FRESH)
+        self.output.unlink()
+        result = self.resolve(self.failed, now=rollover + timedelta(hours=1), year=2027)
+        self.assertEqual(result.state, DownloadState.FAILED)
+        self.assertFalse(self.output.exists())
+        self.assertEqual(result.attempts[-1].source, "cache")
+        self.assertEqual(result.attempts[-1].outcome, "rejected")
+        self.assertEqual(self.resolve(self.failed, now=rollover + timedelta(hours=1)).state, DownloadState.CACHED)
 
     def test_expired_corrupt_and_future_cache_fail_closed(self):
         for mode in ("expired", "corrupt", "future", "missing_checksum"):

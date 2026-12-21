@@ -51,6 +51,31 @@ class OracleProductionWorkflowTests(unittest.TestCase):
                     self.assertNotIn(obsolete, resolver_command)
                 self.assertNotIn("tools/scraper[oracle-download]", text)
 
+    def test_season_and_preflight_are_shared_by_preview_and_pages(self) -> None:
+        for path in WORKFLOWS:
+            with self.subTest(workflow=path.name):
+                text = path.read_text(encoding="utf-8")
+                workflow = yaml.load(text, Loader=yaml.BaseLoader)
+                steps = next(iter(workflow["jobs"].values()))["steps"]
+                select = next(s for s in steps if "loltee_scraper.oracle_season" in s.get("run", ""))
+                restore = next(s for s in steps if s.get("uses", "").startswith("actions/cache/restore@"))
+                save = next(s for s in steps if s.get("uses", "").startswith("actions/cache/save@"))
+                resolve = next(s for s in steps if s.get("id") == "oracle_download")
+                self.assertLess(steps.index(select), steps.index(restore))
+                self.assertEqual(select.get("if"), resolve.get("if"))
+                self.assertIn('>> "$GITHUB_ENV"', select["run"])
+                prefix = "${{ env.ORACLE_CACHE_PREFIX }}"
+                self.assertEqual(restore["with"]["restore-keys"].strip(), prefix)
+                self.assertEqual(restore["with"]["key"], prefix + "${{ github.run_id }}")
+                self.assertEqual(save["with"]["key"], restore["with"]["key"])
+                for argument in ('--file-id "$ORACLE_FILE_ID"', '--expected-year "$ORACLE_YEAR"',
+                                 '--output "$ORACLE_CSV_PATH"', 'oracle-cache/${ORACLE_CACHE_FILE}'):
+                    self.assertIn(argument, resolve["run"])
+                self.assertIn('--oe-csv "$ORACLE_CSV_PATH"', text)
+                self.assertIn('total_games_filtered', text)
+                self.assertIn('validate-production-data.py', text)
+                self.assertNotIn("2026", text)
+
     def test_cache_is_saved_only_after_a_live_validated_download(self) -> None:
         for path in WORKFLOWS:
             with self.subTest(workflow=path.name):

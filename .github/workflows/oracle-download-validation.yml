@@ -47,7 +47,7 @@ jobs:
           for key in (
               "source", "file_id", "file_name", "drive_modified_time", "drive_version",
               "drive_size", "local_size", "md5_verified", "sha256", "row_count",
-              "valid_record_count", "game_count", "last_match_at",
+              "valid_record_count", "game_count", "downloaded_at", "last_match_at",
           ):
               print(f"- **{key}:** `{metadata.get(key)}`")
           PY

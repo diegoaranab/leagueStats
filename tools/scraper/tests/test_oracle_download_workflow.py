@@ -27,6 +27,8 @@ class OracleDownloadWorkflowTests(unittest.TestCase):
             self.assertNotIn(name, self.job.get("env", {}))
             self.assertEqual(sum(name in step.get("env", {}) for step in steps), 1)
         self.assertEqual(set(self.job.get("env", {})), set())
+        self.assertIn('"downloaded_at"', self.text)
+        self.assertIn('"last_match_at"', self.text)
         self.assertNotIn("data_age_seconds", self.text)
 
     def test_no_fallback_or_application_writes(self):
