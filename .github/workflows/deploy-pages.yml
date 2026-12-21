@@ -15,8 +15,6 @@ concurrency:
 env:
   PYTHON_VERSION: '3.12'
   NODE_VERSION: '22'
-  ORACLE_FILE_ID: '1hnpbrUpBMS1TZI7IovfpKeZfWJH1Aptm'
-  ORACLE_CSV_PATH: tools/scraper/data/raw/oracles_elixir/2026/2026_LoL_esports_match_data_from_OraclesElixir.csv
   ORACLE_CACHE_MAX_AGE_HOURS: '48'
   SOLO_OUTPUT_ROOT: apps/web/public/data
   TEAMPLAY_OUTPUT_ROOT: apps/web/public/data/teamplay
@@ -196,14 +194,18 @@ jobs:
         if: steps.data_source.outputs.refresh == 'true'
         run: python -m playwright install --with-deps chromium
 
+      - name: Select configured Oracle season
+        if: steps.data_source.outputs.refresh == 'true'
+        run: python -m loltee_scraper.oracle_season >> "$GITHUB_ENV"
+
       - name: Restore validated Oracle cache
         if: steps.data_source.outputs.refresh == 'true'
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/oracle-cache
-          key: oracle-production-2026-${{ github.run_id }}
+          key: ${{ env.ORACLE_CACHE_PREFIX }}${{ github.run_id }}
           restore-keys: |
-            oracle-production-2026-
+            ${{ env.ORACLE_CACHE_PREFIX }}
 
       - name: Resolve Oracle's Elixir CSV
         if: steps.data_source.outputs.refresh == 'true'
@@ -216,22 +218,23 @@ jobs:
           mkdir -p "${RUNNER_TEMP}/oracle-download"
           python -m loltee_scraper.oracle_download \
             --file-id "$ORACLE_FILE_ID" \
+            --expected-year "$ORACLE_YEAR" \
             --output "$ORACLE_CSV_PATH" \
             --metadata "${RUNNER_TEMP}/oracle-download/metadata.json" \
-            --cache "${RUNNER_TEMP}/oracle-cache/2026.csv" \
+            --cache "${RUNNER_TEMP}/oracle-cache/${ORACLE_CACHE_FILE}" \
             --cache-max-age-hours "$ORACLE_CACHE_MAX_AGE_HOURS" \
             --require-production-current
 
       - name: Summarize Oracle resolution
         if: always() && steps.data_source.outputs.refresh == 'true'
         run: |
-          python - "${RUNNER_TEMP}/oracle-download/metadata.json" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          python - "${RUNNER_TEMP}/oracle-download/metadata.json" "$ORACLE_YEAR" >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import json
           import sys
           from pathlib import Path
 
           path = Path(sys.argv[1])
-          print("## Oracle production data")
+          print(f"## Oracle production data ({sys.argv[2]})")
           if not path.is_file():
               print("Oracle resolution did not produce metadata.")
               raise SystemExit(0)
@@ -251,7 +254,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/oracle-cache
-          key: oracle-production-2026-${{ github.run_id }}
+          key: ${{ env.ORACLE_CACHE_PREFIX }}${{ github.run_id }}
 
       - name: Load difficulty history for scoring
         if: steps.data_source.outputs.refresh == 'true'
@@ -327,16 +330,19 @@ jobs:
             --oracle-metadata "${RUNNER_TEMP}/oracle-download/metadata.json" \
             --fail-fast
 
-      - name: Add Teamplay patches to workflow summary
+      - name: Add Teamplay coverage to workflow summary
         if: steps.data_source.outputs.refresh == 'true'
         run: |
-          python - "$TEAMPLAY_OUTPUT_ROOT" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          python - "$TEAMPLAY_OUTPUT_ROOT" "${DATA_REGIONS%% *}" "${DATA_TIERS%% *}" "${DATA_WINDOWS%% *}" >> "$GITHUB_STEP_SUMMARY" <<'PY'
           import json
           import sys
           from pathlib import Path
 
-          dataset = next(Path(sys.argv[1]).glob("*/*/*.json"))
-          patches = json.loads(dataset.read_text(encoding="utf-8"))["meta"]["patches_used"]
+          root, region, tier, window = sys.argv[1:]
+          dataset = Path(root) / region / tier / f"{window}.json"
+          meta = json.loads(dataset.read_text(encoding="utf-8"))["meta"]
+          patches = meta["patches_used"]
+          print(f"- **Eligible Teamplay games:** `{meta['total_games_filtered']}`")
           print(f"- **Patches used:** `{', '.join(patches)}`")
           PY
 
