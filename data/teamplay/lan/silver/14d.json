@@ -14,7 +14,7 @@
       "S+",
       "S-"
     ],
-    "generated_at_utc": "2026-12-21T06:40:42.620881+00:00",
+    "generated_at_utc": "2026-12-21T10:32:09.315513+00:00",
     "is_partial": true,
     "failed_lanes": [],
     "warnings": [
@@ -59,12 +59,12 @@
     "teamplay_ban_score_method": "teamplay_deny_v1",
     "teamplay_ban_score_formula": "0.70*normalized_role_adjusted_ban_rate + 0.20*normalized_role_pick_rate + 0.10*solo_strength_score",
     "eligibility_rule": "solo_pool && pro_pick_count>0 && (pro_pick_count+pro_ban_count)>=5",
-    "oracle_downloaded_at": "2026-12-21T05:57:48.225674Z",
-    "oracle_selected_at": "2026-12-21T05:57:48.225674Z",
+    "oracle_downloaded_at": "2026-12-21T09:48:57.546071Z",
+    "oracle_selected_at": "2026-12-21T09:48:57.546071Z",
     "oracle_last_match_at": "2026-12-20T14:34:31Z",
     "oracle_download_age_seconds": 0,
-    "oracle_data_age_seconds": 55397,
-    "oracle_content_changed": true
+    "oracle_data_age_seconds": 69266,
+    "oracle_content_changed": false
   },
   "data": {
     "top": [
