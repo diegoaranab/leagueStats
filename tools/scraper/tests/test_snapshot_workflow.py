@@ -83,12 +83,12 @@ class ProductionSnapshotTests(unittest.TestCase):
         self.env["PREVIOUS_ROOT"] = Path(self.env["GITHUB_ENV"]).read_text().strip().split("=", 1)[1]
         return values
 
-    def seed(self):
+    def seed(self, *, source=None, without_pro=()):
         self.runner("seed")
         values = self.select()
         self.assertEqual(values["base"], "missing")
         self.assertEqual(values["refresh"], "true")
-        write_snapshot(Path(self.env["SNAPSHOT_ROOT"]), source=solo())
+        write_snapshot(Path(self.env["SNAPSHOT_ROOT"]), source=source or solo(), without_pro=without_pro)
         self.step(VALIDATE)
         self.step(PERSIST)
         return self.command("git", "rev-parse", "HEAD")
@@ -122,6 +122,32 @@ class ProductionSnapshotTests(unittest.TestCase):
         restored = read_json(Path(self.env["PREVIOUS_ROOT"], "na/iron/current.json"))
         self.assertEqual(restored, candidate)
         self.assertEqual(restored["meta"]["lane_states"]["jungle"]["state"], "historical")
+
+    def test_phase_one_empty_pro_lane_preserves_solo_recovery_on_clean_runner(self):
+        original = solo(legacy=True)
+        self.seed(source=original, without_pro=["jungle"])
+        self.runner("legacy")
+        self.assertEqual(self.select()["snapshot_reused"], "true")
+        root = Path(self.env["PREVIOUS_ROOT"])
+        self.assertEqual(read_json(root / "teamplay/na/iron/current.json")["data"]["jungle"], [])
+        prior = read_json(root / "na/iron/current.json")
+        mixed = solo(at="2026-12-19T00:00:00Z", batch="2-1", previous=prior, reasons={"jungle": "access"})
+        self.assertEqual(mixed["meta"]["lane_states"]["jungle"]["state"], "historical")
+        self.assertEqual(mixed["data"]["jungle"], original["data"]["jungle"])
+
+    def test_modern_empty_pro_lane_needs_explicit_reason_even_with_correct_counts(self):
+        self.runner("modern")
+        root = Path(self.env["SNAPSHOT_ROOT"])
+        write_snapshot(root, source=solo(), without_pro=["jungle"])
+        self.step(VALIDATE)
+        path = root / "teamplay/na/iron/current.json"
+        team = read_json(path)
+        self.assertEqual(team["meta"].pop("empty_lanes"), {"jungle": "no_eligible_pro"})
+        write_json(path, team)
+        manifest = read_json(root / "manifest.json")
+        manifest["datasets"][1]["sha256"] = digest(team)
+        write_json(root / "manifest.json", manifest)
+        self.step(VALIDATE, success=False)
 
     def test_retrieval_error_does_not_initialize_or_clear_data(self):
         self.runner("failed")

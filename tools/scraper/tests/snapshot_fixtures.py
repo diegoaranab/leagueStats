@@ -40,11 +40,11 @@ def solo(*, at=STAMP, batch="1-1", season=ACTIVE_SEASON, context=("na", "iron", 
     return result if legacy else resolve_lanes(result, attempts, previous, season=season)
 
 
-def teamplay(source, *, warning=False):
+def teamplay(source, *, warning=False, without_pro=()):
     lanes = source["data"]
     pro = OracleTeamplaySnapshot(
         ["LCK"], ["16.10"], 10,
-        {("aatrox", lane): OracleRoleStats(5, 0.25, 3, 0.6, 5, 1, 0) for lane in lanes},
+        {("aatrox", lane): OracleRoleStats(5, 0.25, 3, 0.6, 5, 1, 0) for lane in lanes if lane not in without_pro},
         {"aatrox": OracleChampionStats(0, 0, 1, 5)},
         {lane: 0.25 for lane in lanes}, {lane: 0 for lane in lanes}, 0,
         warning, ["Oracle competitive slice includes rows where datacompleteness != 'complete'."] if warning else [],
@@ -56,10 +56,11 @@ def teamplay(source, *, warning=False):
     return result
 
 
-def write_snapshot(root, *, source=None, warning=False):
+def write_snapshot(root, *, source=None, warning=False, without_pro=()):
     source = source or solo(lanes=["top"], legacy=True)
     entries = []
-    for mode, dataset in (("solo", source), ("teamplay", teamplay(source, warning=warning))):
+    team = teamplay(source, warning=warning, without_pro=without_pro)
+    for mode, dataset in (("solo", source), ("teamplay", team)):
         relative = Path("na/iron/current.json")
         if mode == "teamplay":
             relative = "teamplay" / relative

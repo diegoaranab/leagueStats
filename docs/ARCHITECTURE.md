@@ -100,7 +100,9 @@ changes alone can retain that path.
 `production-data` is an operational state branch containing only the deployable
 dataset under `data/`. Generated data remains gitignored on `main`. The validator
 checks the complete matrix, counts, availability, provenance and joins before
-upload and after download. Every empty lane needs an explicit valid explanation.
+upload and after download. New files must explain every empty lane.
+Phase 1 Teamplay files can have empty lanes when their exclusion counts agree
+with the Solo pool and another lane in the same file has picks.
 Invalid candidates, zero current Solo lanes or zero Teamplay champions block
 publication. A partial acquisition is visible in the logs and lane metadata.
 

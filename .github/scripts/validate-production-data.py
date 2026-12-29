@@ -70,8 +70,11 @@ def validate_teamplay(team: dict, solo: dict, lanes: list[str]) -> None:
     require(type(meta.get("excluded_low_evidence_count")) is int and
             meta["excluded_low_evidence_count"] == pool_size - count_champions(data),
             "Inconsistent Teamplay eligibility counts")
-    require(meta.get("empty_lanes", {}) == empty and (not empty or states),
-            "Unexplained empty Teamplay lane")
+    if states:
+        require(meta.get("empty_lanes") == empty, "Inconsistent Teamplay lane availability")
+    else:
+        # Phase 1 reported exclusions only in aggregate and required picks somewhere in each file.
+        require("empty_lanes" not in meta and any(data.values()), "Invalid legacy Teamplay coverage")
 
 
 def validate_entry(entry: dict, dataset: dict, modern: bool) -> None:

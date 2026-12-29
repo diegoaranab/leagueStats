@@ -101,7 +101,9 @@ ranked provenance. Older files can still be displayed by the frontend.
 
 Teamplay retains the Solo generation provenance for inspection. It has no Solo
 lane map. Its `failed_lanes` lists all non-fresh Solo lanes. Its `empty_lanes`
-maps each empty lane to `solo_unavailable` or `no_eligible_pro`. Scoring counts
+maps each empty lane to `solo_unavailable` or `no_eligible_pro`. Phase 1
+Teamplay files predate that map. They require consistent aggregate exclusion
+counts and at least one champion in the file. Scoring counts
 reflect the fresh Solo input pool. Only eligible fresh Solo observations enter
 [Difficulty history](DIFFICULTY_HISTORY.md).
 

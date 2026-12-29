@@ -123,6 +123,15 @@ class PagesDataRecoveryTests(unittest.TestCase):
         self.assertEqual(validation.returncode, 0, validation.stderr)
         self.assertIn("Validated 2 deployable production datasets", validation.stdout)
 
+    def test_phase_one_pages_accepts_empty_pro_lane_but_requires_other_picks(self):
+        for missing in (["jungle"], DEFAULT_LANES):
+            with self.subTest(missing=missing):
+                write_snapshot(self.site_root, source=solo(legacy=True), without_pro=missing)
+                output = self.root / f"legacy-{len(missing)}"
+                self.run_recovery(output, DEFAULT_LANES)
+                result = self.run_validator(output, DEFAULT_LANES)
+                self.assertEqual(result.returncode == 0, len(missing) == 1, result.stderr)
+
     def test_mixed_pages_round_trip_preserves_original_lane_evidence(self):
         mixed = solo(at="2026-12-19T00:00:00Z", batch="2-1", previous=solo(),
                      reasons={"jungle": "no_eligible", "middle": "access"})
