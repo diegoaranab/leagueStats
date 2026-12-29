@@ -55,6 +55,11 @@ Semantic meaning and accessible contrast take precedence over mechanically reusi
 - **LOCKED:** Mint is constrained to meaningful action, selection, and active rules; do not use it as decoration throughout the interface.
 - **LOCKED:** Amber means uncertainty, partial coverage, or attention requiring explanation, not generic accent decoration.
 - **LOCKED:** Error and healthy states need readable status meaning and must not rely on color alone.
+- **GUIDELINE** Keep Solo uncertainty in the existing disclosure above affected picks.
+  Show the cause, original UTC date and any previous season while collapsed.
+  Repeat the date at the bans destination. Preserve the healthy ranking geometry
+  and announce lane changes through a single status region. Offer Change filters
+  for unavailable evidence and Clear difficulty for a filtered pool.
 - **LOCKED:** Passive dividers and interactive control borders are separate roles.
 
 ## 6. Typography and numerical data

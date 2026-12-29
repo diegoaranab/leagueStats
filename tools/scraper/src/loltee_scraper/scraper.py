@@ -1,9 +1,7 @@
 from __future__ import annotations
 
-import json
 import math
 import os
-import re
 import time
 from dataclasses import dataclass, field
 from datetime import date, datetime, timezone
@@ -11,19 +9,17 @@ from pathlib import Path
 from typing import Any, Dict, List, Mapping, Optional
 from urllib.parse import urlencode
 
-from bs4 import BeautifulSoup, Tag
 from playwright.sync_api import BrowserContext
 from playwright.sync_api import Error as PlaywrightError
 from playwright.sync_api import TimeoutError as PlaywrightTimeoutError
 from playwright.sync_api import sync_playwright
 
 from .config import DEFAULT_LANES, SUPPORTED_WINDOWS, WINDOW_PATCH_QUERY_VALUES, normalize_lanes
-from .data_io import (
-    count_champions,
-    is_partial_dataset,
-    load_existing_dataset,
-    update_last_success_backup,
-    write_json,
+from .data_io import count_champions, read_json, write_json
+from .source_evidence import Acquisition, ROW, inspect_lane
+from .solo_snapshot import (
+    ALLOWED_TIERS, DIFFICULTY_COLORS, DIFFICULTY_METHOD, DIFFICULTY_ORDER,
+    INSUFFICIENT, MIN_PICK_RATE, OUTLIER_METHOD, RANK_MODE, matches_context, resolve_lanes,
 )
 from .difficulty_scoring import (
     HALF_LIFE_DAYS,
@@ -34,10 +30,6 @@ from .difficulty_scoring import (
 from .ranked_season import ACTIVE_SEASON, RankedSeason
 
 BASE_URL = "https://lolalytics.com/lol/tierlist/"
-ALLOWED_TIERS = {"S+", "S", "S-", "A+", "A", "A-", "B+"}
-DIFFICULTY_COLORS = {"easy": "#5BC0FF", "medium": "#FFD54F", "hard": "#FF5A5F"}
-DIFFICULTY_ORDER = {"easy": 1, "medium": 2, "hard": 3}
-DIFFICULTY_METHOD = "lane_relative_robust_recency_mastery_gap_pct_tertiles_v2"
 LANE_RETRY_BACKOFF_SECONDS = (0, 2, 5)
 
 
@@ -48,6 +40,11 @@ class ScrapeConfig:
     window: str = "7d"
     lanes: List[str] = field(default_factory=lambda: DEFAULT_LANES.copy())
     output_path: Optional[Path] = None
+    previous_path: Optional[Path] = None
+
+    @property
+    def context(self) -> tuple[str, str, str]:
+        return self.region, self.tier, self.window
 
     def validated(self) -> "ScrapeConfig":
         return ScrapeConfig(
@@ -56,31 +53,8 @@ class ScrapeConfig:
             window=self.window,
             lanes=normalize_lanes(self.lanes),
             output_path=self.output_path,
+            previous_path=self.previous_path,
         )
-
-
-def clean_text(value: str) -> str:
-    return re.sub(r"\s+", " ", value).strip()
-
-
-def parse_float(text: str) -> Optional[float]:
-    text = clean_text(text).replace(",", "")
-    if not text:
-        return None
-    try:
-        return float(text)
-    except ValueError:
-        return None
-
-
-def parse_int(text: str) -> Optional[int]:
-    text = clean_text(text).replace(",", "")
-    if not text:
-        return None
-    try:
-        return int(text)
-    except ValueError:
-        return None
 
 
 def safe_round(value: Any, digits: int = 2) -> Optional[float]:
@@ -113,7 +87,7 @@ def build_dataset_meta(
         "region": config.region,
         "tier": config.tier,
         "window": config.window,
-        "min_pick_rate": 1.0,
+        "min_pick_rate": MIN_PICK_RATE,
         "allowed_tiers": sorted(ALLOWED_TIERS),
         "generated_at_utc": generated_at_utc,
         "is_partial": bool(failed_lanes),
@@ -122,12 +96,8 @@ def build_dataset_meta(
     }
 
 
-def get_direct_child_divs(tag: Tag) -> List[Tag]:
-    return [child for child in tag.children if isinstance(child, Tag) and child.name == "div"]
-
-
 def build_tierlist_url(*, lane: str, tier: str, region: str, window: str) -> str:
-    patch = WINDOW_PATCH_QUERY_VALUES.get(window, WINDOW_PATCH_QUERY_VALUES["7d"])
+    patch = WINDOW_PATCH_QUERY_VALUES[window]
     params = {
         "lane": lane,
         "tier": tier,
@@ -170,224 +140,90 @@ def validate_window_url_builder() -> None:
 
 
 def scroll_until_stable(
-    page,
-    step_px: int = 700,
-    wait_ms: int = 700,
-    max_rounds: int = 200,
-    stable_rounds: int = 5,
-) -> None:
-    """
-    LoLalytics tierlist lazy-loads additional rows as you approach the bottom.
-    Incremental scrolling is more reliable than jumping directly to the end once.
-    """
-    stable = 0
-
+    page, step_px: int = 700, wait_ms: int = 700, max_rounds: int = 200, stable_rounds: int = 5,
+) -> bool:
+    """Wait for both the document and the lazy-loaded rows to settle."""
+    previous = None
+    nudges = stable = 0
     for _ in range(max_rounds):
-        at_bottom = page.evaluate(
-            """
-            () => {
-              const y = window.scrollY || window.pageYOffset;
-              const h = window.innerHeight;
-              const doc = document.body.scrollHeight;
-              return y + h >= doc - 4;
-            }
-            """
+        count, pending, height, bottom = page.evaluate(
+            """selector => {
+              const rows = document.querySelectorAll(selector);
+              const loading = document.querySelectorAll(selector + '.animate-pulse');
+              const height = document.body.scrollHeight;
+              const bottom = window.scrollY + window.innerHeight >= height - 4;
+              return [rows.length, loading.length, height, bottom];
+            }""", ROW
         )
-        if at_bottom:
-            stable += 1
-        else:
-            stable = 0
-
+        current = count, pending, height
+        stable = stable + 1 if bottom and current == previous else 0
         if stable >= stable_rounds:
-            break
-
-        page.evaluate(f"window.scrollBy(0, {step_px})")
+            return not pending
+        previous = current
+        # Some tables fill another batch only on a new scroll event. Once at
+        # the bottom, scrolling down alone cannot trigger that event.
+        if bottom and pending and nudges < stable_rounds:
+            page.evaluate(f"window.scrollBy(0, -{step_px})")
+            nudges += 1
+        else:
+            page.evaluate(f"window.scrollBy(0, {step_px})")
         page.wait_for_timeout(wait_ms)
+    return False
 
 
-def is_candidate_row(tag: Tag) -> bool:
-    if tag.name != "div":
-        return False
-
-    classes = tag.get("class", [])
-    if not isinstance(classes, list):
-        return False
-
-    # Real data rows have these classes on LoLalytics at the moment.
-    if "flex" not in classes or "justify-between" not in classes or "h-[52px]" not in classes:
-        return False
-
-    build_link = tag.find("a", href=re.compile(r"^/lol/[^/]+/build/"))
-    if not build_link:
-        return False
-
-    cells = get_direct_child_divs(tag)
-    return len(cells) >= 14
-
-
-def extract_icon_url(cell: Tag) -> Optional[str]:
-    img = cell.find("img", src=re.compile(r"/champx\d+/"))
-    if img and img.get("src"):
-        return img["src"]
-    return None
-
-
-def extract_champion_url(cell: Tag) -> Optional[str]:
-    link = cell.find("a", href=re.compile(r"^/lol/[^/]+/build/"))
-    if link and link.get("href"):
-        return "https://lolalytics.com" + link["href"]
-    return None
-
-
-def extract_win_block(cell: Tag) -> tuple[Optional[float], Optional[float]]:
-    text = cell.get_text(" ", strip=True).replace(",", "")
-    nums = re.findall(r"[+-]?\d+(?:\.\d+)?", text)
-
-    if not nums:
-        return None, None
-
-    win_rate = float(nums[0])
-    win_delta = float(nums[1]) if len(nums) > 1 else None
-    return win_rate, win_delta
-
-
-def extract_row(row: Tag, lane: str) -> Optional[Dict[str, Any]]:
-    cells = get_direct_child_divs(row)
-    if len(cells) < 14:
-        return None
-
-    rank = parse_int(cells[0].get_text(" ", strip=True))
-    icon_url = extract_icon_url(cells[1])
-    champion_url = extract_champion_url(cells[2]) or extract_champion_url(cells[1])
-    name = clean_text(cells[2].get_text(" ", strip=True))
-    tier = clean_text(cells[3].get_text(" ", strip=True))
-
-    win_rate, win_delta = extract_win_block(cells[5])
-    pick_rate = parse_float(cells[6].get_text(" ", strip=True))
-    ban_rate = parse_float(cells[7].get_text(" ", strip=True))
-    pbi = parse_int(cells[8].get_text(" ", strip=True))
-    delta = parse_float(cells[13].get_text(" ", strip=True))
-
-    if not name or tier not in ALLOWED_TIERS:
-        return None
-
-    if pick_rate is None or pick_rate < 1.0:
-        return None
-
-    return {
-        "lane": lane,
-        "rank": rank,
-        "name": name,
-        "icon_url": icon_url,
-        "champion_url": champion_url,
-        "tier": tier,
-        "win_rate": win_rate,
-        "win_delta": win_delta,
-        "pick_rate": pick_rate,
-        "ban_rate": ban_rate,
-        "pbi": pbi,
-        "delta": delta,
-    }
-
-
-def parse_lane_html(html: str, lane: str) -> List[Dict[str, Any]]:
-    soup = BeautifulSoup(html, "html.parser")
-
-    results: List[Dict[str, Any]] = []
-    seen = set()
-
-    for row in soup.find_all(is_candidate_row):
-        item = extract_row(row, lane)
-        if not item:
-            continue
-
-        key = (item["lane"], item["name"])
-        if key in seen:
-            continue
-
-        seen.add(key)
-        results.append(item)
-
-    results.sort(key=lambda x: (x["rank"] is None, x["rank"]))
-    return results
-
-
-def format_scrape_error(exc: Exception) -> str:
-    message = clean_text(str(exc))
-    if message:
-        return message
-    return exc.__class__.__name__
-
-
-def scrape_lane(page, lane: str, config: ScrapeConfig) -> List[Dict[str, Any]]:
+def scrape_lane(page, lane: str, config: ScrapeConfig) -> Acquisition:
     url = build_lane_url(lane, config)
     print(f"[INFO] Scraping {lane}: {url}")
-
-    page.goto(url, wait_until="domcontentloaded", timeout=45000)
-
-    page.wait_for_function(
-        """
-        () => document.querySelectorAll('a[href^="/lol/"][href*="/build/"]').length > 0
-        """,
-        timeout=20000,
-    )
-
+    response = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+    if not response or not response.ok:
+        return Acquisition("access")
+    if not matches_context(page.url, config.context, lane):
+        return Acquisition("context")
+    try:
+        page.wait_for_function(
+            """() => document.querySelector('a[href^="/lol/"][href*="/build/"]')
+                || document.querySelector('main [role="alert"], main [role="status"]')""",
+            timeout=20000,
+        )
+    except PlaywrightTimeoutError:
+        result = inspect_lane(page.content(), config, lane)
+        return result if result.reason in ("structure", "columns", "empty_extraction") else Acquisition("timeout")
     page.wait_for_timeout(1200)
-    scroll_until_stable(page)
-
-    html = page.content()
-    rows = parse_lane_html(html, lane)
-
-    print(f"[INFO] {lane}: extracted {len(rows)} champions after filters")
-    return rows
+    settled = scroll_until_stable(page)
+    if not matches_context(page.url, config.context, lane):
+        return Acquisition("context")
+    result = inspect_lane(page.content(), config, lane)
+    if not settled:
+        result.reason = "incomplete_load"
+    return result
 
 
 def scrape_lane_with_retry(
-    context: BrowserContext,
-    lane: str,
-    config: ScrapeConfig,
-    max_attempts: int = 3,
-) -> tuple[List[Dict[str, Any]], List[str], bool]:
-    warnings: List[str] = []
+    context: BrowserContext, lane: str, config: ScrapeConfig, max_attempts: int = 3,
+) -> tuple[Acquisition, list[str]]:
     attempts = min(max_attempts, len(LANE_RETRY_BACKOFF_SECONDS))
-    last_error: Optional[str] = None
-
-    for attempt in range(1, attempts + 1):
-        backoff_seconds = LANE_RETRY_BACKOFF_SECONDS[attempt - 1]
-        if backoff_seconds > 0:
-            print(
-                f"[WARN] Retrying lane={lane} "
-                f"region={config.region} tier={config.tier} window={config.window} "
-                f"attempt={attempt}/{attempts} after {backoff_seconds}s"
-            )
-            time.sleep(backoff_seconds)
-
-        print(
-            f"[INFO] Lane attempt {attempt}/{attempts} "
-            f"region={config.region} tier={config.tier} window={config.window} lane={lane}"
-        )
-
+    warnings = []
+    for attempt, delay in enumerate(LANE_RETRY_BACKOFF_SECONDS[:attempts], 1):
+        if delay:
+            time.sleep(delay)
         page = None
         try:
             page = context.new_page()
-            rows = scrape_lane(page, lane, config)
-            if attempt > 1:
-                warnings.append(f"Lane {lane} succeeded on retry attempt {attempt}/{attempts}.")
-            return rows, warnings, True
-        except (PlaywrightTimeoutError, PlaywrightError) as exc:
-            last_error = format_scrape_error(exc)
-            print(
-                f"[WARN] Lane scrape failed "
-                f"region={config.region} tier={config.tier} window={config.window} "
-                f"lane={lane} attempt={attempt}/{attempts}: {last_error}"
-            )
+            result = scrape_lane(page, lane, config)
+        except PlaywrightTimeoutError:
+            result = Acquisition("timeout")
+        except PlaywrightError as exc:
+            print(f"[WARN] {lane} navigation failed: {exc}")
+            result = Acquisition("navigation")
         finally:
             if page is not None and not page.is_closed():
                 page.close()
-
-    failure_reason = last_error or "unknown Playwright error"
-    warnings.append(f"Lane {lane} failed after {attempts} attempts: {failure_reason}")
-    return [], warnings, False
+        print(f"[INFO] {lane} attempt {attempt}/{attempts}: {result.reason or 'fresh'} {result.diagnostics()}")
+        if result.reason is None or result.reason in INSUFFICIENT:
+            if attempt > 1:
+                warnings.append(f"Lane {lane} loaded on retry attempt {attempt}/{attempts}.")
+            return result, warnings
+    return result, [f"Lane {lane} failed after {attempts} attempts ({result.reason})."]
 
 
 def scrape_all_lanes(config: ScrapeConfig, headless: bool = True) -> Dict[str, Any]:
@@ -396,6 +232,7 @@ def scrape_all_lanes(config: ScrapeConfig, headless: bool = True) -> Dict[str, A
     failed_lanes: List[str] = []
     warnings: List[str] = []
 
+    attempts = {}
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=headless)
         context = browser.new_context(
@@ -410,21 +247,19 @@ def scrape_all_lanes(config: ScrapeConfig, headless: bool = True) -> Dict[str, A
 
         for lane in config.lanes:
             try:
-                lane_data, lane_warnings, succeeded = scrape_lane_with_retry(context, lane, config)
-                data[lane] = lane_data
-                warnings.extend(lane_warnings)
-                if not succeeded:
-                    failed_lanes.append(lane)
-            except Exception as exc:  # noqa: BLE001
-                error_message = format_scrape_error(exc)
-                print(
-                    f"[ERROR] Unexpected lane failure "
-                    f"region={config.region} tier={config.tier} window={config.window} "
-                    f"lane={lane}: {error_message}"
-                )
-                data[lane] = []
+                result, lane_warnings = scrape_lane_with_retry(context, lane, config)
+            except Exception as exc:
+                print(f"[ERROR] Unexpected extraction failure for {lane}: {exc}")
+                result, lane_warnings = Acquisition("extraction"), [f"Lane {lane} extraction failed."]
+            attempts[lane] = {
+                "reason": result.reason, "diagnostics": result.diagnostics(),
+                "acquired_at_utc": datetime.now(timezone.utc).isoformat(),
+                "warnings": lane_warnings,
+            }
+            warnings.extend(lane_warnings)
+            data[lane] = [] if result.reason else result.rows
+            if result.reason:
                 failed_lanes.append(lane)
-                warnings.append(f"Lane {lane} failed due to unexpected scraper error: {error_message}")
 
         warnings = list(dict.fromkeys(warnings))
 
@@ -440,6 +275,7 @@ def scrape_all_lanes(config: ScrapeConfig, headless: bool = True) -> Dict[str, A
             warnings=warnings,
         ),
         "data": data,
+        "attempts": attempts,
     }
 
 
@@ -581,6 +417,8 @@ def post_process_data(
     meta = result.get("meta")
     if isinstance(meta, dict) and meta.get("ranked_season", season.year) != season.year:
         raise ValueError("Cannot rescore a different ranked season")
+    if isinstance(meta, dict) and "lane_states" in meta:
+        raise ValueError("Cannot rescore resolved recommendations")
     scoring_date = observation_date or _result_observation_date(result)
     region = str(meta.get("region", "")) if isinstance(meta, dict) else ""
     tier = str(meta.get("tier", "")) if isinstance(meta, dict) else ""
@@ -590,6 +428,8 @@ def post_process_data(
         for lane, champions in data.items():
             if not isinstance(champions, list):
                 continue
+            attempt = result.get("attempts", {}).get(lane)
+            lane_date = date.fromisoformat(attempt["acquired_at_utc"][:10]) if attempt else scoring_date
             add_filtered_ranks(champions)
             for champion in champions:
                 if isinstance(champion, dict):
@@ -601,7 +441,7 @@ def post_process_data(
                 tier=tier,
                 window=window,
                 lane=str(lane),
-                observation_date=scoring_date,
+                observation_date=lane_date,
                 season=season,
             )
             assign_lane_difficulty(champions)
@@ -619,14 +459,14 @@ def post_process_data(
         meta["difficulty_history_retention_days"] = RETENTION_DAYS
         meta["difficulty_history_min_samples"] = MIN_HISTORY_SAMPLES
         meta["difficulty_history_half_life_days"] = HALF_LIFE_DAYS
-        meta["difficulty_history_outlier_method"] = "median_mad_3sigma_winsorization"
+        meta["difficulty_history_outlier_method"] = OUTLIER_METHOD
         meta["difficulty_history_smoothed_count"] = sum(
             champion["difficulty_history_applied"] for champion in scored_champions
         )
         meta["difficulty_history_fallback_count"] = sum(
             not champion["difficulty_history_applied"] for champion in scored_champions
         )
-        meta["rank_mode"] = "original_rank_plus_filtered_rank"
+        meta["rank_mode"] = RANK_MODE
         meta["difficulty_colors"] = DIFFICULTY_COLORS
 
     return result
@@ -645,18 +485,11 @@ def scrape_to_file(
     config = config.validated()
     output = config.output_path or default_output_path(config)
 
+    previous = read_json(config.previous_path) if config.previous_path else None
     result = scrape_all_lanes(config=config, headless=headless)
-    result = post_process_data(result, difficulty_history=difficulty_history)
-    existing_dataset = load_existing_dataset(output)
-    is_partial = is_partial_dataset(result)
-
-    if is_partial and existing_dataset and not is_partial_dataset(existing_dataset):
-        update_last_success_backup(output, existing_dataset)
-
+    post_process_data(result, difficulty_history=difficulty_history)
+    resolve_lanes(result, result.pop("attempts"), previous)
     write_json(output, result)
-
-    if not is_partial:
-        update_last_success_backup(output, result)
 
     total = count_champions(result.get("data", {}))
     print(f"[DONE] Wrote {total} champions to {output}")

@@ -53,15 +53,23 @@ null mastery gaps stay missing. A fresh rerun replaces its eligible contexts for
 that date, including removing champions now absent. Excluded contexts never
 replace valid same-day evidence. Each series retains at most 30 UTC dates.
 
-The live scraper stamps `meta.ranked_season` and `meta.difficulty_observation`
-when the Solo source is collected. Only `source=fresh` can accumulate. The UTC
-observation date and Solo generation timestamp must match the UTC day captured
-before the scrape. The batch must match the generating workflow run and attempt.
-A delayed write uses the original date. A matrix spanning UTC midnight fails
-closed. Republishing must preserve source dates and set the source to
-`historical`, `published` or `replay` as appropriate. Teamplay is never eligible.
-Older unmarked datasets remain readable but the production writer rejects them.
-Never regenerate fresh metadata for a fallback.
+The writer validates every file, all lane states and their evidence checksums
+before merging. The generation date and batch must match the day captured
+before the scrape and the exact workflow run and attempt. Each fresh lane must
+also match that UTC date, batch and active season. A delayed write uses the
+original day. A fresh acquisition spanning midnight fails closed.
+
+A file with `difficulty_observation.source=mixed` can contain eligible lanes.
+Only `state=fresh` lanes with an eligible window and original observation
+`source=fresh` enter the replacement set. A Jungle failure leaves today's
+earlier Jungle samples intact while fresh Top samples can replace today's Top.
+Serving the same historical rows for five days adds no observations and never
+changes their original dates. Normal age-based retention still applies.
+The stored observation inside a historical lane may itself say `fresh`. That
+describes its original acquisition. Its lane state excludes it from collection.
+The production writer rejects missing states and contradictory provenance.
+Teamplay, previous seasons, republication and replay never count as new samples.
+See [Solo recovery](SOLO_RECOVERY.md) for the acquisition and artifact lifecycle.
 
 A 7d or 14d aggregate can still contain previous-season matches after a ranked
 reset. A recent scrape alone cannot establish coverage. A new `RankedSeason`
@@ -105,7 +113,7 @@ active history requires investigation. Never repair it by publishing empty state
 
 ### Frozen regression replay
 
-Export one validated production `data/` tree and the matching season file to
+Export one healthy, all-fresh production `data/` tree and the matching season file to
 temporary paths. Use the same snapshots for both interpreters. Operational
 history may have advanced since publication. The reference is the baseline
 calculation on these inputs, including the original Solo timestamps.
@@ -118,7 +126,9 @@ cmp "$tmp/baseline.json" "$tmp/candidate.json"
 ```
 
 The replay recalculates mastery, ranks, scores, samples, labels and metadata
-from each Solo lane. Only the two additive provenance fields are excluded.
+from each Solo lane. It excludes generation and lane provenance from the
+comparison and refuses mixed or different-season input. Compare historical
+rows and evidence directly with the prior validated snapshot.
 
 ## Difficulty v2 scoring
 

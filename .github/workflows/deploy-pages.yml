@@ -30,6 +30,7 @@ jobs:
       contents: read
       pages: read
     outputs:
+      snapshot_base: ${{ steps.data_source.outputs.base }}
       history_base: ${{ steps.history_state.outputs.base }}
       history_date: ${{ steps.history_state.outputs.date }}
       history_batch: ${{ steps.history_state.outputs.batch }}
@@ -47,7 +48,6 @@ jobs:
 
       - name: Resolve deployed Pages configuration
         id: pages
-        if: github.event_name == 'push'
         continue-on-error: true
         uses: actions/configure-pages@v5
 
@@ -61,6 +61,7 @@ jobs:
         run: |
           set -euo pipefail
 
+          source .github/scripts/restore-production-data.sh
           refresh=true
           needs_persistence=true
           snapshot_reused=false
@@ -89,73 +90,19 @@ jobs:
               done <<< "$changed_files"
             fi
 
-            if [[ "$data_sensitive" == "false" ]]; then
-              snapshot_valid=false
-              set +e
-              git ls-remote --exit-code --heads origin production-data > "${RUNNER_TEMP}/production-data-ref"
-              lookup_status=$?
-              set -e
-
-              if [[ "$lookup_status" == "0" ]]; then
-                snapshot_root="${RUNNER_TEMP}/production-data-snapshot"
-                mkdir -p "$snapshot_root"
-                if git fetch --no-tags origin production-data:refs/remotes/origin/production-data && \
-                  git archive refs/remotes/origin/production-data data | tar -x -C "$snapshot_root"; then
-                  if python3 .github/scripts/validate-production-data.py \
-                    --root "$snapshot_root/data" \
-                    --regions $DATA_REGIONS \
-                    --tiers $DATA_TIERS \
-                    --windows $DATA_WINDOWS \
-                    --lanes $DATA_LANES; then
-                    rm -rf "$SOLO_OUTPUT_ROOT"
-                    mkdir -p "$SOLO_OUTPUT_ROOT"
-                    cp -a "$snapshot_root/data/." "$SOLO_OUTPUT_ROOT/"
-                    snapshot_valid=true
-                    refresh=false
-                    needs_persistence=false
-                    snapshot_reused=true
-                    reason="the validated production-data snapshot is reusable"
-                  else
-                    reason="the production-data snapshot is invalid"
-                  fi
-                else
-                  reason="the production-data snapshot could not be restored"
-                fi
-              elif [[ "$lookup_status" == "2" ]]; then
-                reason="the production-data branch does not exist yet"
+            if [[ "$data_sensitive" == "false" && -n "$previous_root" ]] && \
+              python3 .github/scripts/validate-production-data.py --root "$previous_root" "${matrix[@]}"; then
+              rm -rf "$SOLO_OUTPUT_ROOT"
+              mkdir -p "$SOLO_OUTPUT_ROOT"
+              cp -a "$previous_root/." "$SOLO_OUTPUT_ROOT/"
+              refresh=false
+              if [[ "$snapshot_valid" == "true" ]]; then
+                needs_persistence=false
+                snapshot_reused=true
+                reason="the validated production-data snapshot is reusable"
               else
-                reason="the production-data branch could not be queried"
-              fi
-
-              if [[ "$snapshot_valid" == "false" ]]; then
-                if [[ -n "$PAGES_BASE_URL" ]]; then
-                  pages_root="${RUNNER_TEMP}/pages-production-data"
-                  if python3 .github/scripts/recover-pages-data.py \
-                    --base-url "$PAGES_BASE_URL" \
-                    --output-root "$pages_root" \
-                    --regions $DATA_REGIONS \
-                    --tiers $DATA_TIERS \
-                    --windows $DATA_WINDOWS \
-                    --lanes $DATA_LANES && \
-                    python3 .github/scripts/validate-production-data.py \
-                    --root "$pages_root" \
-                    --regions $DATA_REGIONS \
-                    --tiers $DATA_TIERS \
-                    --windows $DATA_WINDOWS \
-                    --lanes $DATA_LANES; then
-                    rm -rf "$SOLO_OUTPUT_ROOT"
-                    mkdir -p "$SOLO_OUTPUT_ROOT"
-                    cp -a "$pages_root/." "$SOLO_OUTPUT_ROOT/"
-                    refresh=false
-                    needs_persistence=true
-                    snapshot_bootstrapped=true
-                    reason="the validated deployed Pages dataset will bootstrap production-data"
-                  else
-                    reason="$reason; deployed Pages recovery was unavailable or invalid"
-                  fi
-                else
-                  reason="$reason; the deployed Pages base URL could not be resolved"
-                fi
+                snapshot_bootstrapped=true
+                reason="the validated deployed Pages dataset will bootstrap production-data"
               fi
             fi
           fi
@@ -166,6 +113,7 @@ jobs:
           echo "snapshot_bootstrapped=$snapshot_bootstrapped" >> "$GITHUB_OUTPUT"
           {
             echo "## Production data selection"
+            echo "- **Previous revision:** \`$base\`"
             echo "- **Full refresh:** \`$refresh\`"
             echo "- **Existing snapshot reused:** \`$snapshot_reused\`"
             echo "- **Pages snapshot bootstrapped:** \`$snapshot_bootstrapped\`"
@@ -272,6 +220,10 @@ jobs:
         env:
           DIFFICULTY_OBSERVATION_BATCH: ${{ steps.history_state.outputs.batch }}
         run: |
+          previous_args=()
+          if [[ -n "$PREVIOUS_ROOT" ]]; then
+            previous_args=(--previous-root "$PREVIOUS_ROOT")
+          fi
           history_args=()
           if [[ -f "$HISTORY_FILE" ]]; then
             history_args=(--difficulty-history-file "$HISTORY_FILE")
@@ -283,6 +235,7 @@ jobs:
             --tiers $DATA_TIERS \
             --windows $DATA_WINDOWS \
             --lanes $DATA_LANES \
+            "${previous_args[@]}" \
             "${history_args[@]}" \
             --fail-fast
 
@@ -327,8 +280,17 @@ jobs:
           PY
 
       - name: Validate selected production data
+        env:
+          REFRESH: ${{ steps.data_source.outputs.refresh }}
         run: |
-          python3 .github/scripts/validate-production-data.py \
+          checks=(--protect-root "$RUNNER_TEMP/production-data-snapshot/data")
+          if [[ -z "$PREVIOUS_ROOT" ]]; then
+            checks+=(--complete)
+          fi
+          if [[ "$REFRESH" == "true" ]]; then
+            checks+=(--generated)
+          fi
+          python3 .github/scripts/validate-production-data.py "${checks[@]}" \
             --root "$SOLO_OUTPUT_ROOT" \
             --regions $DATA_REGIONS \
             --tiers $DATA_TIERS \
@@ -376,6 +338,7 @@ jobs:
       - name: Commit validated snapshot only when changed
         env:
           SNAPSHOT_ROOT: ${{ runner.temp }}/production-data
+          SNAPSHOT_BASE: ${{ needs.prepare-data.outputs.snapshot_base }}
         run: |
           set -euo pipefail
 
@@ -387,9 +350,14 @@ jobs:
           case "$lookup_status" in
             0)
               git fetch --no-tags origin production-data
-              git switch -C production-data FETCH_HEAD
+              if [[ "$(git rev-parse FETCH_HEAD)" != "$SNAPSHOT_BASE" ]]; then
+                echo "Production data changed after recovery" >&2
+                exit 1
+              fi
+              git switch --detach FETCH_HEAD
               ;;
             2)
+              [[ "$SNAPSHOT_BASE" == "missing" ]]
               git switch --orphan production-data
               ;;
             *)
@@ -410,6 +378,11 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [[ "$main" != "$GITHUB_SHA" ]]; then
+            echo "Refusing a superseded production writer" >&2
+            exit 1
+          fi
           git commit -m "chore: update production data"
           git push origin HEAD:production-data
 

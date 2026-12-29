@@ -42,7 +42,19 @@ export type SortOption = 'tier' | 'win_rate' | 'pick_rate' | 'difficulty' | 'ban
 export type DifficultyTag = 'easy' | 'medium' | 'hard' | null;
 export type DifficultyFilter = DifficultyTag | 'all';
 
+export interface SoloLaneState {
+  state: 'fresh' | 'historical' | 'insufficient_data' | 'unavailable';
+  reason: string | null;
+  evidence: {
+    acquired_at_utc: string;
+    ranked_season: number;
+    warnings: string[];
+  } | null;
+}
+
 export interface TierlistMeta {
+  ranked_season?: number;
+  lane_states?: Record<Lane, SoloLaneState>;
   source: string;
   region: Region;
   tier: Tier;

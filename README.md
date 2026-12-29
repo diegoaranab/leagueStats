@@ -13,6 +13,12 @@ difficulty with Difficulty v2 historical smoothing, and Solo Recommended Bans
 based on positive PBI. [Difficulty history](docs/DIFFICULTY_HISTORY.md) is
 isolated by explicitly selected ranked season, independently of Oracle.
 
+When a lane has no trustworthy current picks, [Solo recovery](docs/SOLO_RECOVERY.md)
+keeps its last valid picks and bans for that exact region, rank, window and lane.
+Results show the original date and any earlier ranked season. Without saved
+evidence, Results distinguish insufficient data from a source failure. Changing
+the difficulty filter only changes which picks are visible.
+
 ### Flex / Clash
 
 Blends Oracle's Elixir professional evidence with Solo strength. Teamplay v3

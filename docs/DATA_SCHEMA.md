@@ -38,7 +38,7 @@ Top-level shape:
 - `ranked_season`: integer identifying the Solo ranked season
 - `difficulty_observation`: Solo source provenance with UTC `date` (YYYY-MM-DD),
   `batch` (generation run and attempt, or null outside production) and `source`
-  (`fresh`, `transition`, `historical`, `published` or `replay`)
+  (`fresh`, `transition` or `mixed` for deployable Solo output)
 - `difficulty_method`: string
 - `difficulty_history_retention_days`: number
 - `difficulty_history_min_samples`: number
@@ -68,10 +68,44 @@ Top-level shape:
 - `ban_credit_mode`: string
 - `eligibility_rule`: string
 
-The two ranked provenance fields are additive and absent from older snapshots.
-Teamplay inherits the Solo provenance for inspection. Only eligible fresh Solo
-inputs can be persisted. See [Difficulty history](DIFFICULTY_HISTORY.md) for
-the separate operational schemas, eligibility checks and archive lifecycle.
+## Lane provenance
+
+Each newly generated Solo file has one `meta.lane_states[lane]` record for
+every requested lane. The file timestamp and ranked season describe the
+generation. Read the acquisition time and source season from the lane.
+
+| State | Rows and evidence | Current reason |
+| --- | --- | --- |
+| `fresh` | Nonempty new rows and original evidence | null |
+| `historical` | Nonempty preserved rows and original evidence | Insufficient or technical |
+| `insufficient_data` | Empty array and null evidence | `insufficient_source` or `no_eligible` |
+| `unavailable` | Empty array and null evidence | Technical failure |
+
+The four fields are `state`, `reason`, `diagnostics` and `evidence`.
+Diagnostics describe the final current attempt. `observed = valid + malformed`
+and `valid = rejected + accepted`. Even a nonzero accepted count cannot make
+an incomplete extraction fresh. See [source classification](SOLO_RECOVERY.md#source-classification).
+
+Evidence contains `acquired_at_utc`, `ranked_season`, `difficulty_observation`
+(original UTC date, batch and `fresh` or `transition`), original `warnings`
+and `sha256`. The digest covers the ordered JSON array
+`[region, tier, window, lane, evidenceWithoutSha256, rows]`. Digests use
+Python JSON with sorted object keys, ASCII escapes, compact separators, no
+non-finite values and UTF-8 encoding. They detect accidental corruption.
+
+Any non-fresh Solo lane sets `is_partial=true` and the file-level observation
+source to `mixed`. Solo `failed_lanes` lists only technical failures with no
+usable backup. Scoring counts describe all displayed rows. Legacy Phase 1
+files can seed recovery only with validated rows, complete context and original
+ranked provenance. Older files can still be displayed by the frontend.
+
+Teamplay retains the Solo generation provenance for inspection. It has no Solo
+lane map. Its `failed_lanes` lists all non-fresh Solo lanes. Its `empty_lanes`
+maps each empty lane to `solo_unavailable` or `no_eligible_pro`. Phase 1
+Teamplay files predate that map. They require consistent aggregate exclusion
+counts and at least one champion in the file. Scoring counts
+reflect the fresh Solo input pool. Only eligible fresh Solo observations enter
+[Difficulty history](DIFFICULTY_HISTORY.md).
 
 The Oracle download and match timestamps are intentionally independent. Cache
 acceptance uses `oracle_download_age_seconds`; it does not require a professional
@@ -79,6 +113,11 @@ match within the last 24 hours. `oracle_last_match_at` and
 `oracle_data_age_seconds` describe match coverage for observability and the UI.
 
 ## Champion Object
+
+The frontend accepts legacy nullable fields. Production requires positive
+increasing integer ranks, contiguous filtered ranks, finite percentage rates,
+an integer PBI and unique champion names per lane. Missing optional deltas
+can leave mastery and difficulty fields null with zero samples.
 
 - `lane`: lane key
 - `rank`: number | null
@@ -129,9 +168,10 @@ apps/web/public/data/manifest.json
 
 Contains:
 
-- supported dimensions (`regions`, `tiers`, `windows`, `lanes`)
+- supported dimensions (`modes`, `regions`, `tiers`, `windows`, `lanes`)
 - top-level manifest `meta.generated_at_utc`
 - dataset entries with:
+  - `mode`
   - `path`
   - `region`
   - `tier`
@@ -141,7 +181,8 @@ Contains:
   - `is_partial`
   - `failed_lanes`
   - `warnings`
-  - `champion_count`
+  - `champion_count` across all displayed rows
+  - `sha256` of the complete dataset for new generations
 
 ## Teamplay Recommended Bans
 

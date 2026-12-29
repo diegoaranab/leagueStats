@@ -7,15 +7,17 @@ JSON and an Angular SPA, without an always-on backend.
 
 ```text
 LoLalytics -> Python scraper -> exact rank/window/lane matrix
-          -> Difficulty scoring -> static Solo JSON
+          -> validate acquisition -> score current lanes
+          -> resolve each lane against production-data -> static Solo JSON
 ```
 
 The matrix covers NA / LAN / LAS, exact Iron through Master ranks, `current` /
 `7d` / `14d`, and top / jungle / middle / bottom / support. Playwright loads the
-ladder pages and BeautifulSoup parses champion rows. Lane retries, diagnostics,
-partial-data metadata, and last-success backups support resilient generation.
-The scraper applies its pick-rate and tier filters and computes champion ranks
-and mastery-gap observations before assigning difficulty.
+ladder pages and BeautifulSoup inspects the source before eligibility filtering.
+The scraper computes champion ranks and mastery-gap observations for current
+rows. [Solo recovery](SOLO_RECOVERY.md) then restores any affected lanes
+from a validated, isolated copy of the previous publication. The public rows
+and their original evidence travel together through Git, artifacts and Pages.
 
 LoLalytics window mapping is deliberate: `current` sends no explicit `patch`
 query parameter, `7d` sends `patch=7`, and `14d` sends `patch=14`.
@@ -46,7 +48,7 @@ and fallback behavior.
 ## Teamplay pipeline
 
 ```text
-Solo dataset + Oracle's Elixir professional data
+Current Solo lanes + Oracle's Elixir professional data
   -> Teamplay builder -> role-specific pro evidence
   -> Flex / Clash ranking + Teamplay Recommended Ban ranking
   -> static Teamplay JSON
@@ -58,6 +60,8 @@ at least five combined professional picks and bans. Teamplay v3 pick ranking
 asks “What should we pick/value?”; the separate denial ranking asks “What should
 we deny?” Ban evidence receives role-specific credit through role pick share.
 The stored lane arrays retain pick order, with separate ban scores and ranks.
+Teamplay omits a lane with historical or missing Solo evidence, labels its
+absence and continues to rank unaffected lanes.
 
 See [Data Schema](DATA_SCHEMA.md#teamplay-recommended-bans) for the scoring
 formulas, eligibility, tie breakers, and frontend Recommended Bans behavior.
@@ -87,31 +91,26 @@ the same PR/ref.
 
 [Production deployment](../.github/workflows/deploy-pages.yml) runs on pushes to
 `main`, manual dispatch, and daily schedules at **00:23 UTC** and **12:23 UTC**.
-Both scheduled runs and every manual dispatch generate fresh Solo and Teamplay
-datasets for the full configured matrix, including `current`, `7d`, and `14d`,
-then build and deploy the SPA to GitHub Pages. A normal `main` push instead
-restores the last fully validated dataset from the dedicated `production-data`
-branch before building. Changes to the scraper or frontend dataset model/loader
-conservatively force a fresh generation; deployment-workflow and validator-only
-changes do not inherently change recommendation data.
+Production and the read-only preview restore prior evidence before clearing
+output. Schedules, manual runs and changes to the scraper or frontend dataset
+model/loader attempt a complete refresh. Compatible pushes reuse a validated
+current-season snapshot without scraping. Validator and deployment workflow
+changes alone can retain that path.
 
 `production-data` is an operational state branch containing only the deployable
-dataset under `data/`; generated data remains gitignored on `main`. Fresh output
-is validated before that branch is updated, and the build waits for persistence
-to succeed. A warning-level `partial` dataset remains deployable when every
-expected file and lane is present, champion counts are positive, and
-`failed_lanes` is empty. An `error` status, any failed lane, or structural
-incompleteness is never deployable.
+dataset under `data/`. Generated data remains gitignored on `main`. The validator
+checks the complete matrix, counts, availability, provenance and joins before
+upload and after download. New files must explain every empty lane.
+Phase 1 Teamplay files can have empty lanes when their exclusion counts agree
+with the Solo pool and another lane in the same file has picks.
+Invalid candidates, zero current Solo lanes or zero Teamplay champions block
+publication. A partial acquisition is visible in the logs and lane metadata.
 
-If `production-data` is missing or invalid during a non-data-sensitive `main`
-push, the workflow first downloads the expected matrix from the currently
-deployed Pages URL, validates it, and persists it to seed or repair the snapshot
-branch. Only an unavailable or invalid Pages recovery falls back to fresh
-generation. Pages bootstrap and ordinary snapshot reuse do not create Difficulty
-history observations. To request fresh production statistics at any time,
-manually run **Deploy Web to GitHub Pages**; manual runs refresh by default. All
-production runs share the `pages` concurrency group with cancellation of
-in-progress runs disabled.
+A missing or invalid branch can bootstrap from the validated Pages matrix.
+A Git retrieval error stops the run. The build waits for any required snapshot
+write. Production shares the `pages` concurrency group with in-progress
+cancellation disabled. The writer also checks the original production revision
+and current main before a normal fast-forward push.
 
 Production and preview generation load the selected season for scoring. Only the **00:23 UTC
 scheduled run** persists daily observations on `difficulty-history`, using a

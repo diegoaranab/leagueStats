@@ -7,7 +7,7 @@
 - NA / LAN / LAS regions
 - `current` / `7d` / `14d` windows
 - Five lanes: top, jungle, middle, bottom, support
-- Resilient Solo scraping with retries, diagnostics, and last-success backups
+- Validated [per-lane Solo recovery](SOLO_RECOVERY.md) with source diagnostics and original dates
 - Flex / Clash mode using Oracle's Elixir professional evidence and Solo strength
 - Teamplay v3 ranking with role-specific pick and ban evidence
 - Solo Recommended Bans based on positive PBI
@@ -16,6 +16,13 @@
 - Responsive/mobile lane selector
 - Scheduled production generation and GitHub Pages deployment at 00:23 and 12:23 UTC
 - PR validation CI with offline Python tests, compile validation, and Angular production build
+
+## Remaining season readiness work
+
+- Phase 3 separates Solo publication from Oracle availability.
+- Phase 4 retains the previous complete validated Teamplay snapshot when
+  professional evidence is insufficient. Today Teamplay excludes lanes without
+  current Solo input. Both active seasons remain 2026.
 
 ## Near-term technical priorities
 

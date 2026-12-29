@@ -9,12 +9,14 @@ from .config import DEFAULT_LANES, SUPPORTED_REGIONS, SUPPORTED_TIERS, SUPPORTED
 from .data_io import count_champions
 from .difficulty_history import load_history
 from .manifest import load_manifest, merge_manifest, write_manifest
+from .solo_snapshot import digest
 from .scraper import ScrapeConfig, scrape_to_file
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run scraper across region/tier/window matrix.")
     parser.add_argument("--output-root", default="apps/web/public/data")
+    parser.add_argument("--previous-root", type=Path, help="Isolated validated production data.")
     parser.add_argument("--regions", nargs="+", default=SUPPORTED_REGIONS, choices=SUPPORTED_REGIONS)
     parser.add_argument("--tiers", nargs="+", default=SUPPORTED_TIERS, choices=SUPPORTED_TIERS)
     parser.add_argument("--windows", nargs="+", default=SUPPORTED_WINDOWS, choices=SUPPORTED_WINDOWS)
@@ -38,6 +40,11 @@ def main() -> None:
         difficulty_history = load_history(args.difficulty_history_file)
 
     output_root = Path(args.output_root)
+    if args.previous_root:
+        previous = args.previous_root.resolve()
+        if (not previous.is_dir() or previous.is_relative_to(output_root.resolve())
+                or output_root.resolve().is_relative_to(previous)):
+            parser.error("Previous production data must be readable and isolated from output")
     output_root.mkdir(parents=True, exist_ok=True)
 
     datasets: List[Dict[str, object]] = []
@@ -71,6 +78,7 @@ def main() -> None:
                             window=window,
                             lanes=list(args.lanes),
                             output_path=output_path,
+                            previous_path=args.previous_root / rel_path if args.previous_root else None,
                         ),
                         headless=not args.headed,
                         difficulty_history=difficulty_history,
@@ -80,6 +88,7 @@ def main() -> None:
                     entry["is_partial"] = bool(meta.get("is_partial"))
                     entry["failed_lanes"] = list(meta.get("failed_lanes", []))
                     entry["warnings"] = list(meta.get("warnings", []))
+                    entry["sha256"] = digest(result)
                     entry["champion_count"] = count_champions(result.get("data", {}))
                     if entry["is_partial"]:
                         entry["status"] = "partial"

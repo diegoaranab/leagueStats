@@ -24,6 +24,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Restore previous production evidence
+        env:
+          PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: source .github/scripts/restore-production-data.sh
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -104,7 +109,13 @@ jobs:
         run: bash .github/scripts/checkout-difficulty-history.sh
 
       - name: Generate Solo Queue datasets
+        env:
+          DIFFICULTY_OBSERVATION_BATCH: ${{ github.run_id }}-${{ github.run_attempt }}
         run: |
+          previous_args=()
+          if [[ -n "$PREVIOUS_ROOT" ]]; then
+            previous_args=(--previous-root "$PREVIOUS_ROOT")
+          fi
           history_args=()
           if [[ -f "$HISTORY_FILE" ]]; then
             history_args=(--difficulty-history-file "$HISTORY_FILE")
@@ -115,6 +126,7 @@ jobs:
             --tiers $DATA_TIERS \
             --windows $DATA_WINDOWS \
             --lanes $DATA_LANES \
+            "${previous_args[@]}" \
             "${history_args[@]}" \
             --fail-fast
 
@@ -147,7 +159,12 @@ jobs:
 
       - name: Validate generated production data
         run: |
-          python3 .github/scripts/validate-production-data.py \
+          checks=(--protect-root "$RUNNER_TEMP/production-data-snapshot/data")
+          if [[ -z "$PREVIOUS_ROOT" ]]; then
+            checks+=(--complete)
+          fi
+          checks+=(--generated)
+          python3 .github/scripts/validate-production-data.py "${checks[@]}" \
             --root "$SOLO_OUTPUT_ROOT" \
             --regions $DATA_REGIONS \
             --tiers $DATA_TIERS \

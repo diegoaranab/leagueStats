@@ -1,5 +1,5 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { CommonModule, ViewportScroller } from '@angular/common';
+import { CommonModule, formatDate, ViewportScroller } from '@angular/common';
 import { Component, DestroyRef, OnInit, inject, ChangeDetectionStrategy, afterNextRender, ElementRef, Injector } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationStart, Router, RouterLink, Scroll } from '@angular/router';
@@ -94,6 +94,7 @@ export class ResultsPageComponent implements OnInit {
   get isLoading(): boolean { return this.requestState === 'loading'; }
   filtersOpen = false;
   private filterFocusSequence = 0;
+  private filterTrigger?: HTMLElement;
   availableLanes: Lane[] = [...LANE_OPTIONS];
   laneCounts: Partial<Record<Lane, number>> = {};
   champions: Champion[] = [];
@@ -210,7 +211,8 @@ export class ResultsPageComponent implements OnInit {
     this.updateQuery({ window });
   }
 
-  openFilters(): void {
+  openFilters(trigger?: HTMLElement): void {
+    this.filterTrigger = trigger;
     this.filtersOpen = true;
     const sequence = ++this.filterFocusSequence;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -249,7 +251,8 @@ export class ResultsPageComponent implements OnInit {
 
   restoreFilterFocus(): void {
     if (this.filtersOpen) return;
-    const target = this.element.nativeElement.querySelector<HTMLElement>('.filters-trigger')
+    const target = this.filterTrigger?.isConnected ? this.filterTrigger
+      : this.element.nativeElement.querySelector<HTMLElement>('.filters-trigger')
       ?? this.element.nativeElement.querySelector<HTMLElement>('h1');
     target?.focus();
   }
@@ -276,14 +279,37 @@ export class ResultsPageComponent implements OnInit {
     return this.dataset?.meta ?? null;
   }
 
+  get laneState() {
+    return this.datasetMeta?.lane_states?.[this.query.lane];
+  }
+  get historicalDate(): string {
+    const lane = this.laneState;
+    if (lane?.state !== 'historical' || !lane.evidence) return '';
+    const { acquired_at_utc, ranked_season } = lane.evidence;
+    const date = formatDate(acquired_at_utc, 'MMM d, y', 'en-US', 'UTC');
+    return ranked_season === this.datasetMeta?.ranked_season ? date : date + ' (Season ' + ranked_season + ')';
+  }
+  get recoveryNote(): string {
+    switch (this.laneState?.reason) {
+      case 'no_eligible': return 'No current picks qualify.';
+      case 'insufficient_source': return 'There isn’t enough recent ladder data.';
+      default: return 'We couldn’t load the latest data.';
+    }
+  }
   get warnings(): string[] { return this.datasetMeta?.warnings ?? []; }
   get failedLanes(): Lane[] { return this.datasetMeta?.failed_lanes ?? []; }
   get missingLanes(): Lane[] { return this.dataset ? this.laneOrder.filter(lane => !Array.isArray(this.dataset?.data[lane])) : []; }
   get hasDatasetWarning(): boolean {
+    if (this.laneState) return this.laneState.state !== 'fresh';
     return Boolean(this.datasetMeta?.is_partial || this.failedLanes.length || this.missingLanes.length ||
       this.warnings.some((warning) => /only had .* patch|datacompleteness|source dataset is partial/i.test(warning)));
   }
   get qualityMessage(): string {
+    switch (this.laneState?.state) {
+      case 'historical': return 'Historical picks and bans from ' + this.historicalDate;
+      case 'insufficient_data': return 'Insufficient data';
+      case 'unavailable': return 'Recommendations temporarily unavailable';
+    }
     const notes: string[] = [];
     if (this.failedLanes.length || this.warnings.some(w => /solo source dataset is partial/i.test(w))) notes.push('Ladder coverage is limited.');
     if (this.missingLanes.length) notes.push('Some lanes are unavailable.');
@@ -296,6 +322,7 @@ export class ResultsPageComponent implements OnInit {
   }
   get laneAvailability(): 'eligible' | 'filtered' | 'empty' | 'unavailable' {
     const lane = this.dataset?.data[this.query.lane];
+    if (this.laneState?.state === 'insufficient_data' || this.laneState?.state === 'unavailable') return 'unavailable';
     if (!Array.isArray(lane) || (this.failedLanes.includes(this.query.lane) && !lane.length)) return 'unavailable';
     if (!lane.length) return 'empty';
     return this.champions.length ? 'eligible' : 'filtered';
@@ -306,6 +333,10 @@ export class ResultsPageComponent implements OnInit {
       case 'unavailable': return 'Dataset unavailable';
       case 'failure': return 'Request failed';
       case 'success': {
+        if (this.laneState && this.laneState.state !== 'fresh') {
+          const filtered = this.laneAvailability === 'filtered' ? ' No matching picks.' : '';
+          return `${this.laneLabels[this.query.lane]}. ${this.qualityMessage}. ${this.recoveryNote}${filtered}`;
+        }
         if (this.laneAvailability === 'unavailable') return 'Selected lane unavailable';
         if (this.laneAvailability === 'empty') return 'No picks available in selected lane';
         if (this.laneAvailability === 'filtered') {
@@ -366,7 +397,7 @@ export class ResultsPageComponent implements OnInit {
         clearTimeout(this.spinnerTimer);
         this.dataset = dataset;
         this.easyClashLineup = this.query.mode === 'teamplay' ? buildEasyClashLineup(dataset) : null;
-        this.availableLanes = this.laneOrder.filter(lane => Array.isArray(dataset.data[lane]) && (dataset.data[lane]!.length > 0 || !this.failedLanes.includes(lane)));
+        this.availableLanes = dataset.meta.lane_states ? [...this.laneOrder] : this.laneOrder.filter(lane => Array.isArray(dataset.data[lane]) && (dataset.data[lane]!.length > 0 || !this.failedLanes.includes(lane)));
         this.laneCounts = this.laneOrder.reduce<Partial<Record<Lane, number>>>((counts, lane) => {
           if (Array.isArray(dataset.data[lane])) counts[lane] = dataset.data[lane]!.length;
           return counts;
@@ -400,6 +431,27 @@ export class ResultsPageComponent implements OnInit {
     if (meta.failed_lanes != null && (!Array.isArray(meta.failed_lanes) || meta.failed_lanes.some(lane => !this.laneOrder.includes(lane)))) return false;
     if (meta.leagues_used != null && !Array.isArray(meta.leagues_used)) return false;
     if (meta.patches_used != null && !Array.isArray(meta.patches_used)) return false;
+    if (meta.lane_states !== undefined) {
+      if (this.query.mode !== 'solo' || !meta.lane_states || typeof meta.ranked_season !== 'number' ||
+          !Number.isInteger(meta.ranked_season) ||
+          meta.region !== this.query.region || meta.tier !== this.query.tier || meta.window !== this.query.window) return false;
+      for (const lane of this.laneOrder) {
+        const item = meta.lane_states[lane];
+        const rows = dataset.data[lane];
+        if (!item || !Array.isArray(rows)) return false;
+        if (item.state === 'fresh' ? item.reason !== null : typeof item.reason !== 'string' || !item.reason) return false;
+        const insufficient = item.reason === 'no_eligible' || item.reason === 'insufficient_source';
+        if (item.state === 'historical' || item.state === 'fresh') {
+          const evidence = item.evidence;
+          if (!rows.length || !evidence || !Number.isInteger(evidence.ranked_season) ||
+              evidence.ranked_season > meta.ranked_season || !Array.isArray(evidence.warnings) ||
+              evidence.warnings.some(warning => typeof warning !== 'string') ||
+              typeof evidence.acquired_at_utc !== 'string' || !/(Z|\+00:00)$/.test(evidence.acquired_at_utc) ||
+              !Number.isFinite(Date.parse(evidence.acquired_at_utc)) ||
+              (item.state === 'fresh' && evidence.ranked_season !== meta.ranked_season)) return false;
+        } else if (item.state !== (insufficient ? 'insufficient_data' : 'unavailable') || rows.length || item.evidence !== null) return false;
+      }
+    }
     return this.laneOrder.every(lane => {
       const champions = dataset.data[lane];
       return champions == null || (Array.isArray(champions) && champions.every(champion => champion && typeof champion === 'object' && typeof champion.name === 'string'));

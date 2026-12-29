@@ -11,11 +11,17 @@ from pathlib import Path
 
 import yaml
 
-from test_ranked_season import BATCH, DAY, KEY, LEGACY, NEXT, dataset, observation
+from test_ranked_season import BATCH, DAY, KEY, LEGACY, NEXT, observation
+from snapshot_fixtures import solo
 from loltee_scraper.difficulty_history import load_history, new_history, write_history
 
 
 ROOT = Path(__file__).resolve().parents[3]
+
+
+def dataset(value=5):
+    return solo(at=f"{DAY}T00:30:00Z", batch=BATCH, season=NEXT, value=value,
+                context=("na", "gold", "7d"), lanes=["top"])
 
 
 class HistoryPersistenceTests(unittest.TestCase):
