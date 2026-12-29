@@ -5,7 +5,7 @@
     "difficulty_observation": {
       "source": "fresh",
       "date": "2026-12-29",
-      "batch": "52493758543-1"
+      "batch": "52523827270-1"
     },
     "region": "na",
     "tier": "master",
@@ -20,7 +20,7 @@
       "S+",
       "S-"
     ],
-    "generated_at_utc": "2026-12-29T10:28:30.383283+00:00",
+    "generated_at_utc": "2026-12-29T13:45:10.945144+00:00",
     "is_partial": true,
     "failed_lanes": [],
     "warnings": [
@@ -39,6 +39,7 @@
       "medium": "#FFD54F",
       "hard": "#FF5A5F"
     },
+    "empty_lanes": {},
     "mode": "teamplay",
     "oracle_source": "google-drive-api-oauth",
     "leagues_used": [
@@ -65,11 +66,11 @@
     "teamplay_ban_score_method": "teamplay_deny_v1",
     "teamplay_ban_score_formula": "0.70*normalized_role_adjusted_ban_rate + 0.20*normalized_role_pick_rate + 0.10*solo_strength_score",
     "eligibility_rule": "solo_pool && pro_pick_count>0 && (pro_pick_count+pro_ban_count)>=5",
-    "oracle_downloaded_at": "2026-12-29T09:44:30.511438Z",
-    "oracle_selected_at": "2026-12-29T09:44:30.511438Z",
+    "oracle_downloaded_at": "2026-12-29T12:48:33.124423Z",
+    "oracle_selected_at": "2026-12-29T12:48:33.124423Z",
     "oracle_last_match_at": "2026-12-20T14:34:31Z",
     "oracle_download_age_seconds": 0,
-    "oracle_data_age_seconds": 760199,
+    "oracle_data_age_seconds": 771242,
     "oracle_content_changed": false
   },
   "data": {

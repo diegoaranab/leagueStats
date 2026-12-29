@@ -3,9 +3,9 @@
     "source": "LoLalytics",
     "ranked_season": 2026,
     "difficulty_observation": {
-      "source": "fresh",
+      "source": "mixed",
       "date": "2026-12-29",
-      "batch": "52493758543-1"
+      "batch": "52523827270-1"
     },
     "region": "lan",
     "tier": "iron",
@@ -20,10 +20,12 @@
       "S+",
       "S-"
     ],
-    "generated_at_utc": "2026-12-29T10:01:26.682280+00:00",
-    "is_partial": false,
+    "generated_at_utc": "2026-12-29T13:10:30.315456+00:00",
+    "is_partial": true,
     "failed_lanes": [],
-    "warnings": [],
+    "warnings": [
+      "Lane bottom failed after 3 attempts (incomplete_load)."
+    ],
     "difficulty_method": "lane_relative_robust_recency_mastery_gap_pct_tertiles_v2",
     "difficulty_history_retention_days": 30,
     "difficulty_history_min_samples": 7,
@@ -36,6 +38,118 @@
       "easy": "#5BC0FF",
       "medium": "#FFD54F",
       "hard": "#FF5A5F"
+    },
+    "lane_states": {
+      "top": {
+        "state": "fresh",
+        "reason": null,
+        "evidence": {
+          "acquired_at_utc": "2026-12-29T13:09:46.760185+00:00",
+          "ranked_season": 2026,
+          "difficulty_observation": {
+            "source": "fresh",
+            "date": "2026-12-29",
+            "batch": "52523827270-1"
+          },
+          "warnings": [],
+          "sha256": "be91c9e8a5c0426e60c03fef0e03bee0397bc1b9b1b146f099cf3c274d46879d"
+        },
+        "diagnostics": {
+          "observed": 32,
+          "valid": 32,
+          "malformed": 0,
+          "rejected": 18,
+          "accepted": 14
+        }
+      },
+      "jungle": {
+        "state": "fresh",
+        "reason": null,
+        "evidence": {
+          "acquired_at_utc": "2026-12-29T13:09:53.472002+00:00",
+          "ranked_season": 2026,
+          "difficulty_observation": {
+            "source": "fresh",
+            "date": "2026-12-29",
+            "batch": "52523827270-1"
+          },
+          "warnings": [],
+          "sha256": "4be112299be82f23443a809cef566cb21f331e7e1e55fa2ac6ccfea6451785cb"
+        },
+        "diagnostics": {
+          "observed": 39,
+          "valid": 39,
+          "malformed": 0,
+          "rejected": 22,
+          "accepted": 17
+        }
+      },
+      "middle": {
+        "state": "fresh",
+        "reason": null,
+        "evidence": {
+          "acquired_at_utc": "2026-12-29T13:10:00.819557+00:00",
+          "ranked_season": 2026,
+          "difficulty_observation": {
+            "source": "fresh",
+            "date": "2026-12-29",
+            "batch": "52523827270-1"
+          },
+          "warnings": [],
+          "sha256": "94275e518d0d82bcee5c90c25a59c2bbd066686110398158b767f835710968b2"
+        },
+        "diagnostics": {
+          "observed": 31,
+          "valid": 31,
+          "malformed": 0,
+          "rejected": 18,
+          "accepted": 13
+        }
+      },
+      "bottom": {
+        "state": "historical",
+        "reason": "incomplete_load",
+        "evidence": {
+          "acquired_at_utc": "2026-12-29T10:01:26.682280+00:00",
+          "ranked_season": 2026,
+          "difficulty_observation": {
+            "source": "fresh",
+            "date": "2026-12-29",
+            "batch": "52493758543-1"
+          },
+          "warnings": [],
+          "sha256": "427bc8ced0ffc862b0bbd0bb43f094610bcc6c769b550d4b212a150a6c93f211"
+        },
+        "diagnostics": {
+          "observed": 20,
+          "valid": 20,
+          "malformed": 0,
+          "rejected": 10,
+          "accepted": 10
+        }
+      },
+      "support": {
+        "state": "fresh",
+        "reason": null,
+        "evidence": {
+          "acquired_at_utc": "2026-12-29T13:10:30.261824+00:00",
+          "ranked_season": 2026,
+          "difficulty_observation": {
+            "source": "fresh",
+            "date": "2026-12-29",
+            "batch": "52523827270-1"
+          },
+          "warnings": [],
+          "sha256": "368ce927e29d9287657b9c484d89f7468f111f3a849c783d32c8da1aa3c17138"
+        },
+        "diagnostics": {
+          "observed": 36,
+          "valid": 36,
+          "malformed": 0,
+          "rejected": 21,
+          "accepted": 15
+        }
+      }
     }
   },
   "data": {

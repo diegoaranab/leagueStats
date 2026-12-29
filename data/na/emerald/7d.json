@@ -5,7 +5,7 @@
     "difficulty_observation": {
       "source": "fresh",
       "date": "2026-12-29",
-      "batch": "52493758543-1"
+      "batch": "52523827270-1"
     },
     "region": "na",
     "tier": "emerald",
@@ -20,7 +20,7 @@
       "S+",
       "S-"
     ],
-    "generated_at_utc": "2026-12-29T09:56:04.069264+00:00",
+    "generated_at_utc": "2026-12-29T13:03:17.952959+00:00",
     "is_partial": false,
     "failed_lanes": [],
     "warnings": [],
@@ -36,6 +36,118 @@
       "easy": "#5BC0FF",
       "medium": "#FFD54F",
       "hard": "#FF5A5F"
+    },
+    "lane_states": {
+      "top": {
+        "state": "fresh",
+        "reason": null,
+        "evidence": {
+          "acquired_at_utc": "2026-12-29T13:02:39.706827+00:00",
+          "ranked_season": 2026,
+          "difficulty_observation": {
+            "source": "fresh",
+            "date": "2026-12-29",
+            "batch": "52523827270-1"
+          },
+          "warnings": [],
+          "sha256": "3b786cd2302addc1b8db0d8bfc88c7effbc03b79c298a03568bdabd818e2ccff"
+        },
+        "diagnostics": {
+          "observed": 95,
+          "valid": 95,
+          "malformed": 0,
+          "rejected": 73,
+          "accepted": 22
+        }
+      },
+      "jungle": {
+        "state": "fresh",
+        "reason": null,
+        "evidence": {
+          "acquired_at_utc": "2026-12-29T13:02:49.238983+00:00",
+          "ranked_season": 2026,
+          "difficulty_observation": {
+            "source": "fresh",
+            "date": "2026-12-29",
+            "batch": "52523827270-1"
+          },
+          "warnings": [],
+          "sha256": "7396d068fb90d509629e277c3422e727b1f16de0aae14ae1e7c03a9dbd3f9bbd"
+        },
+        "diagnostics": {
+          "observed": 73,
+          "valid": 73,
+          "malformed": 0,
+          "rejected": 44,
+          "accepted": 29
+        }
+      },
+      "middle": {
+        "state": "fresh",
+        "reason": null,
+        "evidence": {
+          "acquired_at_utc": "2026-12-29T13:02:59.530319+00:00",
+          "ranked_season": 2026,
+          "difficulty_observation": {
+            "source": "fresh",
+            "date": "2026-12-29",
+            "batch": "52523827270-1"
+          },
+          "warnings": [],
+          "sha256": "df5f9ef4c86772034eba83c2e71719b1abf3e55f608698c1bb7935423b4a2315"
+        },
+        "diagnostics": {
+          "observed": 87,
+          "valid": 87,
+          "malformed": 0,
+          "rejected": 57,
+          "accepted": 30
+        }
+      },
+      "bottom": {
+        "state": "fresh",
+        "reason": null,
+        "evidence": {
+          "acquired_at_utc": "2026-12-29T13:03:08.370935+00:00",
+          "ranked_season": 2026,
+          "difficulty_observation": {
+            "source": "fresh",
+            "date": "2026-12-29",
+            "batch": "52523827270-1"
+          },
+          "warnings": [],
+          "sha256": "d90b027a3181513ac7abe501333af51bc93b93b85e4d126868e02d2d7fe36e08"
+        },
+        "diagnostics": {
+          "observed": 53,
+          "valid": 53,
+          "malformed": 0,
+          "rejected": 36,
+          "accepted": 17
+        }
+      },
+      "support": {
+        "state": "fresh",
+        "reason": null,
+        "evidence": {
+          "acquired_at_utc": "2026-12-29T13:03:17.903334+00:00",
+          "ranked_season": 2026,
+          "difficulty_observation": {
+            "source": "fresh",
+            "date": "2026-12-29",
+            "batch": "52523827270-1"
+          },
+          "warnings": [],
+          "sha256": "0f2a9de04f8514a3cb25caea4908f415b1db0b891b60138aa8b4329992d0de04"
+        },
+        "diagnostics": {
+          "observed": 67,
+          "valid": 67,
+          "malformed": 0,
+          "rejected": 44,
+          "accepted": 23
+        }
+      }
     }
   },
   "data": {
