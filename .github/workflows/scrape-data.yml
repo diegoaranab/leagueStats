@@ -100,14 +100,22 @@ jobs:
           path: ${{ runner.temp }}/oracle-cache
           key: ${{ env.ORACLE_CACHE_PREFIX }}${{ github.run_id }}
 
+      - name: Load difficulty history for scoring
+        run: bash .github/scripts/checkout-difficulty-history.sh
+
       - name: Generate Solo Queue datasets
         run: |
+          history_args=()
+          if [[ -f "$HISTORY_FILE" ]]; then
+            history_args=(--difficulty-history-file "$HISTORY_FILE")
+          fi
           python -m loltee_scraper.run_matrix \
             --output-root "$SOLO_OUTPUT_ROOT" \
             --regions $DATA_REGIONS \
             --tiers $DATA_TIERS \
             --windows $DATA_WINDOWS \
             --lanes $DATA_LANES \
+            "${history_args[@]}" \
             --fail-fast
 
       - name: Generate Teamplay datasets

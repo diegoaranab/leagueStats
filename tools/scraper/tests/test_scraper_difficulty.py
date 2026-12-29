@@ -4,6 +4,7 @@ import unittest
 from datetime import date, timedelta
 
 from loltee_scraper.build_teamplay import build_teamplay_dataset
+from loltee_scraper.difficulty_history import new_history
 from loltee_scraper.difficulty_scoring import build_series_key
 from loltee_scraper.oracle_teamplay import (
     OracleChampionStats,
@@ -80,7 +81,7 @@ class ScraperDifficultyIntegrationTests(unittest.TestCase):
             "Stable": 10.0,
             "HistoricallyLow": 0.0,
         }
-        history = {
+        history = new_history() | {
             "series": {
                 build_series_key(
                     region="lan",

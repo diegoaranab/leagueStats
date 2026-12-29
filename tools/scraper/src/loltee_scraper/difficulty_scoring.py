@@ -6,6 +6,8 @@ from datetime import date
 from statistics import median
 from typing import Any, Mapping, Sequence
 
+from .ranked_season import ACTIVE_SEASON, RankedSeason, history_year
+
 
 RETENTION_DAYS = 30
 MIN_HISTORY_SAMPLES = 7
@@ -42,8 +44,9 @@ def select_history_series(
     window: str,
     lane: str,
     champion: str,
+    season: RankedSeason = ACTIVE_SEASON,
 ) -> Sequence[Mapping[str, Any]]:
-    if history is None:
+    if history is None or history_year(history) != season.year:
         return ()
     series = history.get("series")
     if not isinstance(series, Mapping):
@@ -129,9 +132,11 @@ def compute_difficulty_score(
     champion: str,
     current_observation_date: date,
     current_value: float,
+    season: RankedSeason = ACTIVE_SEASON,
 ) -> DifficultyScore:
     persisted = select_history_series(
         history,
+        season=season,
         region=region,
         tier=tier,
         window=window,

@@ -15,7 +15,8 @@ MIDNIGHT_HISTORY_CONDITION = (
     "${{ always() && github.event_name == 'schedule' && "
     "github.event.schedule == '23 0 * * *' }}"
 )
-HISTORY_ARTIFACT = "difficulty-history-solo-matrix"
+HISTORY_ARTIFACT = "difficulty-history-solo-matrix-"
+HISTORY_SCRIPT = ".github/scripts/checkout-difficulty-history.sh"
 
 
 class DeployWorkflowTests(unittest.TestCase):
@@ -166,9 +167,16 @@ class DeployWorkflowTests(unittest.TestCase):
         generate = self.step_named(prepare, "Generate Solo Queue datasets")
 
         self.assertIn("--require-production-current", resolver["run"])
-        self.assertIn("git ls-remote --exit-code --heads origin difficulty-history", load["run"])
-        self.assertIn("git show FETCH_HEAD:difficulty-history.json", load["run"])
-        self.assertIn("using snapshot fallback", load["run"])
+        self.assertIn(HISTORY_SCRIPT, load["run"])
+        script = (REPOSITORY_ROOT / HISTORY_SCRIPT).read_text()
+        self.assertIn("loltee_scraper.ranked_season", script)
+        self.assertIn("git worktree add --detach", script)
+        self.assertNotIn("git push", script)
+        preview = (WORKFLOW_PATH.parent / "scrape-data.yml").read_text()
+        self.assertIn(HISTORY_SCRIPT, preview)
+        self.assertIn("--difficulty-history-file", preview)
+        self.assertNotIn("git push", preview)
+        self.assertNotIn("loltee_scraper.difficulty_history", preview)
         self.assertNotIn("git push", load["run"])
         self.assertLess(prepare["steps"].index(load), prepare["steps"].index(generate))
         self.assertIn("--difficulty-history-file", generate["run"])
@@ -256,11 +264,16 @@ class DeployWorkflowTests(unittest.TestCase):
         )
 
         self.assertEqual(download["uses"], "actions/download-artifact@v4")
-        self.assertEqual(download["with"]["name"], HISTORY_ARTIFACT)
+        self.assertEqual(
+            download["with"]["name"],
+            HISTORY_ARTIFACT + "${{ needs.prepare-data.outputs.history_batch }}",
+        )
         self.assertNotIn("continue-on-error", download)
         self.assertNotIn("if", download)
         self.assertLess(history_job["steps"].index(download), history_job["steps"].index(merge))
-        self.assertEqual(upload["with"]["name"], HISTORY_ARTIFACT)
+        self.assertEqual(
+            upload["with"]["name"], HISTORY_ARTIFACT + "${{ steps.history_state.outputs.batch }}",
+        )
         self.assertEqual(upload["with"]["if-no-files-found"], "error")
 
     def test_only_midnight_schedule_mutates_history_from_fresh_solo_data(self) -> None:
@@ -281,6 +294,27 @@ class DeployWorkflowTests(unittest.TestCase):
             in "\n".join(step.get("run", "") for step in job["steps"])
         ]
         self.assertEqual(history_writers, ["persist-difficulty-history"])
+
+    def test_writer_uses_scoring_revision_generation_date_and_attempt(self):
+        prepare = self.jobs["prepare-data"]
+        writer = self.jobs["persist-difficulty-history"]
+        load = self.step_named(prepare, "Load difficulty history for scoring")
+        self.assertIn("${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}", load["run"])
+        generate = self.step_named(prepare, "Generate Solo Queue datasets")
+        self.assertEqual(
+            generate["env"]["DIFFICULTY_OBSERVATION_BATCH"], prepare["outputs"]["history_batch"]
+        )
+        self.assertIn(HISTORY_SCRIPT, self.step_named(writer, "Load existing difficulty history")["run"])
+        merge = self.step_named(writer, "Merge daily Solo observations")
+        self.assertIn('"$HISTORY_BASE" != "$CURRENT_BASE"', merge["run"])
+        self.assertIn('--batch "$HISTORY_BATCH"', merge["run"])
+        self.assertIn('--date "$HISTORY_DATE"', merge["run"])
+        self.assertNotIn("date -u", merge["run"])
+        commit = self.step_named(writer, "Commit history only when changed")["run"]
+        self.assertIn('git add -- "$HISTORY_FILE"', commit)
+        self.assertIn('"$main" != "$GITHUB_SHA"', commit)
+        self.assertNotIn("--force", commit)
+        self.assertNotIn("git rm", commit)
 
     def test_pages_deployment_requires_successful_build_output(self) -> None:
         build = self.jobs["build"]

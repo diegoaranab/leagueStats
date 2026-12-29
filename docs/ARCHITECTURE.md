@@ -30,8 +30,11 @@ Raw mastery-gap observation -> daily persisted history
                             -> lane/context-relative difficulty classification
 ```
 
-Daily observations live in `difficulty-history.json` on the dedicated
-`difficulty-history` branch. Scoring combines available history with the current
+The dedicated `difficulty-history` branch stores a separate rolling file per
+ranked season. The original `difficulty-history.json` is reserved for 2026.
+`ranked_season.py` selects the active file and eligible windows independently
+of Oracle. Inactive files remain archived in place.
+Scoring combines selected history with the current
 observation; smoothing starts at seven distinct daily samples and uses up to
 30 days of history. Without sufficient samples, scoring uses the current
 mastery gap. Easy / Medium / Hard classifications compare champions within the
@@ -110,9 +113,9 @@ manually run **Deploy Web to GitHub Pages**; manual runs refresh by default. All
 production runs share the `pages` concurrency group with cancellation of
 in-progress runs disabled.
 
-Generation loads existing Difficulty history for scoring. Only the **00:23 UTC
+Production and preview generation load the selected season for scoring. Only the **00:23 UTC
 scheduled run** persists daily observations on `difficulty-history`, using a
-complete Solo matrix artifact. Push, manual, and 12:23 UTC runs do not write
+complete Solo matrix artifact tied to the original scrape date and run attempt. Push, manual, and 12:23 UTC runs do not write
 history. Unlike `production-data`, which is the last-known-good deployable
 snapshot, `difficulty-history` stores the rolling observations used by Difficulty
 scoring. See [Difficulty v2 History](DIFFICULTY_HISTORY.md) for details.

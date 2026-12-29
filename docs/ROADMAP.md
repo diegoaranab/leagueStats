@@ -12,7 +12,7 @@
 - Teamplay v3 ranking with role-specific pick and ban evidence
 - Solo Recommended Bans based on positive PBI
 - Teamplay Recommended Bans with separate denial ranking
-- Difficulty v2 daily history and historical smoothing
+- Difficulty v2 daily history and smoothing isolated by ranked season
 - Responsive/mobile lane selector
 - Scheduled production generation and GitHub Pages deployment at 00:23 and 12:23 UTC
 - PR validation CI with offline Python tests, compile validation, and Angular production build

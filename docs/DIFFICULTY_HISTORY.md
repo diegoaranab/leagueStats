@@ -3,14 +3,28 @@
 Difficulty v2 uses persisted daily Solo observations to stabilize champion difficulty without
 changing the underlying `mastery_gap_pct` calculation or the Easy/Medium/Hard presentation.
 
-## Storage
+## Ranked season and storage
 
-The scheduled `23 0 * * *` UTC production run updates `difficulty-history.json` on the dedicated
-`difficulty-history` branch. The state file is not stored on `main`. Push deployments, manual
-deployments, and the `23 12 * * *` UTC production run do not mutate history.
+[ranked_season.py](../tools/scraper/src/loltee_scraper/ranked_season.py) selects one
+reviewed ranked season. **2026 remains active**, including across January 1.
+The calendar, patch number, Oracle professional season, Drive file and cache never
+select a ranked season. An unknown, missing or ambiguous selection fails before use.
+`python -m loltee_scraper.ranked_season` prints the selected filename.
 
-Schema version 1 stores one observation per UTC date for each
-`region|tier|window|lane|champion` series:
+Each season owns one file on the operational `difficulty-history` branch. No state
+is stored on `main`. The existing `difficulty-history.json` belongs permanently to
+2026 and remains schema version 1, with no migration or rewrite at cutover. Later
+seasons use `difficulty-history-<year>.json` with version 2 and one additional
+top-level integer `ranked_season` matching the selected year. A renamed legacy file
+cannot seed another season. A mismatched file fails validation.
+
+The last rolling file becomes the archive simply by leaving it in place. Only
+the selected file receives retention or same-day replacement. No archived values
+are included automatically, even if their dates are recent. The archive contains
+only the surviving 30-day state. Older revisions may still be inspected in Git.
+
+Both versions store one observation per UTC date and exact
+`region|tier|window|lane|champion` series. The legacy shape is shown below.
 
 ```json
 {
@@ -30,14 +44,85 @@ Schema version 1 stores one observation per UTC date for each
 }
 ```
 
-Only complete Solo matrices are eligible. Missing champions remain missing, and champions with a
-missing or null `mastery_gap_pct` are skipped rather than represented by a synthetic zero. A rerun
-replaces the observation for the same UTC date and series. Each series retains only observations in
-the latest 30-day UTC window.
+## Eligible daily evidence
+
+Only the **00:23 UTC** scheduled Pages generation uploads and persists a complete
+Solo matrix. The 12:23 UTC schedule, pushes, manual runs, snapshot reuse, Pages
+recovery and preview validation cannot write observations. Missing champions or
+null mastery gaps stay missing. A fresh rerun replaces its eligible contexts for
+that date, including removing champions now absent. Excluded contexts never
+replace valid same-day evidence. Each series retains at most 30 UTC dates.
+
+The live scraper stamps `meta.ranked_season` and `meta.difficulty_observation`
+when the Solo source is collected. Only `source=fresh` can accumulate. The UTC
+observation date and Solo generation timestamp must match the UTC day captured
+before the scrape. The batch must match the generating workflow run and attempt.
+A delayed write uses the original date. A matrix spanning UTC midnight fails
+closed. Republishing must preserve source dates and set the source to
+`historical`, `published` or `replay` as appropriate. Teamplay is never eligible.
+Older unmarked datasets remain readable but the production writer rejects them.
+Never regenerate fresh metadata for a fallback.
+
+A 7d or 14d aggregate can still contain previous-season matches after a ranked
+reset. A recent scrape alone cannot establish coverage. A new `RankedSeason`
+defaults to **no eligible windows**. Its `eligible_windows` tuple explicitly
+allows reviewed windows for accumulation. All others are marked `transition` and
+excluded again by the writer. A specific dataset can also be marked `transition`.
+Confirm coverage independently for each window, including `current`. No reset
+date or waiting period is inferred. This controls historical accumulation only.
+The displayed current statistic can still reflect mixed matches. All three
+windows remain enabled for 2026.
+
+The writer checks the history revision used for scoring, rejects a stale merge
+or superseded main revision, validates before atomic replacement and stages only
+the active path on a detached checkout. A normal fast-forward push rejects a
+concurrent writer. Missing operational state, a deleted season file or malformed
+active history requires investigation. Never repair it by publishing empty state.
+
+## Future cutover and rollback
+
+1. Record the current main and operational SHAs. Inspect the validated final
+   state with `git show <history-sha>:<filename>` in a temporary directory.
+   Verify coverage and obtain separate approval for the new ranked season.
+2. In a reviewed PR, add one `RankedSeason` to `REVIEWED_SEASONS` and select
+   its year with `resolve_season` in the same module. Keep the legacy identity
+   and all prior entries. Update the activation assertions in tests. Leave
+   unverified windows disabled until separately reviewed. No workflow or Oracle
+   changes are needed.
+3. Run offline tests and replay frozen data. Verify the candidate starts with
+   zero prior samples and the old file remains byte-identical. Verify CI and
+   the automatic deployment after merge. An absent new file starts empty in
+   memory. Only the first eligible scheduled write creates it. Confirm the
+   new filename, source dates and unchanged archive on the operational branch.
+4. To roll back, restore the previous reviewed selector and window policy by PR.
+   Verify the deployment and previously recorded file before the next scheduled
+   write. Scoring still ignores expired dates. Resumed writes apply normal
+   retention to the reactivated file. The newer file remains intact. To recover
+   older state, inspect `git log origin/difficulty-history -- <filename>`, extract
+   the reviewed revision and validate it with `load_history(..., season=...)`.
+   Any operational restoration or historical reuse requires separate approval.
+   Never force-push, combine seasons or redate observations.
+
+### Frozen regression replay
+
+Export one validated production `data/` tree and the matching season file to
+temporary paths. Use the same snapshots for both interpreters. Operational
+history may have advanced since publication. The reference is the baseline
+calculation on these inputs, including the original Solo timestamps.
+
+```bash
+replay=tools/scraper/tests/replay_difficulty.py
+PYTHONPATH="$baseline/tools/scraper/src" python "$replay" "$data" "$history" > "$tmp/baseline.json"
+PYTHONPATH=tools/scraper/src python "$replay" "$data" "$history" > "$tmp/candidate.json"
+cmp "$tmp/baseline.json" "$tmp/candidate.json"
+```
+
+The replay recalculates mastery, ranks, scores, samples, labels and metadata
+from each Solo lane. Only the two additive provenance fields are excluded.
 
 ## Difficulty v2 scoring
 
-Each scrape selects the exact `region|tier|window|lane|champion` series and combines it with the
+Within the selected season each scrape selects the exact `region|tier|window|lane|champion` series and combines it with the
 current UTC day's `mastery_gap_pct`. Only observations from the last 30 days are eligible. Missing
 days stay missing: they are not interpolated or replaced with zero. Future observations are ignored.
 If history already includes the current UTC date, the current scrape replaces that value in memory

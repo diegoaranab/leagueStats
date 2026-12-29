@@ -24,7 +24,7 @@ def main() -> None:
     parser.add_argument(
         "--difficulty-history-file",
         type=Path,
-        help="Optional validated difficulty-history.json used read-only for v2 scoring.",
+        help="Optional history file for the configured ranked season (read-only).",
     )
     args = parser.parse_args()
 

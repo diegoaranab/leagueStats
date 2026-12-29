@@ -3,6 +3,7 @@ from __future__ import annotations
 import unittest
 from datetime import date, timedelta
 
+from loltee_scraper.difficulty_history import new_history
 from loltee_scraper.difficulty_scoring import (
     MAD_SCALE_FACTOR,
     build_series_key,
@@ -36,7 +37,7 @@ def observation(age_days: int, value: float) -> dict[str, object]:
 def history_for(items: list[dict[str, object]], **overrides: str) -> dict[str, object]:
     context = CONTEXT | overrides
     key = build_series_key(**context)
-    return {"series": {key: items}}
+    return new_history() | {"series": {key: items}}
 
 
 class EffectiveSeriesTests(unittest.TestCase):
@@ -118,7 +119,7 @@ class EffectiveSeriesTests(unittest.TestCase):
             build_series_key(**(CONTEXT | {"window": "14d"})): [observation(1, 400.0)],
             build_series_key(**(CONTEXT | {"champion": "Lux"})): [observation(1, 500.0)],
         }
-        history = {"series": series}
+        history = new_history() | {"series": series}
 
         selected = select_history_series(history, **CONTEXT)
         result = compute_difficulty_score(
