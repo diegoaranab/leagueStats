@@ -67,6 +67,8 @@ def run():
             controls = page.locator('.ranking-filters') if inline else page.get_by_role('dialog')
             controls.get_by_role('combobox', name=label, exact=True).click()
             page.get_by_role('option', name=option, exact=True).click()
+            # Reopening the same select during its exit animation targets the outgoing panel.
+            expect(page.locator('.cdk-overlay-pane [role="listbox"]')).to_have_count(0)
             if not inline:
                 page.get_by_role('button', name='Close filters').click()
 

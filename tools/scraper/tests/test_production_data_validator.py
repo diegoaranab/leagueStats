@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from snapshot_fixtures import write_snapshot
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 VALIDATOR = REPOSITORY_ROOT / ".github" / "scripts" / "validate-production-data.py"
@@ -16,7 +17,7 @@ class ProductionDataValidatorTests(unittest.TestCase):
     def setUp(self) -> None:
         self.temp_dir = tempfile.TemporaryDirectory()
         self.root = Path(self.temp_dir.name)
-        self.write_snapshot()
+        write_snapshot(self.root)
 
     def tearDown(self) -> None:
         self.temp_dir.cleanup()
@@ -24,46 +25,6 @@ class ProductionDataValidatorTests(unittest.TestCase):
     def write_json(self, path: Path, payload: dict) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload), encoding="utf-8")
-
-    def write_snapshot(self) -> None:
-        entries = []
-        for mode, prefix in (("solo", Path()), ("teamplay", Path("teamplay"))):
-            relative = prefix / "na" / "iron" / "current.json"
-            public_path = f"/data/{relative.as_posix()}"
-            entries.append(
-                {
-                    "mode": mode,
-                    "region": "na",
-                    "tier": "iron",
-                    "window": "current",
-                    "path": public_path,
-                    "status": "ok",
-                    "is_partial": False,
-                    "failed_lanes": [],
-                    "champion_count": 1,
-                }
-            )
-            self.write_json(
-                self.root / relative,
-                {
-                    "meta": {"is_partial": False, "failed_lanes": []},
-                    "data": {"top": [{"name": "Aatrox"}]},
-                },
-            )
-
-        self.write_json(
-            self.root / "manifest.json",
-            {
-                "supported": {
-                    "regions": ["na"],
-                    "tiers": ["iron"],
-                    "windows": ["current"],
-                    "lanes": ["top"],
-                    "modes": ["solo", "teamplay"],
-                },
-                "datasets": entries,
-            },
-        )
 
     def run_validator(self) -> subprocess.CompletedProcess[str]:
         return subprocess.run(

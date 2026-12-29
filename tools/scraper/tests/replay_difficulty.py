@@ -22,6 +22,10 @@ def main(data_root: Path, history_file: Path) -> None:
         path = entry["path"].removeprefix("/data/")
         dataset = json.loads((data_root / path).read_text())
         meta = dataset["meta"]
+        if meta.get("is_partial") or any(
+            state["state"] != "fresh" for state in meta.get("lane_states", {}).values()
+        ):
+            raise ValueError(f"Replay requires healthy Solo evidence in {path}")
         config = ScrapeConfig(region=meta["region"], tier=meta["tier"], window=meta["window"])
         dataset["meta"] = build_dataset_meta(
             config=config,
@@ -29,6 +33,9 @@ def main(data_root: Path, history_file: Path) -> None:
             failed_lanes=meta["failed_lanes"],
             warnings=meta["warnings"],
         )
+        # Pre-season-aware interpreters only supported the legacy 2026 input.
+        if meta.get("ranked_season", 2026) != dataset["meta"].get("ranked_season", 2026):
+            raise ValueError(f"Cannot replay a different season in {path}")
         for lane in dataset["data"].values():
             for champion in lane:
                 for field in list(champion):

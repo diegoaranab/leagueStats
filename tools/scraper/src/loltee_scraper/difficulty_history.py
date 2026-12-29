@@ -9,6 +9,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any, Iterable, Mapping, Sequence
 
+from .solo_snapshot import validate_solo
 from .ranked_season import (
     ACTIVE_SEASON,
     LEGACY_SCHEMA_VERSION,
@@ -240,8 +241,9 @@ def collect_solo_observations(
     observation_date: date,
     season: RankedSeason = ACTIVE_SEASON,
     batch: str | None = None,
+    require_lane_states: bool = False,
 ) -> tuple[list[tuple[str, dict[str, Any]]], set[tuple[str, str, str, str]]]:
-    """Only eligible datasets can replace a context, including on same-day retries."""
+    """Only eligible lanes can replace a context, including on same-day retries."""
 
     datasets: list[tuple[str, str, str, Mapping[str, Any]]] = []
     for region in regions:
@@ -272,6 +274,28 @@ def collect_solo_observations(
                             f"Solo dataset {dataset_path} has {field}={meta.get(field)!r}; "
                             f"expected {expected!r}"
                         )
+                if "lane_states" in meta:
+                    try:
+                        validate_solo(dataset, (region, tier, window), lanes, season=season)
+                    except (KeyError, TypeError, ValueError) as exc:
+                        raise HistoryValidationError(f"Invalid Solo artifact {dataset_path}: {exc}") from exc
+                    attempt = meta["difficulty_observation"]
+                    if (batch is None or not batch or attempt["batch"] != batch or
+                            attempt["date"] != observation_date.isoformat()):
+                        raise HistoryValidationError("Unexpected Solo generation batch or date")
+                    eligible = {}
+                    for lane, state in meta["lane_states"].items():
+                        if state["state"] != "fresh":
+                            continue
+                        evidence = state["evidence"]
+                        if _source_date(evidence["acquired_at_utc"]) != observation_date:
+                            raise HistoryValidationError("Solo lane spans UTC dates")
+                        if _eligible({**meta, **evidence}, season, observation_date, batch):
+                            eligible[lane] = data[lane]
+                    datasets.append((region, tier, window, eligible))
+                    continue
+                if require_lane_states:
+                    raise HistoryValidationError("Scheduled artifact is missing lane states")
                 if meta.get("is_partial") is not False or meta.get("failed_lanes") != []:
                     raise HistoryValidationError(f"Solo dataset {dataset_path} is partial")
                 for lane in lanes:
@@ -286,9 +310,11 @@ def collect_solo_observations(
 
     observations: list[tuple[str, dict[str, Any]]] = []
     for region, tier, window, data in datasets:
-        for lane in lanes:
+        for lane, champions in data.items():
+            if lane not in lanes:
+                continue
             names: set[str] = set()
-            for champion in data[lane]:
+            for champion in champions:
                 if not isinstance(champion, dict):
                     raise HistoryValidationError(
                         f"Solo context {region}/{tier}/{window}/{lane} contains a "
@@ -310,8 +336,8 @@ def collect_solo_observations(
                 observations.append((key, observation))
     contexts = {
         (region, tier, window, lane)
-        for region, tier, window, _ in datasets
-        for lane in lanes
+        for region, tier, window, data in datasets
+        for lane in lanes if lane in data
     }
     return observations, contexts
 
@@ -394,6 +420,7 @@ def merge_solo_matrix(
     updated_at_utc: datetime | None = None,
     season: RankedSeason = ACTIVE_SEASON,
     batch: str | None = None,
+    require_lane_states: bool = False,
 ) -> dict[str, Any]:
     observations, contexts = collect_solo_observations(
         data_root,
@@ -404,6 +431,7 @@ def merge_solo_matrix(
         observation_date=observation_date,
         season=season,
         batch=batch,
+        require_lane_states=require_lane_states,
     )
     if not contexts:
         _validate_season(history, season)
@@ -478,6 +506,7 @@ def main() -> None:
         lanes=args.lanes,
         observation_date=args.date,
         batch=args.batch,
+        require_lane_states=True,
     )
     if merged == history:
         print("No eligible changes to difficulty history.")

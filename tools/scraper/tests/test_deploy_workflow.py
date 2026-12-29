@@ -27,6 +27,7 @@ class DeployWorkflowTests(unittest.TestCase):
             cls.workflow_text,
             Loader=yaml.BaseLoader,
         )
+        cls.restore = (REPOSITORY_ROOT / ".github/scripts/restore-production-data.sh").read_text()
         cls.jobs = cls.workflow["jobs"]
 
     @staticmethod
@@ -52,18 +53,19 @@ class DeployWorkflowTests(unittest.TestCase):
     def test_frontend_only_push_reuses_existing_valid_snapshot(self) -> None:
         prepare = self.jobs["prepare-data"]
         selection = self.step_named(prepare, "Select production data source")
-        command = selection["run"]
+        self.assertIn("source .github/scripts/restore-production-data.sh", selection["run"])
+        command = self.restore + selection["run"]
 
         self.assertIn('[[ "$EVENT_NAME" == "push" ]]', command)
         self.assertIn("git ls-remote --exit-code --heads origin production-data", command)
-        self.assertIn("git archive refs/remotes/origin/production-data data", command)
+        self.assertIn("git archive refs/remotes/origin/production-data", command)
         self.assertIn("validate-production-data.py", command)
         self.assertIn("snapshot_valid=true", command)
         self.assertIn("refresh=false", command)
         self.assertIn("needs_persistence=false", command)
         self.assertIn("snapshot_reused=true", command)
-        self.assertIn('reason="the production-data snapshot is invalid"', command)
-        self.assertIn('reason="the production-data branch does not exist yet"', command)
+        self.assertIn("The production-data snapshot is invalid", command)
+        self.assertIn("The production-data branch does not exist yet", command)
 
     def test_missing_or_invalid_snapshot_can_bootstrap_from_deployed_pages(self) -> None:
         prepare = self.jobs["prepare-data"]
@@ -72,29 +74,22 @@ class DeployWorkflowTests(unittest.TestCase):
 
         self.assertEqual(pages["uses"], "actions/configure-pages@v5")
         self.assertEqual(pages["continue-on-error"], "true")
+        selection = self.restore + selection
         self.assertIn("PAGES_BASE_URL", selection)
         self.assertIn("recover-pages-data.py", selection)
         self.assertIn('--base-url "$PAGES_BASE_URL"', selection)
-        self.assertIn('[[ "$snapshot_valid" == "false" ]]', selection)
+        self.assertIn('[[ "$snapshot_valid" == "false"', selection)
         self.assertIn("snapshot_bootstrapped=true", selection)
-        self.assertIn(
-            'reason="$reason; deployed Pages recovery was unavailable or invalid"',
-            selection,
-        )
+        self.assertIn("Deployed Pages recovery was unavailable or invalid", selection)
 
     def test_invalid_pages_recovery_falls_back_to_full_generation(self) -> None:
-        selection = self.step_named(
-            self.jobs["prepare-data"],
-            "Select production data source",
-        )["run"]
-        recovery_failure = selection.split(
-            'reason="$reason; deployed Pages recovery was unavailable or invalid"',
-            maxsplit=1,
-        )[0].rsplit("else", maxsplit=1)[1]
-
+        selection = self.step_named(self.jobs["prepare-data"], "Select production data source")["run"]
         self.assertIn("refresh=true", selection)
-        self.assertNotIn("refresh=false", recovery_failure)
-        self.assertNotIn("needs_persistence=false", recovery_failure)
+        self.assertIn('-n "$previous_root"', selection)
+        self.assertIn('previous_root=""', self.restore)
+        validation = self.step_named(self.jobs["prepare-data"], "Validate selected production data")["run"]
+        self.assertIn('checks+=(--complete)', validation)
+        self.assertIn('--protect-root', validation)
 
     def test_pages_bootstrap_and_fresh_generation_request_persistence(self) -> None:
         selection = self.step_named(
@@ -113,7 +108,7 @@ class DeployWorkflowTests(unittest.TestCase):
             self.jobs["prepare-data"],
             "Select production data source",
         )["run"]
-        reuse_block = selection.split("snapshot_valid=true", maxsplit=1)[1].split(
+        reuse_block = selection.split('if [[ "$data_sensitive"', maxsplit=1)[1].split(
             "else", maxsplit=1
         )[0]
         self.assertIn("refresh=false", reuse_block)

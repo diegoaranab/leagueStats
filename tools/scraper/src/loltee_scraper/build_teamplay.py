@@ -14,6 +14,8 @@ from .data_io import (
     update_last_success_backup,
     write_json,
 )
+from .ranked_season import ACTIVE_SEASON
+from .solo_snapshot import digest, validate_solo
 from .manifest import load_manifest, merge_manifest, write_manifest
 from .oracle_teamplay import (
     TEAMPLAY_LEAGUES,
@@ -208,6 +210,16 @@ def build_teamplay_dataset(
     solo_meta = solo_dataset.get("meta", {}) if isinstance(solo_dataset, dict) else {}
     solo_data = solo_dataset.get("data", {}) if isinstance(solo_dataset, dict) else {}
 
+    states = solo_meta.get("lane_states")
+    excluded = []
+    if "lane_states" in solo_meta:
+        validate_solo(solo_dataset, (region, tier, window), DEFAULT_LANES)
+        excluded = [lane for lane in DEFAULT_LANES if states[lane]["state"] != "fresh"]
+    elif "ranked_season" in solo_meta or "difficulty_observation" in solo_meta:
+        if (solo_meta.get("ranked_season") != ACTIVE_SEASON.year
+                or solo_meta.get("difficulty_observation", {}).get("source") not in ("fresh", "transition")):
+            raise ValueError("Teamplay requires current Solo input")
+
     combined_warnings = list(solo_meta.get("warnings", [])) + list(pro_snapshot.warnings)
     oracle_metadata = oracle_metadata or {}
     resolved_oracle_source = str(oracle_metadata.get("source") or oracle_source)
@@ -217,7 +229,9 @@ def build_teamplay_dataset(
         combined_warnings.append(
             "Oracle professional data came from the validated production cache because live download sources were unavailable."
         )
-    if solo_meta.get("is_partial"):
+    if excluded:
+        combined_warnings.append("Current Solo evidence unavailable for " + ", ".join(excluded) + ".")
+    elif solo_meta.get("is_partial"):
         combined_warnings.append("Solo source dataset is partial; teamplay rankings were blended from partial solo data.")
 
     teamplay_data: Dict[str, List[Dict[str, Any]]] = {}
@@ -225,7 +239,7 @@ def build_teamplay_dataset(
     excluded_low_evidence_count = 0
 
     for lane in DEFAULT_LANES:
-        solo_champions = solo_data.get(lane, [])
+        solo_champions = [] if lane in excluded else solo_data.get(lane, [])
         if not isinstance(solo_champions, list):
             solo_champions = []
 
@@ -284,6 +298,17 @@ def build_teamplay_dataset(
         teamplay_data[lane] = teamplay_champions
 
     meta = dict(solo_meta) if isinstance(solo_meta, dict) else {}
+    if states:
+        del meta["lane_states"]
+        meta["empty_lanes"] = {
+            lane: "solo_unavailable" if lane in excluded else "no_eligible_pro"
+            for lane, rows in teamplay_data.items() if not rows
+        }
+        if excluded:
+            applied = [row["difficulty_history_applied"] for lane, rows in solo_data.items()
+                       if lane not in excluded for row in rows if row["difficulty_score"] is not None]
+            meta["difficulty_history_smoothed_count"] = sum(applied)
+            meta["difficulty_history_fallback_count"] = len(applied) - sum(applied)
     meta.update(
         {
             "mode": "teamplay",
@@ -297,7 +322,7 @@ def build_teamplay_dataset(
             "patches_used": list(pro_snapshot.patches_used),
             "total_games_filtered": pro_snapshot.total_games_filtered,
             "is_partial": bool(solo_meta.get("is_partial")) or pro_snapshot.is_partial,
-            "failed_lanes": list(solo_meta.get("failed_lanes", [])),
+            "failed_lanes": excluded if states else list(solo_meta.get("failed_lanes", [])),
             "warnings": list(dict.fromkeys(combined_warnings)),
             "rank_mode": TEAMPLAY_RANK_MODE,
             "inclusion_mode": STRICT_PRO_EVIDENCE_MODE,
@@ -404,6 +429,7 @@ def main() -> None:
                     entry["is_partial"] = bool(meta.get("is_partial"))
                     entry["failed_lanes"] = list(meta.get("failed_lanes", []))
                     entry["warnings"] = list(meta.get("warnings", []))
+                    entry["sha256"] = digest(result)
                     entry["champion_count"] = count_champions(result.get("data", {}))
                     if entry["is_partial"]:
                         entry["status"] = "partial"

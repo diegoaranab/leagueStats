@@ -26,6 +26,20 @@ Outputs:
 - `apps/web/public/data/{region}/{tier}/{window}.json`
 - `apps/web/public/data/manifest.json`
 
+### Restoring Solo evidence
+
+For recovery, pass `--previous-root` to `loltee_scraper.run_matrix` with the
+validated prior `data/` directory, separate from the new output. Include
+`--difficulty-history-file` for scoring against the active rolling history.
+The generator never treats an existing output file as a successful earlier run.
+Deployment and preview set `DIFFICULTY_OBSERVATION_BATCH` to the run and attempt.
+Local output without a batch cannot pass production validation.
+
+[The recovery guide](../../docs/SOLO_RECOVERY.md) covers the validation command,
+source diagnostics, artifact lifecycle and rollback. To exercise the lifecycle
+without network access, run `python -m unittest discover -s tools/scraper/tests -v`
+from the repository root with the scraper installed.
+
 ### Teamplay denial priorities
 
 `build_teamplay` also generates `teamplay_ban_score` and `teamplay_ban_rank` for

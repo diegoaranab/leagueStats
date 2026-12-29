@@ -10,6 +10,8 @@ import unittest
 from pathlib import Path
 from unittest import mock
 
+from loltee_scraper.config import DEFAULT_LANES
+from snapshot_fixtures import solo, write_snapshot
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 RECOVERY_SCRIPT = REPOSITORY_ROOT / ".github" / "scripts" / "recover-pages-data.py"
@@ -55,7 +57,7 @@ class PagesDataRecoveryTests(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.root = Path(self.temp_dir.name)
         self.site_root = self.root / "site" / "leagueStats" / "data"
-        self.write_deployed_snapshot()
+        write_snapshot(self.site_root, warning=True)
         self.base_url = "https://example.test/leagueStats/"
         self.recovery_module = load_recovery_module()
 
@@ -67,55 +69,6 @@ class PagesDataRecoveryTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(payload), encoding="utf-8")
 
-    def write_deployed_snapshot(self) -> None:
-        warning = (
-            "Oracle competitive slice includes rows where "
-            "datacompleteness != 'complete'."
-        )
-        entries = []
-        for mode, prefix in (("solo", Path()), ("teamplay", Path("teamplay"))):
-            relative = prefix / "na" / "iron" / "current.json"
-            partial = mode == "teamplay"
-            entries.append(
-                {
-                    "mode": mode,
-                    "region": "na",
-                    "tier": "iron",
-                    "window": "current",
-                    "path": f"/data/{relative.as_posix()}",
-                    "status": "partial" if partial else "ok",
-                    "is_partial": partial,
-                    "failed_lanes": [],
-                    "warnings": [warning] if partial else [],
-                    "champion_count": 1,
-                }
-            )
-            self.write_json(
-                self.site_root / relative,
-                {
-                    "meta": {
-                        "is_partial": partial,
-                        "failed_lanes": [],
-                        "warnings": [warning] if partial else [],
-                    },
-                    "data": {"top": [{"name": "Aatrox"}]},
-                },
-            )
-
-        self.write_json(
-            self.site_root / "manifest.json",
-            {
-                "supported": {
-                    "regions": ["na"],
-                    "tiers": ["iron"],
-                    "windows": ["current"],
-                    "lanes": ["top"],
-                    "modes": ["solo", "teamplay"],
-                },
-                "datasets": entries,
-            },
-        )
-
     def fake_opener(self) -> FakeOpener:
         responses = {}
         for path in self.site_root.rglob("*.json"):
@@ -123,14 +76,14 @@ class PagesDataRecoveryTests(unittest.TestCase):
             responses[f"{self.base_url}data/{relative}"] = path.read_bytes()
         return FakeOpener(responses)
 
-    def run_recovery(self, output_root: Path) -> None:
+    def run_recovery(self, output_root: Path, lanes=("top",)) -> None:
         args = argparse.Namespace(
             base_url=self.base_url,
             output_root=output_root,
             regions=["na"],
             tiers=["iron"],
             windows=["current"],
-            lanes=["top"],
+            lanes=list(lanes),
         )
         with mock.patch.object(
             self.recovery_module.urllib.request,
@@ -139,7 +92,7 @@ class PagesDataRecoveryTests(unittest.TestCase):
         ):
             self.recovery_module.recover(args)
 
-    def run_validator(self, output_root: Path) -> subprocess.CompletedProcess[str]:
+    def run_validator(self, output_root: Path, lanes=("top",)) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
             [
                 sys.executable,
@@ -153,7 +106,7 @@ class PagesDataRecoveryTests(unittest.TestCase):
                 "--windows",
                 "current",
                 "--lanes",
-                "top",
+                *lanes,
             ],
             capture_output=True,
             text=True,
@@ -169,6 +122,16 @@ class PagesDataRecoveryTests(unittest.TestCase):
         validation = self.run_validator(output_root)
         self.assertEqual(validation.returncode, 0, validation.stderr)
         self.assertIn("Validated 2 deployable production datasets", validation.stdout)
+
+    def test_mixed_pages_round_trip_preserves_original_lane_evidence(self):
+        mixed = solo(at="2026-12-19T00:00:00Z", batch="2-1", previous=solo(),
+                     reasons={"jungle": "no_eligible", "middle": "access"})
+        write_snapshot(self.site_root, source=mixed)
+        output_root = self.root / "mixed"
+        self.run_recovery(output_root, DEFAULT_LANES)
+        validation = self.run_validator(output_root, DEFAULT_LANES)
+        self.assertEqual(validation.returncode, 0, validation.stderr)
+        self.assertEqual(json.loads((output_root / "na/iron/current.json").read_text()), mixed)
 
     def test_rejects_manifest_path_outside_expected_data_matrix(self) -> None:
         manifest_path = self.site_root / "manifest.json"
