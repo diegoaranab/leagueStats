@@ -1,6 +1,12 @@
 {
   "meta": {
     "source": "LoLalytics",
+    "ranked_season": 2026,
+    "difficulty_observation": {
+      "source": "fresh",
+      "date": "2026-12-29",
+      "batch": "52493758543-1"
+    },
     "region": "na",
     "tier": "iron",
     "window": "7d",
@@ -14,7 +20,7 @@
       "S+",
       "S-"
     ],
-    "generated_at_utc": "2026-12-29T07:30:34.868622+00:00",
+    "generated_at_utc": "2026-12-29T09:45:45.559313+00:00",
     "is_partial": false,
     "failed_lanes": [],
     "warnings": [],

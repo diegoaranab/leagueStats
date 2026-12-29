@@ -1,6 +1,12 @@
 {
   "meta": {
     "source": "Oracle's Elixir + LoLalytics",
+    "ranked_season": 2026,
+    "difficulty_observation": {
+      "source": "fresh",
+      "date": "2026-12-29",
+      "batch": "52493758543-1"
+    },
     "region": "na",
     "tier": "emerald",
     "window": "14d",
@@ -14,7 +20,7 @@
       "S+",
       "S-"
     ],
-    "generated_at_utc": "2026-12-29T08:13:17.413841+00:00",
+    "generated_at_utc": "2026-12-29T10:28:30.365709+00:00",
     "is_partial": true,
     "failed_lanes": [],
     "warnings": [
@@ -59,11 +65,11 @@
     "teamplay_ban_score_method": "teamplay_deny_v1",
     "teamplay_ban_score_formula": "0.70*normalized_role_adjusted_ban_rate + 0.20*normalized_role_pick_rate + 0.10*solo_strength_score",
     "eligibility_rule": "solo_pool && pro_pick_count>0 && (pro_pick_count+pro_ban_count)>=5",
-    "oracle_downloaded_at": "2026-12-29T07:29:20.108219Z",
-    "oracle_selected_at": "2026-12-29T07:29:20.108219Z",
+    "oracle_downloaded_at": "2026-12-29T09:44:30.511438Z",
+    "oracle_selected_at": "2026-12-29T09:44:30.511438Z",
     "oracle_last_match_at": "2026-12-20T14:34:31Z",
     "oracle_download_age_seconds": 0,
-    "oracle_data_age_seconds": 752089,
+    "oracle_data_age_seconds": 760199,
     "oracle_content_changed": false
   },
   "data": {
