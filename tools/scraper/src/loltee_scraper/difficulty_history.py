@@ -9,8 +9,16 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 from typing import Any, Iterable, Mapping, Sequence
 
+from .ranked_season import (
+    ACTIVE_SEASON,
+    LEGACY_SCHEMA_VERSION,
+    LEGACY_YEAR,
+    SCHEMA_VERSION,
+    RankedSeason,
+    history_year,
+)
 
-SCHEMA_VERSION = 1
+
 DEFAULT_RETENTION_DAYS = 30
 
 
@@ -44,15 +52,19 @@ def _validate_optional_number(value: object, *, field: str) -> None:
         raise HistoryValidationError(f"{field} must be a finite number or null")
 
 
-def new_history(retention_days: int = DEFAULT_RETENTION_DAYS) -> dict[str, Any]:
+def new_history(
+    retention_days: int = DEFAULT_RETENTION_DAYS, *, season: RankedSeason = ACTIVE_SEASON
+) -> dict[str, Any]:
     if (
         isinstance(retention_days, bool)
         or not isinstance(retention_days, int)
         or retention_days < 1
     ):
         raise HistoryValidationError("retention_days must be a positive integer")
+    legacy = season.year == LEGACY_YEAR
     return {
-        "schema_version": SCHEMA_VERSION,
+        "schema_version": LEGACY_SCHEMA_VERSION if legacy else SCHEMA_VERSION,
+        **({} if legacy else {"ranked_season": season.year}),
         "retention_days": retention_days,
         "updated_at_utc": None,
         "series": {},
@@ -63,15 +75,16 @@ def validate_history(history: object) -> dict[str, Any]:
     if not isinstance(history, dict):
         raise HistoryValidationError("history must be a JSON object")
     required_top_level = {"schema_version", "retention_days", "updated_at_utc", "series"}
+    try:
+        year = history_year(history)
+    except ValueError as exc:
+        raise HistoryValidationError("unsupported history schema_version or ranked season") from exc
+    if year != LEGACY_YEAR:
+        required_top_level.add("ranked_season")
     if set(history) != required_top_level:
         raise HistoryValidationError(
             f"history must contain exactly {sorted(required_top_level)}"
         )
-    if history.get("schema_version") != SCHEMA_VERSION:
-        raise HistoryValidationError(
-            f"unsupported history schema_version: {history.get('schema_version')!r}"
-        )
-
     retention_days = history.get("retention_days")
     if (
         isinstance(retention_days, bool)
@@ -117,14 +130,34 @@ def validate_history(history: object) -> dict[str, Any]:
     return history
 
 
-def load_history(path: Path, retention_days: int = DEFAULT_RETENTION_DAYS) -> dict[str, Any]:
-    if not path.exists():
-        return new_history(retention_days)
+def _validate_season(history: Mapping[str, Any], season: RankedSeason) -> None:
+    validate_history(history)
+    if history_year(history) != season.year:
+        raise HistoryValidationError("Unexpected history season")
+
+
+def _unique_fields(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+    fields = dict(pairs)
+    if len(fields) != len(pairs):
+        raise HistoryValidationError("Duplicate JSON field")
+    return fields
+
+
+def load_history(
+    path: Path, retention_days: int = DEFAULT_RETENTION_DAYS, *, season: RankedSeason = ACTIVE_SEASON
+) -> dict[str, Any]:
+    if path.is_symlink():
+        raise HistoryValidationError(f"Refusing symlinked history: {path}")
     try:
-        history = json.loads(path.read_text(encoding="utf-8"))
+        history = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=_unique_fields)
+    except FileNotFoundError:
+        return new_history(retention_days, season=season)
     except (OSError, json.JSONDecodeError) as exc:
         raise HistoryValidationError(f"could not load history from {path}: {exc}") from exc
-    return validate_history(history)
+    _validate_season(history, season)
+    if history["retention_days"] != retention_days:
+        raise HistoryValidationError("Unexpected history retention")
+    return history
 
 
 def _observation(
@@ -132,8 +165,9 @@ def _observation(
     champion: Mapping[str, Any],
 ) -> dict[str, Any] | None:
     mastery_gap_pct = champion.get("mastery_gap_pct")
-    if not _is_number(mastery_gap_pct):
+    if mastery_gap_pct is None:
         return None
+    _validate_optional_number(mastery_gap_pct, field="champion.mastery_gap_pct")
 
     delta = champion.get("delta")
     win_rate = champion.get("win_rate")
@@ -147,6 +181,55 @@ def _observation(
     }
 
 
+def _eligible(
+    meta: Mapping[str, Any],
+    season: RankedSeason,
+    observation_date: date,
+    batch: str | None,
+) -> bool:
+    # Only the offline legacy API accepts untagged inputs. Production always
+    # requires a fresh observation from this particular generation attempt.
+    if meta.get("mode", "solo") != "solo":
+        raise HistoryValidationError("Expected a Solo dataset")
+    if "difficulty_observation" not in meta and "ranked_season" not in meta:
+        if batch is not None or season.year != LEGACY_YEAR:
+            raise HistoryValidationError("Missing Solo observation provenance")
+        generated_at = meta.get("generated_at_utc")
+        if generated_at is not None:
+            if _source_date(generated_at) != observation_date:
+                return False
+        return meta["window"] in season.eligible_windows
+
+    evidence = meta.get("difficulty_observation")
+    if not isinstance(evidence, dict):
+        raise HistoryValidationError("Invalid Solo observation provenance")
+    source = evidence.get("source")
+    if source in ("historical", "published", "replay", "transition"):
+        return False
+    if source != "fresh":
+        raise HistoryValidationError("Expected fresh Solo observations")
+    if type(meta.get("ranked_season")) is not int or meta["ranked_season"] != season.year:
+        raise HistoryValidationError("Unexpected Solo ranked season")
+    if batch is not None and (not batch or evidence.get("batch") != batch):
+        raise HistoryValidationError("Unexpected Solo observation batch")
+    if (
+        _parse_date(evidence.get("date"), field="observation date") != observation_date
+        or _source_date(meta.get("generated_at_utc")) != observation_date
+    ):
+        raise HistoryValidationError("Solo source date does not match observation date")
+    return meta["window"] in season.eligible_windows
+
+
+def _source_date(value: object) -> date:
+    try:
+        generated_at = datetime.fromisoformat(str(value))
+    except ValueError as exc:
+        raise HistoryValidationError("Invalid Solo generated_at_utc") from exc
+    if generated_at.utcoffset() != timedelta(0):
+        raise HistoryValidationError("Solo generated_at_utc must include a UTC offset")
+    return generated_at.date()
+
+
 def collect_solo_observations(
     data_root: Path,
     *,
@@ -155,8 +238,10 @@ def collect_solo_observations(
     windows: Sequence[str],
     lanes: Sequence[str],
     observation_date: date,
-) -> list[tuple[str, dict[str, Any]]]:
-    """Validate a complete Solo matrix, then return eligible observations."""
+    season: RankedSeason = ACTIVE_SEASON,
+    batch: str | None = None,
+) -> tuple[list[tuple[str, dict[str, Any]]], set[tuple[str, str, str, str]]]:
+    """Only eligible datasets can replace a context, including on same-day retries."""
 
     datasets: list[tuple[str, str, str, Mapping[str, Any]]] = []
     for region in regions:
@@ -164,7 +249,9 @@ def collect_solo_observations(
             for window in windows:
                 dataset_path = data_root / region / tier / f"{window}.json"
                 try:
-                    dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
+                    dataset = json.loads(
+                        dataset_path.read_text(encoding="utf-8"), object_pairs_hook=_unique_fields
+                    )
                 except (OSError, json.JSONDecodeError) as exc:
                     raise HistoryValidationError(
                         f"could not load Solo dataset {dataset_path}: {exc}"
@@ -192,11 +279,15 @@ def collect_solo_observations(
                         raise HistoryValidationError(
                             f"Solo dataset {dataset_path} is missing complete lane {lane!r}"
                         )
-                datasets.append((region, tier, window, data))
+                if _eligible(meta, season, observation_date, batch):
+                    if batch is not None and not any(data[lane] for lane in lanes):
+                        raise HistoryValidationError(f"Empty Solo dataset {dataset_path}")
+                    datasets.append((region, tier, window, data))
 
     observations: list[tuple[str, dict[str, Any]]] = []
     for region, tier, window, data in datasets:
         for lane in lanes:
+            names: set[str] = set()
             for champion in data[lane]:
                 if not isinstance(champion, dict):
                     raise HistoryValidationError(
@@ -209,12 +300,20 @@ def collect_solo_observations(
                         f"Solo context {region}/{tier}/{window}/{lane} contains a champion "
                         "without a name"
                     )
+                if champion_name in names or champion.get("lane", lane) != lane:
+                    raise HistoryValidationError("Duplicate champion or incorrect Solo lane")
+                names.add(champion_name)
                 observation = _observation(observation_date, champion)
                 if observation is None:
                     continue
                 key = "|".join((region, tier, window, lane, champion_name))
                 observations.append((key, observation))
-    return observations
+    contexts = {
+        (region, tier, window, lane)
+        for region, tier, window, _ in datasets
+        for lane in lanes
+    }
+    return observations, contexts
 
 
 def merge_observations(
@@ -224,12 +323,13 @@ def merge_observations(
     replace_contexts: Iterable[tuple[str, str, str, str]],
     observation_date: date,
     updated_at_utc: datetime | None = None,
+    season: RankedSeason = ACTIVE_SEASON,
 ) -> dict[str, Any]:
-    validate_history(history)
+    _validate_season(history, season)
+    replacement_contexts = set(replace_contexts)
     retention_days = history["retention_days"]
     cutoff = observation_date - timedelta(days=retention_days - 1)
     replacement_date = observation_date.isoformat()
-    replacement_contexts = set(replace_contexts)
 
     merged_by_key: dict[str, dict[str, dict[str, Any]]] = {}
     for key, existing_observations in history["series"].items():
@@ -237,10 +337,12 @@ def merge_observations(
         by_date: dict[str, dict[str, Any]] = {}
         for existing in existing_observations:
             existing_date = _parse_date(existing["date"], field=f"series {key!r}.date")
+            if existing_date > observation_date:
+                raise HistoryValidationError("Stale merge would discard newer observations")
             replaces_existing = (
                 context in replacement_contexts and existing["date"] == replacement_date
             )
-            if cutoff <= existing_date <= observation_date and not replaces_existing:
+            if cutoff <= existing_date and not replaces_existing:
                 by_date[existing["date"]] = dict(existing)
         if by_date:
             merged_by_key[key] = by_date
@@ -248,9 +350,7 @@ def merge_observations(
     for key, observation in observations:
         validate_history(
             {
-                "schema_version": SCHEMA_VERSION,
-                "retention_days": retention_days,
-                "updated_at_utc": None,
+                **history,
                 "series": {key: [dict(observation)]},
             }
         )
@@ -275,8 +375,7 @@ def merge_observations(
         timestamp = timestamp_value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
 
     result = {
-        "schema_version": SCHEMA_VERSION,
-        "retention_days": retention_days,
+        **history,
         "updated_at_utc": timestamp,
         "series": normalized_series,
     }
@@ -293,26 +392,30 @@ def merge_solo_matrix(
     lanes: Sequence[str],
     observation_date: date,
     updated_at_utc: datetime | None = None,
+    season: RankedSeason = ACTIVE_SEASON,
+    batch: str | None = None,
 ) -> dict[str, Any]:
-    observations = collect_solo_observations(
+    observations, contexts = collect_solo_observations(
         data_root,
         regions=regions,
         tiers=tiers,
         windows=windows,
         lanes=lanes,
         observation_date=observation_date,
+        season=season,
+        batch=batch,
     )
+    if not contexts:
+        _validate_season(history, season)
+        return dict(history)
+    if batch is not None and not observations:
+        raise HistoryValidationError("No valid observations in eligible Solo datasets")
     return merge_observations(
         history,
         observations,
-        replace_contexts=(
-            (region, tier, window, lane)
-            for region in regions
-            for tier in tiers
-            for window in windows
-            for lane in lanes
-        ),
+        replace_contexts=contexts,
         observation_date=observation_date,
+        season=season,
         updated_at_utc=updated_at_utc,
     )
 
@@ -335,10 +438,10 @@ def write_history(path: Path, history: Mapping[str, Any]) -> None:
             suffix=".tmp",
             delete=False,
         ) as handle:
+            temporary_path = Path(handle.name)
             handle.write(payload)
             handle.flush()
             os.fsync(handle.fileno())
-            temporary_path = Path(handle.name)
         temporary_path.replace(path)
     finally:
         if temporary_path is not None and temporary_path.exists():
@@ -359,9 +462,12 @@ def main() -> None:
     parser.add_argument("--tiers", nargs="+", required=True)
     parser.add_argument("--windows", nargs="+", required=True)
     parser.add_argument("--lanes", nargs="+", required=True)
+    parser.add_argument("--batch", required=True)
     parser.add_argument("--date", type=_utc_date, default=datetime.now(timezone.utc).date())
     args = parser.parse_args()
 
+    if args.history_file.name != ACTIVE_SEASON.filename or not args.batch:
+        parser.error("Expected configured history filename and nonempty generation batch")
     history = load_history(args.history_file)
     merged = merge_solo_matrix(
         history,
@@ -371,7 +477,11 @@ def main() -> None:
         windows=args.windows,
         lanes=args.lanes,
         observation_date=args.date,
+        batch=args.batch,
     )
+    if merged == history:
+        print("No eligible changes to difficulty history.")
+        return
     write_history(args.history_file, merged)
     observation_count = sum(len(items) for items in merged["series"].values())
     print(

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import re
 import time
 from dataclasses import dataclass, field
@@ -30,6 +31,7 @@ from .difficulty_scoring import (
     RETENTION_DAYS,
     compute_difficulty_score,
 )
+from .ranked_season import ACTIVE_SEASON, RankedSeason
 
 BASE_URL = "https://lolalytics.com/lol/tierlist/"
 ALLOWED_TIERS = {"S+", "S", "S-", "A+", "A", "A-", "B+"}
@@ -102,6 +104,12 @@ def build_dataset_meta(
 ) -> Dict[str, Any]:
     return {
         "source": "LoLalytics",
+        "ranked_season": ACTIVE_SEASON.year,
+        "difficulty_observation": {
+            "source": "fresh" if config.window in ACTIVE_SEASON.eligible_windows else "transition",
+            "date": generated_at_utc[:10],
+            "batch": os.environ.get("DIFFICULTY_OBSERVATION_BATCH"),
+        },
         "region": config.region,
         "tier": config.tier,
         "window": config.window,
@@ -511,6 +519,9 @@ def assign_lane_difficulty(champions: List[Dict[str, Any]]) -> None:
 def _result_observation_date(result: Mapping[str, Any]) -> date:
     meta = result.get("meta")
     if isinstance(meta, Mapping):
+        evidence = meta.get("difficulty_observation")
+        if isinstance(evidence, Mapping):
+            return date.fromisoformat(evidence["date"])
         generated_at = meta.get("generated_at_utc")
         if isinstance(generated_at, str):
             try:
@@ -531,6 +542,7 @@ def add_difficulty_scores(
     window: str,
     lane: str,
     observation_date: date,
+    season: RankedSeason = ACTIVE_SEASON,
 ) -> None:
     for champion in champions:
         champion["difficulty_score"] = None
@@ -544,6 +556,7 @@ def add_difficulty_scores(
 
         score = compute_difficulty_score(
             difficulty_history,
+            season=season,
             region=region,
             tier=tier,
             window=window,
@@ -562,9 +575,12 @@ def post_process_data(
     *,
     difficulty_history: Mapping[str, Any] | None = None,
     observation_date: date | None = None,
+    season: RankedSeason = ACTIVE_SEASON,
 ) -> Dict[str, Any]:
     data = result.get("data", {})
     meta = result.get("meta")
+    if isinstance(meta, dict) and meta.get("ranked_season", season.year) != season.year:
+        raise ValueError("Cannot rescore a different ranked season")
     scoring_date = observation_date or _result_observation_date(result)
     region = str(meta.get("region", "")) if isinstance(meta, dict) else ""
     tier = str(meta.get("tier", "")) if isinstance(meta, dict) else ""
@@ -586,6 +602,7 @@ def post_process_data(
                 window=window,
                 lane=str(lane),
                 observation_date=scoring_date,
+                season=season,
             )
             assign_lane_difficulty(champions)
 

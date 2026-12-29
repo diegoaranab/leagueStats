@@ -10,7 +10,8 @@ an always-on backend.
 
 Uses LoLalytics ladder data to provide champion rankings, Easy / Medium / Hard
 difficulty with Difficulty v2 historical smoothing, and Solo Recommended Bans
-based on positive PBI.
+based on positive PBI. [Difficulty history](docs/DIFFICULTY_HISTORY.md) is
+isolated by explicitly selected ranked season, independently of Oracle.
 
 ### Flex / Clash
 

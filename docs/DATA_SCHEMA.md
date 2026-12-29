@@ -35,6 +35,10 @@ Top-level shape:
 - `is_partial`: boolean
 - `failed_lanes`: string[]
 - `warnings`: string[]
+- `ranked_season`: integer identifying the Solo ranked season
+- `difficulty_observation`: Solo source provenance with UTC `date` (YYYY-MM-DD),
+  `batch` (generation run and attempt, or null outside production) and `source`
+  (`fresh`, `transition`, `historical`, `published` or `replay`)
 - `difficulty_method`: string
 - `difficulty_history_retention_days`: number
 - `difficulty_history_min_samples`: number
@@ -63,6 +67,11 @@ Top-level shape:
 - `teamplay_ban_score_formula`: string (see below)
 - `ban_credit_mode`: string
 - `eligibility_rule`: string
+
+The two ranked provenance fields are additive and absent from older snapshots.
+Teamplay inherits the Solo provenance for inspection. Only eligible fresh Solo
+inputs can be persisted. See [Difficulty history](DIFFICULTY_HISTORY.md) for
+the separate operational schemas, eligibility checks and archive lifecycle.
 
 The Oracle download and match timestamps are intentionally independent. Cache
 acceptance uses `oracle_download_age_seconds`; it does not require a professional

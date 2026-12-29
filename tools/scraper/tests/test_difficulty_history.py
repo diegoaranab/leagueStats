@@ -14,8 +14,10 @@ from loltee_scraper.difficulty_history import (
     serialize_history,
     write_history,
 )
+from loltee_scraper.ranked_season import LEGACY_YEAR, resolve_season
 
 
+LEGACY = resolve_season(LEGACY_YEAR)
 REGIONS = ["na"]
 TIERS = ["gold"]
 WINDOWS = ["7d"]
@@ -83,6 +85,7 @@ def merge_fixture(
         lanes=lanes,
         observation_date=day,
         updated_at_utc=FIXED_UPDATE_TIME,
+        season=LEGACY,
     )
 
 
@@ -97,7 +100,7 @@ class DifficultyHistoryTests(unittest.TestCase):
     def test_first_observation_creates_series(self) -> None:
         write_dataset(self.root, top=[champion("Aatrox")])
 
-        history = merge_fixture(new_history(), self.root, date(2026, 8, 1))
+        history = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
 
         self.assertEqual(
             history["series"]["na|gold|7d|top|Aatrox"],
@@ -113,7 +116,7 @@ class DifficultyHistoryTests(unittest.TestCase):
 
     def test_second_day_appends(self) -> None:
         write_dataset(self.root, top=[champion("Aatrox", mastery_gap_pct=8.1)])
-        history = merge_fixture(new_history(), self.root, date(2026, 8, 1))
+        history = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
         write_dataset(self.root, top=[champion("Aatrox", mastery_gap_pct=8.5)])
 
         history = merge_fixture(history, self.root, date(2026, 8, 2))
@@ -125,7 +128,7 @@ class DifficultyHistoryTests(unittest.TestCase):
 
     def test_same_day_replaces_instead_of_duplicating(self) -> None:
         write_dataset(self.root, top=[champion("Aatrox", mastery_gap_pct=8.1)])
-        history = merge_fixture(new_history(), self.root, date(2026, 8, 1))
+        history = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
         write_dataset(self.root, top=[champion("Aatrox", mastery_gap_pct=9.7)])
 
         history = merge_fixture(history, self.root, date(2026, 8, 1))
@@ -136,7 +139,7 @@ class DifficultyHistoryTests(unittest.TestCase):
 
     def test_same_day_missing_champion_removes_current_observation(self) -> None:
         write_dataset(self.root, top=[champion("Aatrox")])
-        history = merge_fixture(new_history(), self.root, date(2026, 8, 1))
+        history = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
         write_dataset(self.root)
 
         history = merge_fixture(history, self.root, date(2026, 8, 1))
@@ -145,7 +148,7 @@ class DifficultyHistoryTests(unittest.TestCase):
 
     def test_same_day_null_mastery_gap_removes_current_observation(self) -> None:
         write_dataset(self.root, top=[champion("Aatrox")])
-        history = merge_fixture(new_history(), self.root, date(2026, 8, 1))
+        history = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
         write_dataset(self.root, top=[champion("Aatrox", mastery_gap_pct=None)])
 
         history = merge_fixture(history, self.root, date(2026, 8, 1))
@@ -154,7 +157,7 @@ class DifficultyHistoryTests(unittest.TestCase):
 
     def test_same_day_replacement_preserves_prior_day_observation(self) -> None:
         write_dataset(self.root, top=[champion("Aatrox", mastery_gap_pct=8.1)])
-        history = merge_fixture(new_history(), self.root, date(2026, 8, 1))
+        history = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
         write_dataset(self.root, top=[champion("Aatrox", mastery_gap_pct=8.5)])
         history = merge_fixture(history, self.root, date(2026, 8, 2))
         write_dataset(self.root)
@@ -179,7 +182,7 @@ class DifficultyHistoryTests(unittest.TestCase):
             top=[champion("Aatrox", mastery_gap_pct=8.1)],
             middle=[champion("Ahri", mastery_gap_pct=12.4)],
         )
-        history = merge_fixture(new_history(), self.root, date(2026, 8, 1))
+        history = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
         write_dataset(self.root)
 
         history = merge_fixture(
@@ -196,7 +199,7 @@ class DifficultyHistoryTests(unittest.TestCase):
         )
 
     def test_duplicate_existing_dates_are_normalized(self) -> None:
-        history = new_history()
+        history = new_history(season=LEGACY)
         history["series"] = {
             "na|gold|7d|top|Aatrox": [
                 {
@@ -223,7 +226,7 @@ class DifficultyHistoryTests(unittest.TestCase):
 
     def test_retention_trims_to_30_utc_dates(self) -> None:
         first_day = date(2026, 7, 1)
-        history = new_history()
+        history = new_history(season=LEGACY)
         for offset in range(31):
             write_dataset(self.root, top=[champion("Aatrox", mastery_gap_pct=float(offset))])
             history = merge_fixture(history, self.root, first_day + timedelta(days=offset))
@@ -241,7 +244,7 @@ class DifficultyHistoryTests(unittest.TestCase):
             top=[missing, champion("Null", mastery_gap_pct=None), champion("Valid")],
         )
 
-        history = merge_fixture(new_history(), self.root, date(2026, 8, 1))
+        history = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
 
         self.assertEqual(list(history["series"]), ["na|gold|7d|top|Valid"])
 
@@ -259,7 +262,7 @@ class DifficultyHistoryTests(unittest.TestCase):
             middle=[champion("Aatrox", mastery_gap_pct=12.4)],
         )
 
-        history = merge_fixture(new_history(), self.root, date(2026, 8, 1))
+        history = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
 
         self.assertEqual(
             set(history["series"]),
@@ -268,22 +271,22 @@ class DifficultyHistoryTests(unittest.TestCase):
 
     def test_malformed_or_unsupported_schema_is_rejected(self) -> None:
         history_path = self.root / "difficulty-history.json"
-        unsupported = new_history()
+        unsupported = new_history(season=LEGACY)
         unsupported["schema_version"] = 99
         history_path.write_text(json.dumps(unsupported), encoding="utf-8")
 
         with self.assertRaisesRegex(HistoryValidationError, "unsupported history schema_version"):
-            load_history(history_path)
+            load_history(history_path, season=LEGACY)
 
     def test_partial_matrix_is_rejected_before_history_write(self) -> None:
         history_path = self.root / "difficulty-history.json"
-        original = new_history()
+        original = new_history(season=LEGACY)
         write_history(history_path, original)
         original_payload = history_path.read_text(encoding="utf-8")
         write_dataset(self.root, top=[champion("Aatrox")], partial=True)
 
         with self.assertRaisesRegex(HistoryValidationError, "is partial"):
-            merge_fixture(load_history(history_path), self.root, date(2026, 8, 1))
+            merge_fixture(load_history(history_path, season=LEGACY), self.root, date(2026, 8, 1))
 
         self.assertEqual(history_path.read_text(encoding="utf-8"), original_payload)
 
@@ -294,8 +297,8 @@ class DifficultyHistoryTests(unittest.TestCase):
             middle=[champion("Aatrox")],
         )
 
-        first = merge_fixture(new_history(), self.root, date(2026, 8, 1))
-        second = merge_fixture(new_history(), self.root, date(2026, 8, 1))
+        first = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
+        second = merge_fixture(new_history(season=LEGACY), self.root, date(2026, 8, 1))
 
         self.assertEqual(serialize_history(first), serialize_history(second))
         self.assertEqual(list(first["series"]), sorted(first["series"]))

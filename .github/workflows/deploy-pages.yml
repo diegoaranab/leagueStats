@@ -30,6 +30,9 @@ jobs:
       contents: read
       pages: read
     outputs:
+      history_base: ${{ steps.history_state.outputs.base }}
+      history_date: ${{ steps.history_state.outputs.date }}
+      history_batch: ${{ steps.history_state.outputs.batch }}
       refreshed: ${{ steps.data_source.outputs.refresh }}
       needs_persistence: ${{ steps.data_source.outputs.needs_persistence }}
       snapshot_reused: ${{ steps.data_source.outputs.snapshot_reused }}
@@ -258,39 +261,16 @@ jobs:
 
       - name: Load difficulty history for scoring
         if: steps.data_source.outputs.refresh == 'true'
-        env:
-          HISTORY_FILE: ${{ runner.temp }}/difficulty-history.json
+        id: history_state
         run: |
-          set -euo pipefail
-
-          set +e
-          git ls-remote --exit-code --heads origin difficulty-history > "${RUNNER_TEMP}/difficulty-history-scoring-ref"
-          lookup_status=$?
-          set -e
-
-          case "$lookup_status" in
-            0)
-              git fetch --no-tags origin difficulty-history
-              if git cat-file -e FETCH_HEAD:difficulty-history.json 2>/dev/null; then
-                git show FETCH_HEAD:difficulty-history.json > "$HISTORY_FILE"
-                echo "Loaded difficulty history for read-only scoring."
-              else
-                echo "Difficulty history branch has no state file; using snapshot fallback."
-              fi
-              ;;
-            2)
-              echo "Difficulty history branch does not exist; using snapshot fallback."
-              ;;
-            *)
-              echo "Unable to determine whether the difficulty-history branch exists." >&2
-              exit "$lookup_status"
-              ;;
-          esac
+          bash .github/scripts/checkout-difficulty-history.sh
+          echo "date=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+          echo "batch=${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
 
       - name: Generate Solo Queue datasets
         if: steps.data_source.outputs.refresh == 'true'
         env:
-          HISTORY_FILE: ${{ runner.temp }}/difficulty-history.json
+          DIFFICULTY_OBSERVATION_BATCH: ${{ steps.history_state.outputs.batch }}
         run: |
           history_args=()
           if [[ -f "$HISTORY_FILE" ]]; then
@@ -310,7 +290,7 @@ jobs:
         if: ${{ steps.data_source.outputs.refresh == 'true' && github.event_name == 'schedule' && github.event.schedule == '23 0 * * *' }}
         uses: actions/upload-artifact@v4
         with:
-          name: difficulty-history-solo-matrix
+          name: difficulty-history-solo-matrix-${{ steps.history_state.outputs.batch }}
           path: |
             apps/web/public/data/*/*/*.json
             !apps/web/public/data/*/*/*.last_success.json
@@ -513,44 +493,27 @@ jobs:
       - name: Download complete Solo matrix
         uses: actions/download-artifact@v4
         with:
-          name: difficulty-history-solo-matrix
+          name: difficulty-history-solo-matrix-${{ needs.prepare-data.outputs.history_batch }}
           path: ${{ runner.temp }}/difficulty-history-solo-data
 
       - name: Load existing difficulty history
         id: history_state
-        env:
-          HISTORY_FILE: ${{ runner.temp }}/difficulty-history.json
-        run: |
-          set -euo pipefail
-
-          set +e
-          git ls-remote --exit-code --heads origin difficulty-history > "${RUNNER_TEMP}/difficulty-history-ref"
-          lookup_status=$?
-          set -e
-
-          case "$lookup_status" in
-            0)
-              git fetch --no-tags origin difficulty-history
-              if git cat-file -e FETCH_HEAD:difficulty-history.json 2>/dev/null; then
-                git show FETCH_HEAD:difficulty-history.json > "$HISTORY_FILE"
-              fi
-              echo "branch_exists=true" >> "$GITHUB_OUTPUT"
-              ;;
-            2)
-              echo "branch_exists=false" >> "$GITHUB_OUTPUT"
-              ;;
-            *)
-              echo "Unable to determine whether the difficulty-history branch exists." >&2
-              exit "$lookup_status"
-              ;;
-          esac
+        run: bash .github/scripts/checkout-difficulty-history.sh
 
       - name: Merge daily Solo observations
         env:
-          HISTORY_FILE: ${{ runner.temp }}/difficulty-history.json
+          HISTORY_BASE: ${{ needs.prepare-data.outputs.history_base }}
+          CURRENT_BASE: ${{ steps.history_state.outputs.base }}
+          HISTORY_DATE: ${{ needs.prepare-data.outputs.history_date }}
+          HISTORY_BATCH: ${{ needs.prepare-data.outputs.history_batch }}
           SOLO_HISTORY_ROOT: ${{ runner.temp }}/difficulty-history-solo-data
           PYTHONPATH: tools/scraper/src
         run: |
+          set -euo pipefail
+          if [[ "$HISTORY_BASE" != "$CURRENT_BASE" ]]; then
+            echo "Difficulty history changed after scoring" >&2
+            exit 1
+          fi
           python -m loltee_scraper.difficulty_history \
             --history-file "$HISTORY_FILE" \
             --data-root "$SOLO_HISTORY_ROOT" \
@@ -558,23 +521,18 @@ jobs:
             --tiers $DATA_TIERS \
             --windows $DATA_WINDOWS \
             --lanes $DATA_LANES \
-            --date "$(date -u +%F)"
+            --batch "$HISTORY_BATCH" \
+            --date "$HISTORY_DATE"
 
       - name: Commit history only when changed
-        env:
-          BRANCH_EXISTS: ${{ steps.history_state.outputs.branch_exists }}
-          HISTORY_FILE: ${{ runner.temp }}/difficulty-history.json
         run: |
           set -euo pipefail
-
-          if [[ "$BRANCH_EXISTS" == "true" ]]; then
-            git switch -C difficulty-history FETCH_HEAD
-          else
-            git switch --orphan difficulty-history
+          cd "${RUNNER_TEMP}/difficulty-history"
+          if [[ ! -f "$HISTORY_FILE" ]]; then
+            echo "No eligible observations for the new season."
+            exit 0
           fi
-
-          cp "$HISTORY_FILE" difficulty-history.json
-          git add difficulty-history.json
+          git add -- "$HISTORY_FILE"
           if git diff --cached --quiet; then
             echo "Difficulty history is already current; no commit needed."
             exit 0
@@ -582,6 +540,11 @@ jobs:
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          main="$(git ls-remote --exit-code origin refs/heads/main | cut -f1)"
+          if [[ "$main" != "$GITHUB_SHA" ]]; then
+            echo "Refusing to persist from a superseded main revision" >&2
+            exit 1
+          fi
           git commit -m "chore: update difficulty history"
           git push origin HEAD:difficulty-history
 
