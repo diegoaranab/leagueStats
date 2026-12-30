@@ -103,8 +103,9 @@ checks the complete matrix, counts, availability, provenance and joins before
 upload and after download. New files must explain every empty lane.
 Phase 1 Teamplay files can have empty lanes when their exclusion counts agree
 with the Solo pool and another lane in the same file has picks.
-Invalid candidates, zero current Solo lanes or zero Teamplay champions block
-publication. A partial acquisition is visible in the logs and lane metadata.
+Invalid candidates and zero current Solo lanes block publication. Zero
+Teamplay recommendations require an explicit validated declaration. A partial
+acquisition is visible in the logs and lane metadata.
 
 A missing or invalid branch can bootstrap from the validated Pages matrix.
 A Git retrieval error stops the run. The build waits for any required snapshot
@@ -123,11 +124,100 @@ scoring. See [Difficulty v2 History](DIFFICULTY_HISTORY.md) for details.
 
 Production retrieves the official Oracle's Elixir CSV through the authenticated
 Google Drive API. If that fails, it uses a structurally validated, checksum-verified
-cache whose original download is at most 48 hours old; otherwise it fails before
-Teamplay generation. Only a validated live download refreshes the cache and its
+cache whose original download is at most 48 hours old. If both sources fail,
+the publisher declares Teamplay unavailable. Only a validated live download refreshes the cache and its
 `downloaded_at`. Cache reuse never renews that timestamp.
 
 `oracle_downloaded_at` determines cache eligibility. `oracle_last_match_at`
 records the newest professional match and is observational: an authenticated,
 valid download remains current even if the latest match is older than 24 hours.
 Cached sources are identified through dataset `meta.oracle_source` and warnings.
+
+## Publication policy
+
+One read-only preparation job owns the refresh. Production and preview first
+restore the validated previous evidence. A compatible push reuses the complete
+matrix, including any declared outage, without Python dependencies or network
+acquisition. A refresh validates the isolated Solo matrix and pins its file
+paths and bytes before touching Oracle. The eligible schedule also uploads
+that directory for the independent history writer. Resolving Oracle next keeps
+the existing cache and scoped Drive secrets in one job without transferring a
+large CSV to another runner.
+
+| Condition after Solo validation | Publication |
+| --- | --- |
+| Authenticated live source | Both modes with current evidence |
+| Live failed, verified original download at most 48 hours old | Both modes with cache provenance and warning |
+| Live failed and no eligible cache, or incompatible active seasons | Solo plus `oracle_unavailable` |
+| Valid file, no eligible patches or games | Solo plus `insufficient_professional_evidence` |
+| Some contexts have eligible champions | Keep supported rankings and explain individual empty lanes. Declare insufficient evidence for each entirely empty context |
+| No qualifying champions anywhere | Solo plus insufficient evidence throughout |
+| Isolated aggregation, ranking or computed output failure | Discard every staged ranking. Publish Solo plus `teamplay_generation_failed` |
+| Missing or historical Solo lane | Preserve Solo resolution and exclude that lane from current professional joins |
+| Invalid Solo, changed input, storage error, missing artifact, unsafe replacement or conflicting writer | Fail the affected operation. Never promote an invalid artifact |
+| Next eligible successful refresh | Rebuild from fresh inputs, replacing every declaration |
+
+Both seasons remain explicitly configured for 2026. The existing CSV validity
+ratio allows some invalid rows. Apply year **and** UTC match date checks to
+patch selection and aggregation as well. A minority of conflicting season labels
+can otherwise affect pick and denial scores. Inspect the skipped-row warning.
+A limited patch set or incomplete rows can still support rankings.
+
+The [publisher](../tools/scraper/src/loltee_scraper/publish_teamplay.py)
+checks the selected file against its resolution report. It isolates computed
+results in memory, checks joins, reloads the original Solo files, compares
+digests and writes a new directory with a new manifest. It renames that
+directory into the empty output location. No previous Teamplay files or
+backups are merged. The final validator checks all 144 entries and protects
+prior Solo timestamps. Separate digest checks bind the writer and Pages build
+to the same validated bytes. The history writer checks its own input digest,
+manifest, acquisition day, batch, scoring revision and current main.
+
+A green degraded run is visible in warnings and job summaries. Inspect the
+source state, original download age, latest match, game count, patches, lane
+counts, reason and artifact names. For download failures check the independent
+Drive diagnostic and cache age. For computation failures inspect the affected
+context and reproduce with frozen inputs. A preview never writes either
+operational branch. A degraded or cached preview cannot establish activation.
+
+### Recoverable evidence and rollback
+
+Every successful snapshot push adds a normal Git descendant. When only Pages
+can supply a validated parent for a full refresh, transfer that recovery once,
+recheck its digest and matrix and commit it as an ancestor in the writer's
+local checkout. A single push publishes the final tip. This also protects the
+only surviving ranking if the first replacement is degraded. To locate the
+last usable Teamplay revision after consecutive outages, fetch full
+`production-data` history and examine ancestors newest first in a temporary
+directory. From the repository root run the following in Bash.
+
+```bash
+set -euo pipefail
+git fetch origin production-data:refs/remotes/origin/production-data
+scratch=$(mktemp -d)
+for revision in $(git rev-list --first-parent origin/production-data); do
+  mkdir "$scratch/$revision"
+  git archive "$revision" data | tar -x -C "$scratch/$revision"
+  if python3 .github/scripts/validate-production-data.py --previous --require-teamplay \
+      --root "$scratch/$revision/data" --regions na lan las \
+      --tiers iron bronze silver gold platinum emerald diamond master \
+      --windows current 7d 14d --lanes top jungle middle bottom support; then
+    echo "Inspect $revision and its manifest for the needed contexts"
+    break
+  fi
+done
+```
+
+This is read-only inspection. The check requires at least one usable ranking.
+Verify the specific context, acquisition dates and exclusions before further
+analysis. No ancestor is served or copied forward. Phase 4 historical Teamplay
+presentation remains deferred.
+
+Prefer a targeted fix through a reviewed PR. Preserve both operational branches
+and pin their current revisions and Pages contents. Before reverting a reader
+or validator, run that revision's validator and browser against those exact
+files, including mixed Solo lanes and declarations. An older reader can show
+an invalid Draft for a declared outage. If incompatible, keep the new contract
+until a compatible validated generation exists. Verify automatic deployment,
+the selected snapshot and the next eligible history write. Never reset a
+branch, replay observations or copy an older Teamplay ranking into newer Solo.

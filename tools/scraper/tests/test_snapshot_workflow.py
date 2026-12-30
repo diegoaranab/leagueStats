@@ -13,7 +13,7 @@ import yaml
 from loltee_scraper.config import DEFAULT_LANES
 from loltee_scraper.data_io import read_json, write_json
 from loltee_scraper.solo_snapshot import digest
-from snapshot_fixtures import solo, write_snapshot
+from snapshot_fixtures import publish_outage, solo, write_snapshot
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -79,6 +79,7 @@ class ProductionSnapshotTests(unittest.TestCase):
         self.step(SELECT)
         values = dict(line.split("=", 1) for line in Path(self.env["GITHUB_OUTPUT"]).read_text().splitlines())
         self.env["SNAPSHOT_BASE"] = values["base"]
+        self.env["RECOVERY_DIGEST"] = values["recovery_digest"]
         self.env["REFRESH"] = values["refresh"]
         self.env["PREVIOUS_ROOT"] = Path(self.env["GITHUB_ENV"]).read_text().strip().split("=", 1)[1]
         return values
@@ -122,6 +123,65 @@ class ProductionSnapshotTests(unittest.TestCase):
         restored = read_json(Path(self.env["PREVIOUS_ROOT"], "na/iron/current.json"))
         self.assertEqual(restored, candidate)
         self.assertEqual(restored["meta"]["lane_states"]["jungle"]["state"], "historical")
+
+    def test_repeated_outage_reuse_and_recoverable_usable_ancestor(self):
+        original = self.seed()
+        for i in (1, 2):
+            self.runner(f"down{i}")
+            self.env["EVENT_NAME"] = "schedule"
+            self.select()
+            root = Path(self.env["SNAPSHOT_ROOT"])
+            write_snapshot(root, source=solo(at=f"2026-12-19T00:0{i}:00Z", batch=f"2-{i}"))
+            publish_outage(root)
+            self.step(VALIDATE)
+            self.step(PERSIST)
+        self.runner("reuse")
+        self.env["EVENT_NAME"] = "push"
+        self.assertEqual(self.select()["snapshot_reused"], "true")
+        self.assertIn("oracle_unavailable", (self.checkout / self.env["SOLO_OUTPUT_ROOT"] /
+                                             "manifest.json").read_text())
+        self.assertEqual(self.command("git", "rev-parse", "origin/production-data~2"), original)
+        for depth in range(3):
+            target = self.root / f"archive{depth}"
+            target.mkdir()
+            self.command("bash", "-eo", "pipefail", "-c",
+                         f"git archive origin/production-data~{depth} data | tar -x -C {target}")
+            self.command("python3", "-S", ".github/scripts/validate-production-data.py",
+                         "--root", str(target / "data"), "--require-teamplay", "--previous",
+                         "--regions", "na", "--tiers", "iron", "--windows", "current",
+                         "--lanes", *DEFAULT_LANES, success=depth == 2)
+
+    def test_missing_branch_preserves_pages_parent_on_first_degraded_refresh(self):
+        runner = self.runner("bootstrap")
+        self.select()
+        parent = runner / "pages-parent"
+        write_snapshot(parent, source=solo())
+        checksum = self.command("bash", ".github/scripts/matrix-digest.sh", str(parent))
+        self.env["RECOVERY_DIGEST"] = checksum.split("=")[1]
+        output = Path(self.env["SNAPSHOT_ROOT"])
+        write_snapshot(output, source=solo(at="2026-12-19T00:00:00Z", batch="2-1"))
+        publish_outage(output)
+        self.step(VALIDATE)
+        saved = (parent / "manifest.json").read_bytes()
+        (parent / "manifest.json").write_text("{}")
+        self.step(PERSIST, success=False)
+        (parent / "manifest.json").write_bytes(saved)
+        self.step(PERSIST)
+        self.assertIn("oracle_unavailable", self.command("git", "show", "HEAD:data/manifest.json"))
+        self.assertEqual(json.loads(self.command("git", "show", "HEAD^:data/manifest.json")), json.loads(saved))
+
+    def test_artifact_identity_after_transfer(self):
+        self.runner("download")
+        root = Path(self.env["SNAPSHOT_ROOT"])
+        write_snapshot(root, source=solo())
+        checksum = self.command("bash", ".github/scripts/matrix-digest.sh", str(root))
+        self.env["EXPECTED"] = checksum.split("=")[1]
+        self.step("Check persistence artifact identity")
+        write_snapshot(root, source=solo(value=7))
+        self.step(VALIDATE)
+        self.step("Check persistence artifact identity", success=False)
+        (root / "manifest.json").unlink()
+        self.step("Check persistence artifact identity", success=False)
 
     def test_phase_one_empty_pro_lane_preserves_solo_recovery_on_clean_runner(self):
         original = solo(legacy=True)
@@ -171,6 +231,8 @@ class ProductionSnapshotTests(unittest.TestCase):
         write_snapshot(output, source=solo(reasons={"top": "access"}))
         self.step("Validate selected production data", success=False)
         write_snapshot(output, source=solo(at="2026-12-20T00:00:00Z", batch="4-1"))
+        self.step("Validate selected production data", success=False)  # Phase 2 metadata on new output.
+        publish_outage(output)
         self.step("Validate selected production data")
 
     def test_repair_cannot_regress_intact_lanes_or_lose_one_silently(self):

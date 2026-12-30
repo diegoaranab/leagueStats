@@ -73,7 +73,7 @@ class HistoryPersistenceTests(unittest.TestCase):
     def checkout(self, name):
         runner = self.root / name
         runner.mkdir()
-        self.env.update(RUNNER_TEMP=str(runner), GITHUB_ENV=str(runner / "env"),
+        self.env.update(RUNNER_TEMP=str(runner), GITHUB_STEP_SUMMARY=str(runner / "summary"), GITHUB_ENV=str(runner / "env"),
                         GITHUB_OUTPUT=str(runner / "out"))
         self.step("Load existing difficulty history")
         self.env["HISTORY_FILE"] = (runner / "env").read_text().strip().split("=", 1)[1]

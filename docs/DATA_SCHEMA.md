@@ -99,7 +99,7 @@ usable backup. Scoring counts describe all displayed rows. Legacy Phase 1
 files can seed recovery only with validated rows, complete context and original
 ranked provenance. Older files can still be displayed by the frontend.
 
-Teamplay retains the Solo generation provenance for inspection. It has no Solo
+Available Teamplay retains the Solo generation provenance for inspection. It has no Solo
 lane map. Its `failed_lanes` lists all non-fresh Solo lanes. Its `empty_lanes`
 maps each empty lane to `solo_unavailable` or `no_eligible_pro`. Phase 1
 Teamplay files predate that map. They require consistent aggregate exclusion
@@ -111,6 +111,33 @@ The Oracle download and match timestamps are intentionally independent. Cache
 acceptance uses `oracle_download_age_seconds`; it does not require a professional
 match within the last 24 hours. `oracle_last_match_at` and
 `oracle_data_age_seconds` describe match coverage for observability and the UI.
+
+## Teamplay availability
+
+New Teamplay files carry `meta.oracle_season` and a two-field `meta.availability`
+object. Its exact copy appears in the manifest entry as `availability`. The
+paths and all five lane keys are stable. Older files omit both fields and use
+the earlier join and coverage checks. A legacy matrix still needs usable picks.
+
+| `state` | `reason` | Manifest `status` |
+| --- | --- | --- |
+| `available` | null | `ok` or `partial` |
+| `insufficient_data` | `insufficient_professional_evidence` | `insufficient_data` |
+| `unavailable` | `oracle_unavailable` or `teamplay_generation_failed` | `unavailable` |
+
+An available file has at least one recommendation. Individual empty lanes retain
+the existing `empty_lanes` meanings. Warnings and `is_partial` describe coverage
+independently. Unavailable and insufficient files have exactly five empty
+arrays, zero manifest count, no ranking, score or lane evidence fields,
+`is_partial=false`, empty warnings and empty failed lanes. The declaration
+describes the whole context. The required metadata includes mode, exact
+region, tier, window, ranked and professional seasons, the matching Solo
+observation and `generated_at_utc` for publication. A failed source has no
+acquisition or coverage fields. After a verified selection the seven Oracle
+source fields remain, with leagues, patches and filtered game count only when
+the slice is known. All contexts share source provenance. A technical outage
+covers the whole matrix. A file without professional evidence cannot serve
+as a last successful ranking.
 
 ## Champion Object
 

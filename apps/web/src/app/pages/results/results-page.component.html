@@ -55,11 +55,21 @@
       (laneChange)="onLaneChange($event)"
     ></app-lane-tabs>
 
-    <div class="dataset-line" [class.visually-hidden]="requestState === 'success'"
+    <div class="dataset-line" [class.visually-hidden]="requestState === 'success' || requestState === 'competitive'"
       role="status" aria-live="polite" aria-atomic="true">{{ statusText }}</div>
 
     @if (isLoading && showSpinner) {
       <div class="state"><mat-spinner diameter="42" aria-label="Loading recommendations"></mat-spinner></div>
+    }
+    @if (requestState === 'competitive') {
+      <section class="competitive-state recovery-state" aria-labelledby="competitive-heading" tabindex="-1">
+        <h2 id="competitive-heading" class="quality-note">
+          <app-ranked-icon name="warning"></app-ranked-icon>
+          {{ competitiveMessage }}
+        </h2>
+        <p>Solo Queue is still available.</p>
+        <button type="button" class="plain-action" (click)="viewSolo()">View Solo Queue picks</button>
+      </section>
     }
     @if (requestState === 'unavailable') {
       <section class="state recovery-state" aria-label="Unavailable dataset guidance" tabindex="-1">

@@ -61,14 +61,14 @@ class OracleSeasonTests(unittest.TestCase):
             path.write_bytes(path.read_bytes().replace(b"16.20", b"17.01"))
             report = download.validate_oracle_csv(path, expected_year=candidate.year, not_after=future)
             self.assertEqual(report.game_count, 1100)
-            snapshot = load_oracle_teamplay_snapshot(path)
+            snapshot = load_oracle_teamplay_snapshot(path, expected_year=candidate.year, not_after=future)
             self.assertEqual(snapshot.total_games_filtered, report.game_count)
             self.assertEqual(snapshot.patches_used, ["17.01"])
             self.assertTrue(any("requested 3" in w for w in snapshot.warnings))
             path.write_bytes(path.read_bytes().replace(b"LCS", b"OTHER"))
             download.validate_oracle_csv(path, expected_year=candidate.year, not_after=future)
             with self.assertRaisesRegex(ValueError, "No Oracle patches"):
-                load_oracle_teamplay_snapshot(path)
+                load_oracle_teamplay_snapshot(path, expected_year=candidate.year, not_after=future)
 
     def test_both_year_column_and_match_date_must_match(self):
         future = NOW.replace(year=2027)

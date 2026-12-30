@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from collections import Counter
 from itertools import product
@@ -14,76 +15,34 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/scraper/src"
 
 from loltee_scraper.data_io import count_champions, read_json
 from loltee_scraper.solo_snapshot import (
-    digest, numeric, original_evidence, require, strings, utc, validate_solo,
+    digest, original_evidence, require, strings, utc, validate_solo,
+)
+
+from loltee_scraper.teamplay_availability import (
+    AVAILABLE, COVERAGE, PROVENANCE, validate_teamplay,
 )
 
 MODES = ("solo", "teamplay")
 
 
-def validate_teamplay(team: dict, solo: dict, lanes: list[str]) -> None:
-    meta, data = team["meta"], team["data"]
-    source = solo["meta"]
-    require(meta["source"] == "Oracle's Elixir + LoLalytics" and meta.get("mode") == "teamplay"
-            and "lane_states" not in meta and set(data) == set(lanes), "Invalid Teamplay metadata")
-    for field in ("ranked_season", "difficulty_observation", "region", "tier", "window"):
-        require(meta.get(field) == source[field], f"Mismatched Teamplay {field}")
-    require(strings(meta.get("leagues_used")) and meta["leagues_used"]
-            and strings(meta.get("patches_used")) and meta["patches_used"]
-            and type(meta.get("total_games_filtered")) is int and meta["total_games_filtered"] > 0,
-            "Invalid professional coverage")
-    for key in ("oracle_downloaded_at", "oracle_selected_at", "oracle_last_match_at"):
-        if meta.get(key) is not None:
-            utc(meta[key])
-    states = source.get("lane_states", {})
-    excluded = [lane for lane in lanes if states and states[lane]["state"] != "fresh"]
-    require(meta.get("failed_lanes") == excluded and (not excluded or meta["is_partial"]),
-            "Teamplay reports failed lanes inconsistent with Solo")
-    empty = {}
-    for lane in lanes:
-        rows = data[lane]
-        require(isinstance(rows, list), "Missing Teamplay lane")
-        if lane in excluded:
-            require(not rows, "Teamplay contains non-current Solo evidence")
-            empty[lane] = "solo_unavailable"
-        elif not rows:
-            empty[lane] = "no_eligible_pro"
-        pool = {row["name"]: row for row in solo["data"][lane]}
-        for position, row in enumerate(rows, 1):
-            original = pool.pop(row["name"], None)
-            require(original and digest({key: row[key] for key in original}) == digest(original),
-                    "Duplicate or mismatched Teamplay champion")
-            require(type(row.get("teamplay_rank")) is int and row["teamplay_rank"] == position,
-                    "Invalid Teamplay rank")
-            for field in ("pro_pick_count", "pro_ban_count", "champion_total_role_picks", "pro_flex_roles"):
-                require(type(row.get(field)) is int and row[field] >= 0, f"Invalid {field}")
-            require(row["pro_pick_count"] and row["pro_pick_count"] + row["pro_ban_count"] >= 5,
-                    "Insufficient professional evidence")
-            for field in ("solo_strength_score", "pro_role_pick_rate", "role_adjusted_ban_rate",
-                          "pro_ban_rate", "role_pick_share", "pro_score", "flex_clash_score", "teamplay_ban_score"):
-                require(numeric(row.get(field), high=1), f"Invalid {field}")
-            require(row.get("pro_win_rate") is None or numeric(row["pro_win_rate"], high=1),
-                    "Invalid pro win rate")
-            require(type(row.get("teamplay_ban_rank")) is int, "Invalid ban rank")
-        require(sorted(row["teamplay_ban_rank"] for row in rows) == list(range(1, len(rows) + 1)),
-                "Invalid ban ranks")
-    pool_size = sum(len(solo["data"][lane]) for lane in lanes if lane not in excluded)
-    require(type(meta.get("excluded_low_evidence_count")) is int and
-            meta["excluded_low_evidence_count"] == pool_size - count_champions(data),
-            "Inconsistent Teamplay eligibility counts")
-    if states:
-        require(meta.get("empty_lanes") == empty, "Inconsistent Teamplay lane availability")
-    else:
-        # Phase 1 reported exclusions only in aggregate and required picks somewhere in each file.
-        require("empty_lanes" not in meta and any(data.values()), "Invalid legacy Teamplay coverage")
-
-
 def validate_entry(entry: dict, dataset: dict, modern: bool) -> None:
     meta = dataset["meta"]
-    require(entry.get("status") in ("ok", "partial"),
+    state = meta.get("availability")
+    require(("availability" not in entry and "availability" not in meta) or
+            entry["mode"] == "teamplay" and isinstance(state, dict) and entry["availability"] == state,
+            "Inconsistent manifest availability")
+    expected = "partial" if meta["is_partial"] else "ok"
+    if state:
+        require(set(entry) == {"mode", "region", "tier", "window", "path", "status", "availability",
+                               "failed_lanes", "warnings", "is_partial", "generated_at_utc",
+                               "champion_count", "sha256"}, "Unexpected manifest fields")
+        if state != AVAILABLE:
+            expected = state["state"]
+    require(entry.get("status") in ("ok", "partial", "unavailable", "insufficient_data"),
             f"non-deployable status {entry.get('status')!r}")
     require(entry.get("failed_lanes") == meta.get("failed_lanes"), "Manifest reports failed lanes")
     require(type(meta["is_partial"]) is bool and entry.get("is_partial") is meta["is_partial"]
-            and entry["status"] == ("partial" if meta["is_partial"] else "ok")
+            and entry["status"] == expected
             and strings(meta["warnings"]) and entry.get("warnings") == meta["warnings"]
             and entry.get("generated_at_utc") == meta["generated_at_utc"], "Inconsistent manifest summary")
     utc(meta["generated_at_utc"])
@@ -116,10 +75,11 @@ def protect_previous(path: Path, solo: dict, context: tuple, lanes: list[str]) -
 
 
 def validate(args: argparse.Namespace) -> None:
+    modes = ("solo",) if args.solo_only else MODES
     manifest = read_json(args.root / "manifest.json")
     utc(manifest["meta"]["generated_at_utc"])
     dimensions = dict(regions=args.regions, tiers=args.tiers, windows=args.windows,
-                      lanes=args.lanes, modes=list(MODES))
+                      lanes=args.lanes, modes=list(modes))
     for field, expected in dimensions.items():
         actual = manifest["supported"][field]
         require(strings(actual) and sorted(actual) == sorted(expected)
@@ -129,10 +89,16 @@ def validate(args: argparse.Namespace) -> None:
         key = tuple(entry[field] for field in ("mode", "region", "tier", "window"))
         require(key not in indexed, f"Duplicate manifest entry {key}")
         indexed[key] = entry
-    expected_count = len(MODES) * len(args.regions) * len(args.tiers) * len(args.windows)
-    require(len(indexed) == expected_count, "Wrong dataset count")
+    expected_count = len(modes) * len(args.regions) * len(args.tiers) * len(args.windows)
+    require(expected_count > 0 and len(indexed) == expected_count, "Wrong dataset count")
     counts = Counter()
     team_count = 0
+    availability = Counter()
+    sources = set()
+    reasons = set()
+    expected_files = {"manifest.json"}
+    backups = set()
+    info = {}
     generations = set()
     for context in product(args.regions, args.tiers, args.windows):
         region, tier, window = context
@@ -142,11 +108,13 @@ def validate(args: argparse.Namespace) -> None:
         modern = "lane_states" in meta
         batch = meta["difficulty_observation"]["batch"]
         require(batch, f"{relative}: Missing production batch")
-        generations.add((modern, meta["ranked_season"], batch))
+        generations.add((modern, meta["ranked_season"], batch, meta["difficulty_observation"]["date"]))
         if args.generated:
             require(modern, "New generation must include lane states")
-        for mode in MODES:
+        for mode in modes:
             path = relative if mode == "solo" else Path("teamplay") / relative
+            expected_files.add(path.as_posix())
+            backups.add(path.with_suffix(".last_success.json").as_posix())
             entry = indexed[(mode, *context)]
             require(entry.get("path") == f"/data/{path.as_posix()}", f"Unexpected path for {path}")
             dataset = solo if mode == "solo" else read_json(args.root / path)
@@ -166,16 +134,62 @@ def validate(args: argparse.Namespace) -> None:
                         counts[state] += 1
                 else:
                     validate_teamplay(dataset, solo, args.lanes)
+                    info = dataset["meta"]
+                    state = info.get("availability")
+                    if args.generated:
+                        require(state, "Missing generated Teamplay availability")
+                    sources.add(digest([bool(state), *(info.get(k) for k in (*PROVENANCE, *COVERAGE))]))
+                    availability[state["state"] if state else (
+                        "available" if entry["champion_count"] else "insufficient_data")] += 1
+                    if state and state["reason"]:
+                        reasons.add(state["reason"])
                     team_count += entry["champion_count"]
             except (ValueError, TypeError, KeyError) as exc:
                 raise ValueError(f"{path}: {exc}") from exc
 
-    require(len(generations) == 1, "Mixed generation batches or ranked seasons")
-    require(counts["fresh"] and team_count, "No fresh Solo or usable Teamplay evidence across matrix")
+    require(len(generations) == 1, "Mixed generation dates, batches or ranked seasons")
+    require(counts["fresh"], "No fresh Solo evidence across matrix")
+    if not args.solo_only:
+        require(len(sources) == 1, "Mixed Teamplay generations or professional sources")
+        if availability["unavailable"]:
+            require(len(reasons) == 1 and len(availability) == 1, "Mixed Teamplay failure declarations")
+        require(team_count or reasons, "No usable Teamplay evidence or explicit declaration")
+        if args.require_teamplay:
+            require(team_count, "No recoverable Teamplay evidence here")
+    for file in args.root.rglob("*"):
+        require(not file.is_symlink(), "Unexpected link in publication")
+        if not file.is_dir():
+            relative = file.relative_to(args.root).as_posix()
+            require(relative in expected_files or (not args.solo_only and not args.generated
+                    and "availability" not in info and relative in backups), "Unexpected file in publication")
     if args.complete:
         require(len(counts) == 1, "Cannot replace unrecoverable storage with partial acquisition")
     if len(counts) > 1:
         print(f"::warning::Degraded Solo acquisition {dict(counts)}")
+    lines = ["## Validated publication", "- Solo lanes " + ", ".join(
+        f"{key} {counts[key]}" for key in ("fresh", "historical", "insufficient_data", "unavailable"))]
+    if not args.solo_only:
+        degraded = bool(availability["unavailable"] or availability["insufficient_data"])
+        reason = ", ".join(sorted(reasons)) or ("limited coverage" if degraded else "none")
+        lines.append(f"- Publication degraded {degraded or len(counts) > 1 or info.get('oracle_source') == 'cache'}")
+        lines.extend([f"- Teamplay contexts available {availability['available']}, "
+                      f"insufficient {availability['insufficient_data']}, unavailable {availability['unavailable']}",
+                      f"- Teamplay degraded {degraded} ({reason})"])
+        if degraded:
+            print(f"::warning::Degraded Teamplay publication ({reason})")
+        if "availability" in info:
+            patches = ", ".join(info.get("patches_used", [])) or "unknown"
+            lines.extend([f"- Patches used {patches}. Eligible games {info.get('total_games_filtered', 'unknown')}",
+                          f"- Professional source {info.get('oracle_source', 'none')}. "
+                          f"Original download age in seconds {info.get('oracle_download_age_seconds', 'unknown')}"])
+        if args.preview:
+            eligible = not degraded and len(counts) == 1 and info.get("oracle_source") == "google-drive-api-oauth"
+            lines.append(f"- Preview only. Eligible for Oracle activation review {eligible}")
+    else:
+        lines[0] = "## Solo acquisition validated"
+    if args.summary:
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            print(*lines, sep="\n", file=summary)
     print(f"Validated {expected_count} deployable production datasets under {args.root}. Solo lanes {dict(counts)}")
 
 
@@ -184,6 +198,10 @@ if __name__ == "__main__":
     parser.add_argument("--root", type=Path, required=True)
     for name in ("regions", "tiers", "windows", "lanes"):
         parser.add_argument("--" + name, nargs="+", required=True)
+    parser.add_argument("--solo-only", action="store_true")
+    parser.add_argument("--require-teamplay", action="store_true", help="Inspect usable Git ancestors")
+    parser.add_argument("--summary", action="store_true")
+    parser.add_argument("--preview", action="store_true")
     parser.add_argument("--previous", action="store_true", help="Allow prior active seasons for recovery")
     parser.add_argument("--generated", action="store_true", help="Require current output contract")
     parser.add_argument("--complete", action="store_true", help="Require all fresh Solo lanes")

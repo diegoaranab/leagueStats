@@ -52,15 +52,23 @@ export interface SoloLaneState {
   } | null;
 }
 
+export type TeamplayAvailability =
+  | { state: 'available'; reason: null }
+  | { state: 'insufficient_data'; reason: 'insufficient_professional_evidence' }
+  | { state: 'unavailable'; reason: 'oracle_unavailable' | 'teamplay_generation_failed' };
+
 export interface TierlistMeta {
+  mode?: 'solo' | 'teamplay';
+  availability?: TeamplayAvailability;
+  oracle_season?: number;
   ranked_season?: number;
   lane_states?: Record<Lane, SoloLaneState>;
-  source: string;
+  source?: string;
   region: Region;
   tier: Tier;
   window: WindowKey;
-  min_pick_rate: number;
-  allowed_tiers: string[];
+  min_pick_rate?: number;
+  allowed_tiers?: string[];
   generated_at_utc: string;
   is_partial: boolean;
   failed_lanes: Lane[];
@@ -153,6 +161,9 @@ export interface DataManifest {
     lanes: Lane[];
   };
   datasets: Array<{
+    mode: 'solo' | 'teamplay';
+    availability?: TeamplayAvailability;
+    sha256?: string;
     region: Region;
     tier: Tier;
     window: WindowKey;

@@ -11,7 +11,7 @@ from pathlib import Path
 from unittest import mock
 
 from loltee_scraper.config import DEFAULT_LANES
-from snapshot_fixtures import solo, write_snapshot
+from snapshot_fixtures import publish_outage, solo, write_snapshot
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[3]
 RECOVERY_SCRIPT = REPOSITORY_ROOT / ".github" / "scripts" / "recover-pages-data.py"
@@ -112,6 +112,18 @@ class PagesDataRecoveryTests(unittest.TestCase):
             text=True,
             check=False,
         )
+
+    def test_degraded_pages_bootstrap_and_corrupt_declaration(self):
+        write_snapshot(self.site_root, source=solo())
+        publish_outage(self.site_root)
+        destination = self.root / "degraded"
+        self.run_recovery(destination, DEFAULT_LANES)
+        self.assertEqual(self.run_validator(destination, DEFAULT_LANES).returncode, 0)
+        path = self.site_root / "teamplay/na/iron/current.json"
+        path.write_text("{}")
+        invalid = self.root / "broken"
+        self.run_recovery(invalid, DEFAULT_LANES)
+        self.assertNotEqual(self.run_validator(invalid, DEFAULT_LANES).returncode, 0)
 
     def test_recovers_and_validates_warning_level_pages_snapshot(self) -> None:
         output_root = self.root / "recovered"

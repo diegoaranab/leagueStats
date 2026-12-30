@@ -34,6 +34,11 @@ teamplay_ban_score = 0.70 * normalized_role_adjusted_ban_rate + 0.20 * normalize
 See [Data Schema](docs/DATA_SCHEMA.md#teamplay-recommended-bans) for role-specific
 evidence, eligibility, and ranking details.
 
+Solo can refresh during a professional source outage. If competitive picks
+cannot be published, Flex / Clash explains why and offers **View Solo Queue picks**
+with the same selection, difficulty and sort. See the
+[publication policy](docs/ARCHITECTURE.md#publication-policy).
+
 ## Supported contexts
 
 - Regions: `na`, `lan`, `las`

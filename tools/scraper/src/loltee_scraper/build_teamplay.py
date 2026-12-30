@@ -15,7 +15,8 @@ from .data_io import (
     write_json,
 )
 from .ranked_season import ACTIVE_SEASON
-from .solo_snapshot import digest, validate_solo
+from .oracle_season import ACTIVE_SEASON as ORACLE
+from .solo_snapshot import digest, utc, validate_solo
 from .manifest import load_manifest, merge_manifest, write_manifest
 from .oracle_teamplay import (
     TEAMPLAY_LEAGUES,
@@ -372,6 +373,8 @@ def main() -> None:
         loaded_metadata = json.loads(args.oracle_metadata.read_text(encoding="utf-8"))
         if not isinstance(loaded_metadata, dict):
             raise ValueError("oracle metadata must be a JSON object")
+        if loaded_metadata.get("state") not in ("FRESH", "CACHED") or ORACLE.year != ACTIVE_SEASON.year:
+            raise ValueError("A current Oracle source and matching seasons are required")
         oracle_metadata = loaded_metadata
 
     try:
@@ -381,7 +384,10 @@ def main() -> None:
     if not output_root_rel.parts or output_root_rel.parts[0] != "teamplay":
         raise ValueError(f"output-root must be under a /teamplay subtree for manifest discovery: {output_root}")
 
-    pro_snapshot = load_oracle_teamplay_snapshot(oe_csv, leagues=TEAMPLAY_LEAGUES)
+    pro_snapshot = load_oracle_teamplay_snapshot(
+        oe_csv, leagues=TEAMPLAY_LEAGUES, expected_year=ORACLE.year,
+        not_after=utc(oracle_metadata["selected_at"]) if oracle_metadata else None,
+    )
     datasets: List[Dict[str, Any]] = []
 
     for region in args.regions:

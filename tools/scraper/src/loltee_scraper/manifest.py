@@ -37,6 +37,8 @@ def normalize_manifest_entry(entry: Dict[str, Any]) -> Dict[str, Any]:
         "champion_count": int(entry.get("champion_count", 0) or 0),
     }
 
+    if "availability" in entry:
+        normalized["availability"] = entry["availability"]
     if "sha256" in entry:
         normalized["sha256"] = entry["sha256"]
     if "error" in entry:

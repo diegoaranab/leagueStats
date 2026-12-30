@@ -12,7 +12,8 @@ WORKFLOW_PATH = REPOSITORY_ROOT / ".github" / "workflows" / "deploy-pages.yml"
 MIDNIGHT_CRON = "23 0 * * *"
 NOON_CRON = "23 12 * * *"
 MIDNIGHT_HISTORY_CONDITION = (
-    "${{ always() && github.event_name == 'schedule' && "
+    "${{ always() && !cancelled() && needs.prepare-data.outputs.refreshed == 'true' && "
+    "needs.prepare-data.outputs.solo_digest != '' && github.event_name == 'schedule' && "
     "github.event.schedule == '23 0 * * *' }}"
 )
 HISTORY_ARTIFACT = "difficulty-history-solo-matrix-"
