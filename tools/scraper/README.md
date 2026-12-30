@@ -66,6 +66,18 @@ The isolated GitHub workflow `oracle-download-validation.yml` exposes this
 validation only through `workflow_dispatch` and does not generate or publish
 application data.
 
+A file can pass its 95% validity threshold while individual records fail.
+The downloader, latest-patch selection and aggregation share the record
+checks in `oracle_evidence.py`. Only valid rows contribute to games, picks,
+wins, bans or deduplication. A game may retain other valid observations.
+Players require a nonblank participant ID and champion and a result of
+`0` or `1`. Team rows need none of those three fields. Both require a game ID,
+league, patch, known position, Blue or Red side, matching configured year
+and UTC match year. A future match timestamp still rejects the file.
+A valid row with incomplete coverage keeps its existing warning. Only
+undated local test fixtures can omit the season columns when the caller
+supplies no year. Production always supplies the configured year.
+
 For a full production or preview refresh, validate the isolated `run_matrix`
 output with `validate-production-data.py --solo-only --generated` and the
 production dimensions before resolving Oracle. The workflows use

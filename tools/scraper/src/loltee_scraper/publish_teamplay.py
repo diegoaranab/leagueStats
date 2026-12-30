@@ -56,7 +56,9 @@ def compute(inputs: dict, csv: Path, metadata: dict) -> dict:
     coverage = {}
     if not failure:
         try:
-            pro = load_oracle_teamplay_snapshot(csv, expected_year=ORACLE.year)
+            pro = load_oracle_teamplay_snapshot(
+                csv, expected_year=ORACLE.year, not_after=utc(metadata["selected_at"]),
+            )
         except InsufficientEvidence:
             failure = NO_EVIDENCE
         except COMPUTATION_ERRORS as exc:

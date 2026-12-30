@@ -16,7 +16,7 @@ from .data_io import (
 )
 from .ranked_season import ACTIVE_SEASON
 from .oracle_season import ACTIVE_SEASON as ORACLE
-from .solo_snapshot import digest, validate_solo
+from .solo_snapshot import digest, utc, validate_solo
 from .manifest import load_manifest, merge_manifest, write_manifest
 from .oracle_teamplay import (
     TEAMPLAY_LEAGUES,
@@ -384,7 +384,10 @@ def main() -> None:
     if not output_root_rel.parts or output_root_rel.parts[0] != "teamplay":
         raise ValueError(f"output-root must be under a /teamplay subtree for manifest discovery: {output_root}")
 
-    pro_snapshot = load_oracle_teamplay_snapshot(oe_csv, leagues=TEAMPLAY_LEAGUES, expected_year=ORACLE.year)
+    pro_snapshot = load_oracle_teamplay_snapshot(
+        oe_csv, leagues=TEAMPLAY_LEAGUES, expected_year=ORACLE.year,
+        not_after=utc(oracle_metadata["selected_at"]) if oracle_metadata else None,
+    )
     datasets: List[Dict[str, Any]] = []
 
     for region in args.regions:

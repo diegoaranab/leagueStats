@@ -17,31 +17,10 @@ from pathlib import Path
 from typing import Callable, Sequence
 
 from loltee_scraper.oracle_drive_api import DiagnosticError, download_authenticated
+from loltee_scraper.oracle_evidence import REQUIRED_COLUMNS, classify_row, parse_utc
 from loltee_scraper.oracle_season import ACTIVE_SEASON
 
 
-REQUIRED_COLUMNS = frozenset(
-    {
-        "gameid",
-        "datacompleteness",
-        "league",
-        "year",
-        "date",
-        "patch",
-        "participantid",
-        "side",
-        "position",
-        "champion",
-        "result",
-        "ban1",
-        "ban2",
-        "ban3",
-        "ban4",
-        "ban5",
-    }
-)
-VALID_POSITIONS = frozenset({"top", "jng", "mid", "bot", "sup", "team"})
-PLAYER_POSITIONS = VALID_POSITIONS - {"team"}
 HTML_MARKERS = (
     b"<!doctype html",
     b"<html",
@@ -119,13 +98,6 @@ def _utc_now() -> datetime:
 
 def _isoformat(value: datetime) -> str:
     return value.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
-
-
-def _parse_datetime(value: str) -> datetime:
-    parsed = datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
-    if parsed.tzinfo is None:
-        parsed = parsed.replace(tzinfo=timezone.utc)
-    return parsed.astimezone(timezone.utc)
 
 
 def _age_seconds(now: datetime, value: datetime) -> int:
@@ -224,44 +196,17 @@ def validate_oracle_csv(
 
             for row in reader:
                 row_count += 1
-                position = (row.get("position") or "").strip().lower()
-                gameid = (row.get("gameid") or "").strip()
-                league = (row.get("league") or "").strip()
-                side = (row.get("side") or "").strip().lower()
-                patch = (row.get("patch") or "").strip()
-                try:
-                    row_year = int((row.get("year") or "").strip())
-                    match_at = _parse_datetime(row.get("date") or "")
-                except (TypeError, ValueError):
-                    continue
-                if match_at > not_after:
+                reason, match_at = classify_row(row, expected_year=expected_year, not_after=not_after)
+                if reason == "future_match":
                     raise CsvValidationError(
                         "CSV contains a future match timestamp: "
                         f"{_isoformat(match_at)} > {_isoformat(not_after)}"
                     )
-
-                player_fields_valid = True
-                if position in PLAYER_POSITIONS:
-                    player_fields_valid = bool(
-                        (row.get("participantid") or "").strip()
-                        and (row.get("champion") or "").strip()
-                        and (row.get("result") or "").strip() in {"0", "1"}
-                    )
-
-                if not (
-                    gameid
-                    and league
-                    and side in {"blue", "red"}
-                    and patch
-                    and position in VALID_POSITIONS
-                    and row_year == expected_year
-                    and match_at.year == expected_year
-                    and player_fields_valid
-                ):
+                if reason:
                     continue
 
                 valid_record_count += 1
-                games.add(gameid)
+                games.add(row["gameid"].strip())
                 if last_match is None or match_at > last_match:
                     last_match = match_at
     except (csv.Error, UnicodeDecodeError) as error:
@@ -395,7 +340,7 @@ class OracleDownloader:
         cache_updated: bool,
         attempts: list[AttemptReport],
     ) -> DownloadResult:
-        last_match = _parse_datetime(report.last_match_at) if report else None
+        last_match = parse_utc(report.last_match_at) if report else None
         data_age = _age_seconds(selected_at, last_match) if last_match else None
         download_age = (
             _age_seconds(selected_at, downloaded_at) if downloaded_at else None
@@ -498,8 +443,8 @@ class OracleDownloader:
                 raw = cache_metadata.get("downloaded_at")
                 if not isinstance(raw, str) or not raw.endswith("Z") or raw != cache_metadata.get("selected_at"):
                     raise CsvValidationError("Invalid original cache timestamp")
-                downloaded_at = _parse_datetime(raw)
-                _age_seconds(downloaded_at, _parse_datetime(report.last_match_at))
+                downloaded_at = parse_utc(raw)
+                _age_seconds(downloaded_at, parse_utc(report.last_match_at))
                 download_age = _age_seconds(selected_at, downloaded_at)
                 if (selected_at - downloaded_at).total_seconds() > self.cache_max_age_seconds:
                     raise CsvValidationError("cache expired")
