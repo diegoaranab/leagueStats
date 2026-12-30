@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "loltee_scraper",
-    "generated_at_utc": "2026-12-30T07:51:39.349897+00:00"
+    "generated_at_utc": "2026-12-30T11:53:52.380312+00:00"
   },
   "supported": {
     "regions": [
@@ -44,12 +44,12 @@
       "window": "current",
       "path": "/data/na/iron/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T06:55:41.338952+00:00",
+      "generated_at_utc": "2026-12-30T10:57:56.120316+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 72,
-      "sha256": "1a4fdf2f3f305685ae6c6bc6474518284db5619b3a13ab061202982c2b84ad03"
+      "champion_count": 74,
+      "sha256": "4afa49768dc04dad512a729bc1860f25353991c1318619201086f36f5deb7b18"
     },
     {
       "mode": "solo",
@@ -58,12 +58,12 @@
       "window": "7d",
       "path": "/data/na/iron/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T06:56:22.958987+00:00",
+      "generated_at_utc": "2026-12-30T10:58:35.604235+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 81,
-      "sha256": "c075af65c42510fd8ccd8d746087ef147cd0d34ddd74c04a664631fac296cc45"
+      "champion_count": 85,
+      "sha256": "f2addc956b14b24dc7fdffc4a731a3244c1c9169bc8e8c94710d37bbefac3817"
     },
     {
       "mode": "solo",
@@ -72,12 +72,12 @@
       "window": "14d",
       "path": "/data/na/iron/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T06:57:09.569064+00:00",
+      "generated_at_utc": "2026-12-30T10:59:22.224434+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 70,
-      "sha256": "a24bd59c5d2bb368accae600e7b8b250ac1baf3f72ead3f7efc49a6e7c5f00fc"
+      "sha256": "dd0f62bf2409aad59b688def8514be18d1e178f61b6214d1f75dcf79272c9470"
     },
     {
       "mode": "solo",
@@ -86,12 +86,12 @@
       "window": "current",
       "path": "/data/na/bronze/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T06:58:07.270762+00:00",
+      "generated_at_utc": "2026-12-30T11:00:19.774039+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 97,
-      "sha256": "d38ca70c6639da81770d46cb6fdbac67e45d1c9f1b62a5bea1bfbe1b872351ff"
+      "sha256": "0b301b1cef35d1e822c4ace4dd19287fef20fef9742f507fe452e4d1a07ecdbf"
     },
     {
       "mode": "solo",
@@ -100,12 +100,12 @@
       "window": "7d",
       "path": "/data/na/bronze/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T06:58:55.166989+00:00",
+      "generated_at_utc": "2026-12-30T11:01:07.151014+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 96,
-      "sha256": "c8ddc30870bf6506fcbb4412d4c2312241d3260c020b2c29a66d0e0d58b424f3"
+      "champion_count": 97,
+      "sha256": "25e8d76243493acd5387c5c550166e424b3869bf12f6d2390e077f40501de98e"
     },
     {
       "mode": "solo",
@@ -114,12 +114,12 @@
       "window": "14d",
       "path": "/data/na/bronze/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T06:59:49.894311+00:00",
+      "generated_at_utc": "2026-12-30T11:02:01.718911+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 92,
-      "sha256": "cd64c78cbb379a5133d33a4dbdef9ed96b804b9b38852e59124c266bc048fb1e"
+      "sha256": "04eafc71a25ee29fe4535c4dd82548e7e1e98e4f0fda2b01ed8879ee1f504ab8"
     },
     {
       "mode": "solo",
@@ -128,12 +128,12 @@
       "window": "current",
       "path": "/data/na/silver/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:00:46.132362+00:00",
+      "generated_at_utc": "2026-12-30T11:02:57.768948+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 111,
-      "sha256": "5874d065adf22597383a796cdcd959ef0a94526e43f62f8193b0fa87ee1b7b39"
+      "champion_count": 112,
+      "sha256": "816fc5194aec9afb22e9fdbcdf79d7bcd66bfa190be2805d19c34ac54d55a74d"
     },
     {
       "mode": "solo",
@@ -142,12 +142,12 @@
       "window": "7d",
       "path": "/data/na/silver/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:01:36.691175+00:00",
+      "generated_at_utc": "2026-12-30T11:03:48.125511+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 105,
-      "sha256": "a3a3af179fc6760c7b4933c15121bbb0465e0113a34e0c972336b50ffbb75bb9"
+      "champion_count": 101,
+      "sha256": "1f9caf0932487197da6a7d344407f56e2300e8fef8f9738c20df73562e00ae3e"
     },
     {
       "mode": "solo",
@@ -156,12 +156,12 @@
       "window": "14d",
       "path": "/data/na/silver/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:02:32.054914+00:00",
+      "generated_at_utc": "2026-12-30T11:04:43.430347+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 110,
-      "sha256": "7933668b5c20d881014b09f388f1bb06d820a14cb0bb7e9e113bf46a6519dfb9"
+      "champion_count": 104,
+      "sha256": "0f88a87e1358ca3c951b7c932ea45fcf5306900bf8a2fa622b771cdffbe79d10"
     },
     {
       "mode": "solo",
@@ -170,12 +170,12 @@
       "window": "current",
       "path": "/data/na/gold/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:03:26.816877+00:00",
+      "generated_at_utc": "2026-12-30T11:05:38.896313+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 121,
-      "sha256": "78b5e0bd2fffaa69d8fcdb400f5ed6d0fcfcfc32b42190012cdcc2d2a9e1d9e1"
+      "sha256": "04a03aeb2a9145234afb2e698ff716988eb1b83a8c31c85dffeb0f6a54d127d0"
     },
     {
       "mode": "solo",
@@ -184,12 +184,12 @@
       "window": "7d",
       "path": "/data/na/gold/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:04:18.919774+00:00",
+      "generated_at_utc": "2026-12-30T11:06:30.810928+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 113,
-      "sha256": "774cb1df58eed22b2c482c1f19420cbafc563c3655972bd37d0524d91c9337fc"
+      "champion_count": 112,
+      "sha256": "b191e4f197871567734dbb3a6ececc9bad6489ae1765fd739eb91ae0ae45c768"
     },
     {
       "mode": "solo",
@@ -198,12 +198,12 @@
       "window": "14d",
       "path": "/data/na/gold/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:05:14.948377+00:00",
+      "generated_at_utc": "2026-12-30T11:07:25.482695+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 109,
-      "sha256": "717ea2d7d76114d8188794521d65d79597da08511fed9b060b543a065c92f8ae"
+      "champion_count": 115,
+      "sha256": "71ee0047308ff1898215e3465c7fc13a47390239e26026170c97963b3e42526c"
     },
     {
       "mode": "solo",
@@ -212,12 +212,12 @@
       "window": "current",
       "path": "/data/na/platinum/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:06:08.963559+00:00",
+      "generated_at_utc": "2026-12-30T11:08:19.261559+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 127,
-      "sha256": "b77b3e2e33753082dcf7d79ff2804bf33e4fd490ebc664f9b391cb0eb91443a6"
+      "sha256": "a07c433759085cdb84b4f5eac0e6739da65b1e801f61cc21a5d34376bc0a83ed"
     },
     {
       "mode": "solo",
@@ -226,12 +226,12 @@
       "window": "7d",
       "path": "/data/na/platinum/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:06:58.608837+00:00",
+      "generated_at_utc": "2026-12-30T11:09:09.573521+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 120,
-      "sha256": "1cd8c8d792b1bedf1b3d8ace93578ff6fafc64a9bdc56f824003124f755ccacd"
+      "sha256": "e2a7e9bef6b3b4b7c2b92c81f9fbc5a97ea14f61b42491b24a16d8922a1eee99"
     },
     {
       "mode": "solo",
@@ -240,12 +240,12 @@
       "window": "14d",
       "path": "/data/na/platinum/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:07:52.152274+00:00",
+      "generated_at_utc": "2026-12-30T11:10:02.744908+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 122,
-      "sha256": "ee19d1dc3d816020500ab90216c495434526cb2d927f6bf908c6329d82ff636c"
+      "champion_count": 119,
+      "sha256": "c7f819386a17ceafbe2b6d8c53e528d3d2eb8d382673a61195934119c2b02250"
     },
     {
       "mode": "solo",
@@ -254,12 +254,12 @@
       "window": "current",
       "path": "/data/na/emerald/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:08:44.930150+00:00",
+      "generated_at_utc": "2026-12-30T11:10:55.293669+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 135,
-      "sha256": "6c879d9310012ac9fa53245af355bdf8ec3687fd4c4f2f0b78d845c2605aa17b"
+      "champion_count": 137,
+      "sha256": "c0649308152edaab8466e0999be75bd6c5081eb5f2f739e598d3a4ec7ff3c839"
     },
     {
       "mode": "solo",
@@ -268,12 +268,12 @@
       "window": "7d",
       "path": "/data/na/emerald/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:09:35.109525+00:00",
+      "generated_at_utc": "2026-12-30T11:11:44.512384+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 121,
-      "sha256": "66fa39249316ffc52ac91c811fffa683fea687f253db97419e2a4f8f02c21842"
+      "champion_count": 123,
+      "sha256": "407c860ff67f6ca5eb5d5054b8c04fac4bdf0bf4eee8d501fcb6c7edf45702dc"
     },
     {
       "mode": "solo",
@@ -282,12 +282,12 @@
       "window": "14d",
       "path": "/data/na/emerald/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:10:26.985671+00:00",
+      "generated_at_utc": "2026-12-30T11:12:36.248184+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 136,
-      "sha256": "9a2726a2fe07810b73597e41ec7a98ad1d9605a6adb40baf00086d53b63cd67c"
+      "champion_count": 131,
+      "sha256": "c739a133a7e4f8944e23dfcca812a37d914285ee729c07b3a039b0f9133e58aa"
     },
     {
       "mode": "solo",
@@ -296,12 +296,12 @@
       "window": "current",
       "path": "/data/na/diamond/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:11:18.934408+00:00",
+      "generated_at_utc": "2026-12-30T11:13:27.382907+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 134,
-      "sha256": "3bd65a7fda8779c626ad9ff88a1a83a1bca8856288300c3b2dfbd51acdc9ba82"
+      "champion_count": 138,
+      "sha256": "ae955ff75007817912ff7273ead7f48a2589fa37a588ad7f4eb8e25d3457e54a"
     },
     {
       "mode": "solo",
@@ -310,12 +310,12 @@
       "window": "7d",
       "path": "/data/na/diamond/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:12:04.424710+00:00",
+      "generated_at_utc": "2026-12-30T11:14:11.309327+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 115,
-      "sha256": "5bb1faf3beff2fb51004511f4149fdf83383093730597cf6ded5bd50893d5c24"
+      "champion_count": 114,
+      "sha256": "49ffa3dd6ad6f24da26179f26dc0a71f651b062c8cf7e0191dc1ce9d752f92c7"
     },
     {
       "mode": "solo",
@@ -324,12 +324,12 @@
       "window": "14d",
       "path": "/data/na/diamond/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:12:54.160452+00:00",
+      "generated_at_utc": "2026-12-30T11:15:00.829011+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 123,
-      "sha256": "f5b0ff7c3c6b8ad4f5f1435ea51edf2ff0aa0fe1d4b79b5bf92e11cdeb627914"
+      "champion_count": 118,
+      "sha256": "d07d9a9766767406c6b42e34033c7b08751e62d3cf2105aec281a4227157de85"
     },
     {
       "mode": "solo",
@@ -338,12 +338,12 @@
       "window": "current",
       "path": "/data/na/master/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:13:43.703936+00:00",
+      "generated_at_utc": "2026-12-30T11:15:50.430342+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 131,
-      "sha256": "73dadbd62fc71aa86d50450a5646ae682bb18f30fca6c1f45a1fbc8af8e5a39b"
+      "sha256": "01fe13e1dbe03155d0e266eb48da707114b2c9bf28a413ba156bad9e750cec80"
     },
     {
       "mode": "solo",
@@ -352,12 +352,12 @@
       "window": "7d",
       "path": "/data/na/master/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:14:25.563122+00:00",
+      "generated_at_utc": "2026-12-30T11:16:32.814705+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 111,
-      "sha256": "e27fb3cc7138a349fd9254fe482349860c2e73b6924d0f10d8e5493556da9331"
+      "champion_count": 105,
+      "sha256": "7f0edbc91565c534fac350472484fa8164f3a4434ed1c422d0981ff842eb9423"
     },
     {
       "mode": "solo",
@@ -366,12 +366,12 @@
       "window": "14d",
       "path": "/data/na/master/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:15:13.489542+00:00",
+      "generated_at_utc": "2026-12-30T11:17:18.879720+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 122,
-      "sha256": "99c144deac5ef018c061f562447a146d85ce412e8d402b2822bd05b48f5fd317"
+      "champion_count": 118,
+      "sha256": "1dcf2fae633726d6c01766124e4e1fba253165bd7c766dcb76994eda318bdf97"
     },
     {
       "mode": "solo",
@@ -380,12 +380,12 @@
       "window": "current",
       "path": "/data/lan/iron/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:15:55.635852+00:00",
+      "generated_at_utc": "2026-12-30T11:18:01.207580+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 83,
-      "sha256": "1368799994f0b279d009fe2a942ddf65cfc09ae07d3b181f32bba4f1ca0fbd2b"
+      "sha256": "62db9b348dda9e586e526fd39e3e6cf3bbf40be81683fe7a466053d36279bd6b"
     },
     {
       "mode": "solo",
@@ -394,14 +394,14 @@
       "window": "7d",
       "path": "/data/lan/iron/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:16:47.216162+00:00",
+      "generated_at_utc": "2026-12-30T11:18:52.566851+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Lane bottom failed after 3 attempts (incomplete_load)."
       ],
-      "champion_count": 70,
-      "sha256": "c8dba3724c2d6b72b93ebac76ad37158951571430f9314aedc88cfdd1201bdd6"
+      "champion_count": 69,
+      "sha256": "7abdb81f261e94d3029cf1ae90b8a5164f3d8dfe01283820ccf2485694156391"
     },
     {
       "mode": "solo",
@@ -410,12 +410,12 @@
       "window": "14d",
       "path": "/data/lan/iron/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:17:26.554110+00:00",
+      "generated_at_utc": "2026-12-30T11:19:32.835961+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 88,
-      "sha256": "83701ea1e5be16bf8e661770cdea5faa093be6be1d324122d14bd25b5be8ff61"
+      "champion_count": 84,
+      "sha256": "b8c284cd8908ced6cfe7e0428a26959e5251d0a12e093b433c2217ccf9596236"
     },
     {
       "mode": "solo",
@@ -424,12 +424,12 @@
       "window": "current",
       "path": "/data/lan/bronze/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:18:15.541433+00:00",
+      "generated_at_utc": "2026-12-30T11:20:21.589444+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 87,
-      "sha256": "57567361e06217d6cc4908f87ec72be0446f5e66ee3c91195a1577e67af759f5"
+      "champion_count": 90,
+      "sha256": "1eabcd9a0e6c1fbf14999996f061c9baaa105c8b0f9ed2fa84c3797e2a20942b"
     },
     {
       "mode": "solo",
@@ -438,12 +438,12 @@
       "window": "7d",
       "path": "/data/lan/bronze/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:18:58.437286+00:00",
+      "generated_at_utc": "2026-12-30T11:21:03.044698+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 84,
-      "sha256": "897ab7f4f9c3ac0d0c37d1c9d0642af6ceded31872c28ef4d7bce3f84377b14d"
+      "champion_count": 85,
+      "sha256": "433cd59095cdcfc8438fa79635b61a93ed0cb61c83389eb141865aad4ea031ce"
     },
     {
       "mode": "solo",
@@ -452,12 +452,12 @@
       "window": "14d",
       "path": "/data/lan/bronze/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:19:42.924983+00:00",
+      "generated_at_utc": "2026-12-30T11:21:47.466924+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 93,
-      "sha256": "a6f1f3da1a2bd7ab5984982c1168ebdf3bf1a6136202b465200f24e1b9bcb23f"
+      "champion_count": 89,
+      "sha256": "5a8963d4a8bec6246bd1b8fceb2826fe84b0fb40426f4ec7c358e5ee007d3602"
     },
     {
       "mode": "solo",
@@ -466,12 +466,12 @@
       "window": "current",
       "path": "/data/lan/silver/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:20:33.370855+00:00",
+      "generated_at_utc": "2026-12-30T11:22:37.759859+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 91,
-      "sha256": "3837d122b06534895380dabd97d417597f9d9f918e1598495731b217451f9905"
+      "champion_count": 94,
+      "sha256": "bfec6f5d075db76376d0a0a71a88eac5ede275d13ef8eaf68e9a662ae3d00364"
     },
     {
       "mode": "solo",
@@ -480,12 +480,12 @@
       "window": "7d",
       "path": "/data/lan/silver/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:21:17.278783+00:00",
+      "generated_at_utc": "2026-12-30T11:23:22.219507+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 94,
-      "sha256": "bc90e4f99b95f1dc1e963f319fae18d374fdce2b9915f470faa1a3ee632d026b"
+      "champion_count": 88,
+      "sha256": "a6241647dd308aebe4593149871b75651ed46e59be12c71b48d41c41262955e8"
     },
     {
       "mode": "solo",
@@ -494,12 +494,12 @@
       "window": "14d",
       "path": "/data/lan/silver/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:22:04.252003+00:00",
+      "generated_at_utc": "2026-12-30T11:24:07.543941+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 94,
-      "sha256": "f39d3d4087ae3b285d094ad669e0b6b3a510d83dec134ad1c839077c80dfe6a6"
+      "champion_count": 95,
+      "sha256": "4fa1dc15ceaf8fe6402000188052740690eaa6577a3de0685ca6d4b617603b18"
     },
     {
       "mode": "solo",
@@ -508,12 +508,12 @@
       "window": "current",
       "path": "/data/lan/gold/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:22:54.112212+00:00",
+      "generated_at_utc": "2026-12-30T11:24:57.151211+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 102,
-      "sha256": "52c3025b2752e521bd943cab69b4577477a593cf96e92569c9ea865f61f0d041"
+      "champion_count": 103,
+      "sha256": "4fcf39d713764464cf088398d824a9325ff02dc6ad6a1abda0d5475bff20b6c5"
     },
     {
       "mode": "solo",
@@ -522,12 +522,12 @@
       "window": "7d",
       "path": "/data/lan/gold/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:23:38.815719+00:00",
+      "generated_at_utc": "2026-12-30T11:25:41.133769+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 103,
-      "sha256": "bebe8ee68178668b0c70000f75ed00c3f058eb43950cd52ccf65c84903e5b949"
+      "champion_count": 101,
+      "sha256": "7f844054aad385dfb9e65a2f4080d01c92e6d2d52403b89e2525c961e37974f2"
     },
     {
       "mode": "solo",
@@ -536,12 +536,12 @@
       "window": "14d",
       "path": "/data/lan/gold/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:24:27.693623+00:00",
+      "generated_at_utc": "2026-12-30T11:26:30.420245+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 104,
-      "sha256": "b255d15aa96f379031d68d3a7cfc1e9b472141749ff3ba4d2dae85fe97c4f6d7"
+      "sha256": "32300405896f6bde0e7db587ee9cf6d796123084acc9c142133b84c182af5651"
     },
     {
       "mode": "solo",
@@ -550,12 +550,12 @@
       "window": "current",
       "path": "/data/lan/platinum/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:25:17.529769+00:00",
+      "generated_at_utc": "2026-12-30T11:27:20.805676+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 105,
-      "sha256": "1a5462af7a5cedb6ea8b9b8fafbdb8c35dd4b17ec5037e946777156ab6117d08"
+      "champion_count": 106,
+      "sha256": "58b13f287ba683ce64f2b6b6dac984afe005903d22bbd1f7ac6b23c737f725af"
     },
     {
       "mode": "solo",
@@ -564,12 +564,12 @@
       "window": "7d",
       "path": "/data/lan/platinum/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:26:01.476344+00:00",
+      "generated_at_utc": "2026-12-30T11:28:05.309755+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 101,
-      "sha256": "d642437f6311c8ecf7388f50f0a9dfc0e4a17f108397633ecbc38f647355bd53"
+      "champion_count": 105,
+      "sha256": "cd29e1d28cd31c5773ed6c89e96e1135b9f6f5cc220d607ef77736352710241e"
     },
     {
       "mode": "solo",
@@ -578,12 +578,12 @@
       "window": "14d",
       "path": "/data/lan/platinum/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:26:49.632982+00:00",
+      "generated_at_utc": "2026-12-30T11:28:54.384775+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 103,
-      "sha256": "472759487ec714afd45e871432a449d44b31ce6abaa6d5e4a21d417f51ed9c06"
+      "champion_count": 106,
+      "sha256": "9ccde263d4699a40f0173766f1fc5619b3a7c55ae66a7e03d8f233f66726058c"
     },
     {
       "mode": "solo",
@@ -592,12 +592,12 @@
       "window": "current",
       "path": "/data/lan/emerald/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:27:38.043356+00:00",
+      "generated_at_utc": "2026-12-30T11:29:42.515488+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 112,
-      "sha256": "18b672a660d4e3b8d766a786af834f7eed2eea34f9bcc0ed1c1c28b79e8cfd2d"
+      "champion_count": 115,
+      "sha256": "f6bff8c995d56d71ee637c147cb1170acd88e6d9d4bdb86b383e410586130572"
     },
     {
       "mode": "solo",
@@ -606,12 +606,12 @@
       "window": "7d",
       "path": "/data/lan/emerald/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:28:21.776325+00:00",
+      "generated_at_utc": "2026-12-30T11:30:25.537846+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 104,
-      "sha256": "cc5b20fa4e4af4e77fcd78b8a98b26239875a32769cd48498868d9121e18770e"
+      "champion_count": 103,
+      "sha256": "45e261995f440f3de676e149fd49c844cdd1a15ed5d0fa5f0347d4b34c92e8ee"
     },
     {
       "mode": "solo",
@@ -620,12 +620,12 @@
       "window": "14d",
       "path": "/data/lan/emerald/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:29:09.389537+00:00",
+      "generated_at_utc": "2026-12-30T11:31:11.696747+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 113,
-      "sha256": "2d9c8e3ae10d40f6a2d7dea1bfdf472583ca17c67ecfd762707af39a9f50075b"
+      "champion_count": 109,
+      "sha256": "f890c9213584c0ffdeb79bfe5f7704b4076eeee81d5ab5274a68e99f5c2893d5"
     },
     {
       "mode": "solo",
@@ -634,12 +634,12 @@
       "window": "current",
       "path": "/data/lan/diamond/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:29:55.078830+00:00",
+      "generated_at_utc": "2026-12-30T11:31:57.293673+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 111,
-      "sha256": "42169d651cf1b781fa1e7397feddb5f4576d47cc3810ad490c9e4652c9f9617e"
+      "champion_count": 113,
+      "sha256": "4f92222ed6dead0da9c3dd2710a7055ac3cdddc0d39ce29e58d9b688c2a19b17"
     },
     {
       "mode": "solo",
@@ -648,12 +648,12 @@
       "window": "7d",
       "path": "/data/lan/diamond/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:30:35.127100+00:00",
+      "generated_at_utc": "2026-12-30T11:32:36.867998+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 96,
-      "sha256": "d3950ce41e66b3f29742bdb688d2c8fce15f5ec2171094110d1f5c3fd15334d0"
+      "champion_count": 95,
+      "sha256": "67091f8c48cada9c579324a0fe553459d4d597d3a44393a9bb87564bccd18925"
     },
     {
       "mode": "solo",
@@ -662,12 +662,12 @@
       "window": "14d",
       "path": "/data/lan/diamond/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:31:19.075394+00:00",
+      "generated_at_utc": "2026-12-30T11:33:20.718953+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 106,
-      "sha256": "1951e1060792b9695660d2ed6b94315fde66706adcaedb9c9d1672b2ab5b4fa9"
+      "champion_count": 107,
+      "sha256": "82cf4e22b254732e5c57141fddf7b634c01fb208ddbccaf9d917ff624b606c6e"
     },
     {
       "mode": "solo",
@@ -676,12 +676,12 @@
       "window": "current",
       "path": "/data/lan/master/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:32:02.867164+00:00",
+      "generated_at_utc": "2026-12-30T11:34:04.619242+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 106,
-      "sha256": "a3006f37f81b84e2768aecf5d5307b1274033edec5bd683ca032303520a030d8"
+      "champion_count": 105,
+      "sha256": "706d3f6ac379543bf484b05578c5116088a36a20ff83bda47deb5dced1c714e8"
     },
     {
       "mode": "solo",
@@ -690,12 +690,12 @@
       "window": "7d",
       "path": "/data/lan/master/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:32:40.360075+00:00",
+      "generated_at_utc": "2026-12-30T11:34:42.478283+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 87,
-      "sha256": "79e54d73b952d8d91d7eacda53ab8ee61356008c90c04eafc2140967eb56282b"
+      "champion_count": 85,
+      "sha256": "02eada3369f22c8911704eaa876d1c9273d77dcadb86e298cf20da0593874c4e"
     },
     {
       "mode": "solo",
@@ -704,12 +704,12 @@
       "window": "14d",
       "path": "/data/lan/master/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:33:19.360444+00:00",
+      "generated_at_utc": "2026-12-30T11:35:22.403792+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 101,
-      "sha256": "a01013b9a42519a68f92bd0701e89e4cf639c1e484202c7af0e5b02aa69e88d4"
+      "champion_count": 99,
+      "sha256": "f339b9e0ce0e7f1bfa0b5fdc43f571c171fe0d81f96d655638e95b5a6f76a1a1"
     },
     {
       "mode": "solo",
@@ -718,12 +718,12 @@
       "window": "current",
       "path": "/data/las/iron/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:34:01.974986+00:00",
+      "generated_at_utc": "2026-12-30T11:36:05.178630+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 73,
-      "sha256": "a35a991365a29f3054c31535ddc58b3d1951d538dd71c12cad1a736e0eee6439"
+      "champion_count": 70,
+      "sha256": "a20552a0435d6ed1051f2ede5dc7ccc524d42046bfa65c574852e05d3e30fb11"
     },
     {
       "mode": "solo",
@@ -732,12 +732,12 @@
       "window": "7d",
       "path": "/data/las/iron/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:34:39.745982+00:00",
+      "generated_at_utc": "2026-12-30T11:36:41.712610+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 79,
-      "sha256": "2a1e532110f63d43400f6512fecde24a9137739976dbdb132d92b1f610fbdc06"
+      "champion_count": 78,
+      "sha256": "30fffa5e183553715b2488834fd810f37f50c4eb466b922aca3815cf7c5ac8bc"
     },
     {
       "mode": "solo",
@@ -746,12 +746,12 @@
       "window": "14d",
       "path": "/data/las/iron/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:35:18.680115+00:00",
+      "generated_at_utc": "2026-12-30T11:37:20.411443+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 77,
-      "sha256": "881a0594c40c64905641fc2ef39fb354532966e1985e7d2712597e3ff5d6ec1d"
+      "champion_count": 81,
+      "sha256": "9b5537a3c712b8821339cd55f4e6b6ddde7d6d25813c6f54c663b91550cdae13"
     },
     {
       "mode": "solo",
@@ -760,12 +760,12 @@
       "window": "current",
       "path": "/data/las/bronze/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:36:07.062976+00:00",
+      "generated_at_utc": "2026-12-30T11:38:08.752174+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 86,
-      "sha256": "387333e9a67af59abf02a4d8f5b4fa9aa34fcffb824fb692af023bbec119f327"
+      "champion_count": 89,
+      "sha256": "93ebd6ecd404e14cb1d4d4cac62bc8fc46a922ad875f73d2a7e62bc20fe900e1"
     },
     {
       "mode": "solo",
@@ -774,12 +774,12 @@
       "window": "7d",
       "path": "/data/las/bronze/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:36:49.996805+00:00",
+      "generated_at_utc": "2026-12-30T11:38:51.869159+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 88,
-      "sha256": "af6edb5af429ad4f7c45758c90ed722284dcb3a69022ae7f338a1dbc39bf3fdc"
+      "champion_count": 90,
+      "sha256": "51d7b3fc8b4bfb903bee58138a3eac823cd1fe37af1010f5e1a4fd771d4bbf82"
     },
     {
       "mode": "solo",
@@ -788,12 +788,12 @@
       "window": "14d",
       "path": "/data/las/bronze/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:37:35.998102+00:00",
+      "generated_at_utc": "2026-12-30T11:39:38.241628+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 85,
-      "sha256": "dc380f7dc606489ae95800f64dde897962eaecb6ff388fa336abb74e5e3b1e65"
+      "champion_count": 92,
+      "sha256": "76dd99965952495dfcd1f86f6ed1efafef5b103f896e86325bfbb8b53fcc6fe3"
     },
     {
       "mode": "solo",
@@ -802,12 +802,12 @@
       "window": "current",
       "path": "/data/las/silver/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:38:26.763545+00:00",
+      "generated_at_utc": "2026-12-30T11:40:29.019096+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 97,
-      "sha256": "9beabf10af044070625abd56fdb9da3d3877cf00be65c7ea8d7fbb5c00b64f54"
+      "champion_count": 98,
+      "sha256": "bfce4174d971936af51ed13d9af7ce714c16e3174e5084d3369c6c726e1b7230"
     },
     {
       "mode": "solo",
@@ -816,12 +816,12 @@
       "window": "7d",
       "path": "/data/las/silver/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:39:11.299014+00:00",
+      "generated_at_utc": "2026-12-30T11:41:13.297866+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 96,
-      "sha256": "65179068a0f97ffbc64a591170c674eb29391600814a56542d45e28acd115093"
+      "champion_count": 101,
+      "sha256": "412368be7b9ddda784af91d70c50e5531359ecf76d0fbdcbe013f24742bf318c"
     },
     {
       "mode": "solo",
@@ -830,12 +830,12 @@
       "window": "14d",
       "path": "/data/las/silver/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:39:59.926902+00:00",
+      "generated_at_utc": "2026-12-30T11:42:01.358957+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 97,
-      "sha256": "10fac08e959b93a80f007d4c702fa5f13f35f195a47867deb25be5435fd58c71"
+      "champion_count": 100,
+      "sha256": "d4d39c58528eaf639be656ebfa68c97b0ebf18e23a48fdfa0ea0c015dc5ca084"
     },
     {
       "mode": "solo",
@@ -844,12 +844,12 @@
       "window": "current",
       "path": "/data/las/gold/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:40:51.105807+00:00",
+      "generated_at_utc": "2026-12-30T11:42:54.577893+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 103,
-      "sha256": "a8ab04bcf2b628d80dc8b35c187d8f23266cbe1c881c9f498acc552c62befc5c"
+      "sha256": "e46c86f75ffa004407a166903139713b979068b1c614f8b603a05b88736024cf"
     },
     {
       "mode": "solo",
@@ -858,12 +858,12 @@
       "window": "7d",
       "path": "/data/las/gold/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:41:37.349304+00:00",
+      "generated_at_utc": "2026-12-30T11:43:40.602429+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 95,
-      "sha256": "9784ebe8b3f1894f7610ad9ecb61d6313f5c7c7b77793b77d3a9dec07770c3dd"
+      "champion_count": 96,
+      "sha256": "a76819cc32329f73a924265943b390a549018e0c7047bfda50c0e51f60ee19e7"
     },
     {
       "mode": "solo",
@@ -872,12 +872,12 @@
       "window": "14d",
       "path": "/data/las/gold/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:42:24.828373+00:00",
+      "generated_at_utc": "2026-12-30T11:44:28.067829+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 98,
-      "sha256": "fb37671b7b067bc3846a63b0dd639ddccc5290c54b15d5246078bdba6d6a6dfd"
+      "champion_count": 100,
+      "sha256": "a71d171f99a85a510d2f9638d96aaa81e356b56241ca68e51dc1a28fc127da45"
     },
     {
       "mode": "solo",
@@ -886,12 +886,12 @@
       "window": "current",
       "path": "/data/las/platinum/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:43:14.329739+00:00",
+      "generated_at_utc": "2026-12-30T11:45:17.750755+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 116,
-      "sha256": "3979b7875b4ad8bd4a2b38bf6b19b48fbc53a8bfd015a5e42a67efefe7394a56"
+      "champion_count": 115,
+      "sha256": "0746f07b6249760415937b1c778d098661e083ce19a21683f31b24387c7daae4"
     },
     {
       "mode": "solo",
@@ -900,12 +900,12 @@
       "window": "7d",
       "path": "/data/las/platinum/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:44:00.169534+00:00",
+      "generated_at_utc": "2026-12-30T11:46:02.988025+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 110,
-      "sha256": "701cf92def32baa5e7842f9a3691e2d18d13dc1f54f2c8f9e7b0350c33436d34"
+      "champion_count": 112,
+      "sha256": "c3c3d3b179a8b20e07e0c61ea73c4e86cf098c9f9c5b7e1c31295975a276d8ee"
     },
     {
       "mode": "solo",
@@ -914,12 +914,12 @@
       "window": "14d",
       "path": "/data/las/platinum/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:44:47.944894+00:00",
+      "generated_at_utc": "2026-12-30T11:46:51.184017+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 117,
-      "sha256": "66f698d855576d2f2d476dc9478c50dcbfd5bef363cca2755988b89eb81d1833"
+      "champion_count": 119,
+      "sha256": "4aedab27bae6c9ba65858ed6d42036fe68f235429fadff356f1b34f3c54bed04"
     },
     {
       "mode": "solo",
@@ -928,12 +928,12 @@
       "window": "current",
       "path": "/data/las/emerald/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:45:36.890296+00:00",
+      "generated_at_utc": "2026-12-30T11:47:41.501292+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 120,
-      "sha256": "d2c4e747927de208eed4be93d66067e37c4a3b65e5c54e1c9cc0713a07c9326e"
+      "sha256": "8cec1b6fcf96c9f6d8c69d5aeff880edf1d36516e3226417d9b8cfd70f65f8dc"
     },
     {
       "mode": "solo",
@@ -942,12 +942,12 @@
       "window": "7d",
       "path": "/data/las/emerald/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:46:21.605385+00:00",
+      "generated_at_utc": "2026-12-30T11:48:25.868642+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 103,
-      "sha256": "f7a40c14896b5c1191606f27f0ef2410ffab6d3601922bd3dc13833b9527b5d1"
+      "champion_count": 102,
+      "sha256": "b573aa500f4f6f98bf221d0f3ba977ee0f470c255bdfb73b7c8a298a03730e69"
     },
     {
       "mode": "solo",
@@ -956,12 +956,12 @@
       "window": "14d",
       "path": "/data/las/emerald/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:47:09.659937+00:00",
+      "generated_at_utc": "2026-12-30T11:49:13.991121+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 109,
-      "sha256": "96e9d6d619dd4dc92ba5e9db6f02a4c21a0a6e8a72ae613b8a0e599449957b56"
+      "champion_count": 113,
+      "sha256": "318e08eacc2e51bb01afc222af69706130753b912d7c78d6c1b7820b6d633ec9"
     },
     {
       "mode": "solo",
@@ -970,12 +970,12 @@
       "window": "current",
       "path": "/data/las/diamond/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:47:56.638799+00:00",
+      "generated_at_utc": "2026-12-30T11:50:00.741781+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 114,
-      "sha256": "8dc502f498e8d0f82595c0354d8fa1ac1d5d1c19f08d86197870be177c315b87"
+      "champion_count": 116,
+      "sha256": "399faa40fee52409fd8183e4e24237d29fc5c7480a30bc08b3b3145c72d05f84"
     },
     {
       "mode": "solo",
@@ -984,12 +984,12 @@
       "window": "7d",
       "path": "/data/las/diamond/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:48:37.520163+00:00",
+      "generated_at_utc": "2026-12-30T11:50:40.253208+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 97,
-      "sha256": "5be5fc3e1a1d7fdac61fb95b9e637bf0d346ada8839e036d399dd9bce05cd79e"
+      "champion_count": 95,
+      "sha256": "392a0fd0fcbab1a22e576b8063fdc39478debf9b104035dd1321cb7e4fb5ba6e"
     },
     {
       "mode": "solo",
@@ -998,12 +998,12 @@
       "window": "14d",
       "path": "/data/las/diamond/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:49:22.928425+00:00",
+      "generated_at_utc": "2026-12-30T11:51:24.757015+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 106,
-      "sha256": "2adcfb200ae148c138f27a95486401a05434d4b1ffd73a580a4c05c3254c2e11"
+      "champion_count": 108,
+      "sha256": "b1289241050f4166eac8dc31bf3cc3d7eb7fbe6cca4b601c11cc5e12c0f750e8"
     },
     {
       "mode": "solo",
@@ -1012,12 +1012,12 @@
       "window": "current",
       "path": "/data/las/master/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:50:08.346756+00:00",
+      "generated_at_utc": "2026-12-30T11:52:09.912725+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 108,
-      "sha256": "e770c3a1ae67b72a2e33b1468c8d51ce6e998da21e78ee859f1c07a6ac05f113"
+      "champion_count": 107,
+      "sha256": "ac369ccc6412951cf66c5f5162971cc5862256bd4b486ba23e7fa61aac2f4ed8"
     },
     {
       "mode": "solo",
@@ -1026,12 +1026,12 @@
       "window": "7d",
       "path": "/data/las/master/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:50:48.680242+00:00",
+      "generated_at_utc": "2026-12-30T11:52:49.459537+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 90,
-      "sha256": "9efcb9cc48e83f6280e8a2f6881cd1efc1d8ef5c984ec01715984dfc1e63168c"
+      "champion_count": 92,
+      "sha256": "9a55df9a2d6414ff1d220adaf9d27f8f90bddd6f9ee8b34d69e65f10e256e462"
     },
     {
       "mode": "solo",
@@ -1040,1168 +1040,1528 @@
       "window": "14d",
       "path": "/data/las/master/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-30T07:51:32.509220+00:00",
+      "generated_at_utc": "2026-12-30T11:53:32.437177+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 102,
-      "sha256": "3fb90c18af4e026f2f688c09e82d6e3f9d41147e98126b79e1fc6e8e0e92af9e"
+      "champion_count": 101,
+      "sha256": "975af5dca8ab2777b9542853752b93e0c30fbc3c95d35881dc589ed17bad776e"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "iron",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:51.856785+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/iron/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.677119+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 29,
-      "sha256": "15bbd2ff0de9253d677caab283bb7e330b5e34c451a6ac70c4bb70ac98b3cf68"
+      "champion_count": 32,
+      "sha256": "9c41b1af0f8b7b4761225d68701f33a899338121d65d607b9bfaf1b3426b48e8"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "iron",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:51.862826+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/iron/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.684304+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 33,
-      "sha256": "9f821d95db081c7b1e660253a7c089621048ee617b7c41ea1fbcf1d731896bcb"
+      "champion_count": 38,
+      "sha256": "809f819fa591ca2dd0c4f9b9ddc2a2554df8d510a39de173d5a1009aefe267af"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "iron",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:51.869338+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/iron/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.691965+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
       "champion_count": 28,
-      "sha256": "0423b023fd0e7d5bf0704cfafa558abfc4110c3f3ad7c58ab7c162097bfd9923"
+      "sha256": "6544ea68e082090ebd56276e481a8c94fc3df5d849dd09672ba7b072dbb8c4fe"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "bronze",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:51.874439+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/bronze/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.698686+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 36,
-      "sha256": "012f7452aab6926443abc0810c2c05be8d7c8dd7b5a2ff9d87db816d05057c9a"
+      "champion_count": 37,
+      "sha256": "2c8ece6939e0fd85566f52a3b48743f2895dd6b9351ebdef48d20a2ad27f5bfe"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "bronze",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:51.880973+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/bronze/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.707013+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 37,
-      "sha256": "ffa68e58d24909ee11b3b845085ba62231984170ec90a059a4afc5dbb9d8bbbb"
+      "champion_count": 39,
+      "sha256": "94ea1f857d201e64b74cf3f6149e2bae85c8fb95a4ec72fcd14ef0216f6bdf4d"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "bronze",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:51.887825+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/bronze/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.715505+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
       "champion_count": 37,
-      "sha256": "b5b71897bd0e6cd3646cb3b71383d85fef2f9879ebef75f652ffed03df6d1c4c"
+      "sha256": "6192450695c432a2cbc6b40f75165b8531b0bc4384e8fdec036baa1012ff557c"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "silver",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:51.894429+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/silver/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.723748+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 38,
-      "sha256": "532c5bf42d1049717b425e40ac1703e2e00764339f3eb9aa7c8687f6b2283736"
+      "champion_count": 40,
+      "sha256": "521e4dc9391e631dd71806271a7ca0e1b0fd193b879a9da79ff0215fb106d658"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "silver",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:51.901831+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/silver/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.732816+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 39,
-      "sha256": "1796b996455fba16a0aeb17b88150df794eec2ec54d35c758109d4e2e2e7fdf9"
+      "champion_count": 38,
+      "sha256": "aed83eaca9d6dbeecbaffda6a8b7610999086c08113510e5ffa3a1e5e3bc07ac"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "silver",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:51.909011+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/silver/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.741740+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 44,
-      "sha256": "3a64683e9ba68a7cee9634821486d3cfb09e0d6ec40af3c20b46f31f2a25e86e"
+      "champion_count": 38,
+      "sha256": "14ae31f2de92f0d703b0021f118d94ad31d5a011109f468848f0a0d8a71787b3"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "gold",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:51.916073+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/gold/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.751400+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 43,
-      "sha256": "52465744790b2707de560256df4442d801409745f04fd5ffdb07f215a2ae82bd"
+      "champion_count": 44,
+      "sha256": "45b31df1eb7034a7b4e55ce7296c6332006835101accb4f29761c3dc284ce75c"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "gold",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:51.924031+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/gold/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.761178+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
       "champion_count": 42,
-      "sha256": "aefff825b46cb7b31ab944fe00593dc1c6fade45e7d2bf06b440f78d825be056"
+      "sha256": "b60d22df6b58bf0b2e8dddaf69f2c4e386482966fb89cc1fbfedcfd3242e1343"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "gold",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:51.931878+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/gold/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.770768+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 40,
-      "sha256": "3a45c00c8641ae38b18cedc7684c31a7040a29e5ab539145b622dc64af6f6df6"
+      "champion_count": 43,
+      "sha256": "137a250f7e60027ab0bcdcb1f326473b387b00d3c4c133b6a93031ace7e237c4"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "platinum",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:51.939722+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/platinum/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.780177+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 47,
-      "sha256": "42466583364addab7a93968cb90d3c1946bd03b49eecec3b8324b8dc47713e5b"
+      "champion_count": 49,
+      "sha256": "83c25fa827e3b6d1cf04afbbb7dbea540750a6063f7fa887ea9f4f4323549055"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "platinum",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:51.948221+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/platinum/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.791414+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 47,
-      "sha256": "802a6bffa0899abe087ece15bcb4a8362b5821ec56bd2da8592976d652824c0b"
+      "champion_count": 44,
+      "sha256": "d5f0dc6944a8ab57d2020f71d2b3c2729c9793ceaf1f4fe07a9bc04822e8eb6d"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "platinum",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:51.956298+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/platinum/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.801845+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
       "champion_count": 44,
-      "sha256": "e5c2a56ec6f05797816402913cee60031203d8b059837f1a108bae95252f4e81"
+      "sha256": "79c79af6ddb4f74788433545d016fc1310370ad8c63ec1675b266e92990f4b1c"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "emerald",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:51.964528+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/emerald/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.812132+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 56,
-      "sha256": "02b063f3b532f2ee43bffe7e9b0b2116d1dadb0115751a4e327c04fdac34ac2a"
+      "champion_count": 58,
+      "sha256": "5dea904da9125a58c0d57804b5a956e58a8e30e21cd640f7a986969650cf6aa3"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "emerald",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:51.974137+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/emerald/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.823716+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 50,
-      "sha256": "974dcb48d62b7c75cc3b756da8af3058fcbcc5f107ca96b7b867255b1c709240"
+      "champion_count": 52,
+      "sha256": "f48ff7e7d16f296c2d87e270ee309917890c11dab55fdc2eed0cbe1ef2f0592d"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "emerald",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:51.983103+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/emerald/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.834527+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 56,
-      "sha256": "aa1fff715336d362deecab42e7f5fd9c53d5124399ed6591e86e022db781996c"
+      "champion_count": 54,
+      "sha256": "5f32cd9cf5b7f3c6e1592ebb83658efd71cbabcf18c71cf6d0450636651719a9"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "diamond",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:51.992290+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/diamond/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.846390+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 56,
-      "sha256": "7d77c15eb136d0f04b090ed5758fe866a27a15675057a46cb9de576787746e1e"
+      "champion_count": 60,
+      "sha256": "5a33886bfcc06522915ea8ccc1a1564dac18d950481d51ad1e752e32cb35e85a"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "diamond",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.001983+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/na/diamond/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.857901+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 53,
-      "sha256": "a46da8f0b0b11c2892b547ee3c89e4e01d8a0086968dc05b1d7da07dd3f4747b"
+      "champion_count": 52,
+      "sha256": "cd40265e5fa38e1d7ff40d1f0ae96f3560904f627bf59b744485196cffcbb78d"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "diamond",
       "window": "14d",
-      "path": "/data/teamplay/na/diamond/14d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.868955+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.010435+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [],
       "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 55,
-      "sha256": "009a1cc5874a789b13057fd779dcf5bd2ea2adc55ae4a28674d23ebe28ab1413"
+      "is_partial": true,
+      "path": "/data/teamplay/na/diamond/14d.json",
+      "status": "partial",
+      "champion_count": 54,
+      "sha256": "5ab75783b9dab390d5f0551b9d4751c33fd03aa976b6088ff01925d3bf3b13c9"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "master",
       "window": "current",
-      "path": "/data/teamplay/na/master/current.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.880662+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.019619+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [],
       "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 58,
-      "sha256": "2e719897339ccff7ed3af99d6ba026e3cf762141bb5ab2d2d9ae1d35e9e4d41f"
+      "is_partial": true,
+      "path": "/data/teamplay/na/master/current.json",
+      "status": "partial",
+      "champion_count": 59,
+      "sha256": "b068a4a1582294421188c14ea919b5a23873ddfe18d7110db1bdd270f40f3629"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "master",
       "window": "7d",
-      "path": "/data/teamplay/na/master/7d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.892600+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.029343+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [],
       "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 47,
-      "sha256": "894397a91efb8e0c4dac8b57d39ada301a303a4cf64be396ea4e36ce46026b80"
+      "is_partial": true,
+      "path": "/data/teamplay/na/master/7d.json",
+      "status": "partial",
+      "champion_count": 44,
+      "sha256": "0f985b25f4128aaef550da24a2781001ef262fe4eefcbbbd2679fb6786b57569"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "master",
       "window": "14d",
-      "path": "/data/teamplay/na/master/14d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.903231+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.036972+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [],
       "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 52,
-      "sha256": "d1f544f5a3a9a81aedb464a58b69d600b515771d818a9dc3e6fa9341ab43701e"
+      "is_partial": true,
+      "path": "/data/teamplay/na/master/14d.json",
+      "status": "partial",
+      "champion_count": 51,
+      "sha256": "659298716f9db22bd745684a4111fa76330fa2d4a9233973aeb4addc3166ac31"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "iron",
       "window": "current",
-      "path": "/data/teamplay/lan/iron/current.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.914624+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.045621+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [],
       "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 45,
-      "sha256": "0b974984e7e27c36bd63a6c4f49ea5401333fbd6974962ee8bf72d1c2b7b8288"
+      "is_partial": true,
+      "path": "/data/teamplay/lan/iron/current.json",
+      "status": "partial",
+      "champion_count": 46,
+      "sha256": "1f2d098007f8355072fa82480a490650633405dadf45b51dd6ce7f97402fb1e3"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "iron",
       "window": "7d",
-      "path": "/data/teamplay/lan/iron/7d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.923478+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.052550+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [
         "bottom"
       ],
       "warnings": [
         "Lane bottom failed after 3 attempts (incomplete_load).",
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'.",
         "Current Solo evidence unavailable for bottom."
       ],
-      "champion_count": 32,
-      "sha256": "bf1a6ac7f1529f21fc051e4e9c7875ece7e4fad93d91760b6773566ba2341264"
+      "is_partial": true,
+      "path": "/data/teamplay/lan/iron/7d.json",
+      "status": "partial",
+      "champion_count": 28,
+      "sha256": "8f23641269f6721fdff2f6d0882c93e85af53428d11dc8624e14a68f75376565"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "iron",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.057556+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/iron/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.930676+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 42,
-      "sha256": "9523f7ea9a61ea98c99c82a2ea73ac4a54e5d1c7e51771ded462759e51eb5726"
+      "champion_count": 41,
+      "sha256": "cd442719801c0d096db7adbba6e69802defc4fa69ab76b5384030b1ab15e6586"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "bronze",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.064306+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/bronze/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.939603+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 36,
-      "sha256": "162e3fd4627988b119058910ad0a2bf8d75c937d9011fb71bcf74f5239c20d32"
+      "champion_count": 35,
+      "sha256": "ae9a70348964acb819f6d8054260fe7400f875d69f79a2334a850e1786a6d40c"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "bronze",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.070763+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/bronze/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.947837+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 32,
-      "sha256": "c20b4b5b1cf1720f661694ce1de4578fadd30782e7922ec7f090fd380128c57c"
+      "champion_count": 28,
+      "sha256": "18a3011e21e377953077ec5814a94c467427963761df323c3a8d80012a37689f"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "bronze",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.076345+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/bronze/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.955648+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 38,
-      "sha256": "b4440823df7e311c56a11e78c8e82e9b31491d3b876f975e65ce9924e8b398ac"
+      "champion_count": 32,
+      "sha256": "d51c18a83839a8d014ac225ea5f9132b02a23183b3ed28195b4133b6771c1044"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "silver",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.082369+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/silver/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.964269+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 33,
-      "sha256": "c768625be0bbb978a0543845fca8033c405f363e7f0e9173a1152d0d88b7a2b0"
+      "champion_count": 37,
+      "sha256": "a91337612b12fa22c6a21f68c6906cdb20027090e345798ab90423ac2acf0dc0"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "silver",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.088847+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/silver/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.972253+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 37,
-      "sha256": "8d1694a30d03d467bee0794c56d903f3ade612b43b8de5c5ea76f74d79b6b002"
+      "champion_count": 34,
+      "sha256": "91634279db4a9d9876f69b0932b09f6b5cf15d139bfdeb589a156ed0a067c11f"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "silver",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.095120+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/silver/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.980828+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 36,
-      "sha256": "efa9641bc77989176743178848004a8da63d52ba4640436d26d4ebad2ca08c1b"
+      "champion_count": 37,
+      "sha256": "6c96d2ef65c42d0ae061a6cb6c79ae9ac6f98f927e01f3043bc1ceb603d72082"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "gold",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.101744+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/gold/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.989307+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 37,
-      "sha256": "2717bb997e03e5ab0eb821213c8783e36a4959d039151ccc96fda2482089f234"
+      "champion_count": 38,
+      "sha256": "e0cd85971fb2cd5273a37bb03e3af3add5f954e31a63bf81c4c7139edbe2cdd4"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "gold",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.108580+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/gold/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:38.998236+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 36,
-      "sha256": "2aabeaa9209cbe6bbd4672e27af0f36ab129c7a91cdcc5040004505e633c2c31"
+      "champion_count": 34,
+      "sha256": "210b0b6431a5aa13dbb5041de243df7abafc771dc75dbbfe5ef54bd67f1c23c3"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "gold",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.115168+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/gold/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.007397+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 36,
-      "sha256": "264c1f9c4dfd3a132fbdb323e60d0a90099e1cd200cbd32a8dd74140c92c1e71"
+      "champion_count": 38,
+      "sha256": "46f544e93d3f608dacd3ab0d1842ee7f056163329fa52351086283656326afa2"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "platinum",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.122445+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/platinum/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.016417+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 43,
-      "sha256": "553464b06593c822b215ac233ce450571117c9019b7de534823eedefeb4c7343"
+      "champion_count": 44,
+      "sha256": "7cf11e6fc657103cadede23071491a6e39d5e6b01b2c38a8e8dfe77b906d4f98"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "platinum",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.129889+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/platinum/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.025651+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
       "champion_count": 44,
-      "sha256": "3e57360b16c19d7471291c8d98ceb090378ce825e389a567dc37d7575f5c69d5"
+      "sha256": "500f1a0f5dc570d7d8d0c06ca39e9623fb3aab06bd1cd9a747f7788bbf58cae6"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "platinum",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.137438+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/platinum/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.035078+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 42,
-      "sha256": "5f32b7d3c70a2f3c9cd8bacc38c9e8a755d1ff20696b344790e2a3ac6617e80c"
+      "champion_count": 43,
+      "sha256": "367c9c040f81a4cb9ad5383dfc228306e62835c03c9e49ab586411cd750f1edc"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "emerald",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.144944+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/emerald/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.044331+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 49,
-      "sha256": "f9839396d3bd516c938987deb0aa8256f69c3f892e386bfb73e7e40804cc485b"
+      "champion_count": 50,
+      "sha256": "0249f1cf647e6d77c50e6abcdcaca7430a5b955a60125c0e914222d32727c7fc"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "emerald",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.153212+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/emerald/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.054362+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 43,
-      "sha256": "2fa497889e3ad9bea7212f3fb095696211362f4da199c4934ea32ac6b9941f4d"
+      "champion_count": 45,
+      "sha256": "9771e663976bbbc7d8ca913b0af9432885b42a0aacb907a6c1aa13e6af69d364"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "emerald",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.160831+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/emerald/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.063927+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 51,
-      "sha256": "d9136130e29b709a45de90b645a9a93ff8c3ba622a75c7579ee8f2a763483b9c"
+      "champion_count": 47,
+      "sha256": "60a12c4f24dbe28f831da6387624d4b90ea5f7d421b752f3e4c11cbf394c5a09"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "diamond",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.168781+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/diamond/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.074793+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
       "champion_count": 47,
-      "sha256": "169fe7545a5ab688a1be6fbb47837db6869a95a0d2c8c40150a061f937ca962c"
+      "sha256": "fca132dbc5273ff70beb296fd76db5787d2830bd9aa983efeddae272a6148784"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "diamond",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.176858+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/diamond/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.088990+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 44,
-      "sha256": "415209a03651065c9fb5f3634efd7e308b43aaa3b47e988bf68c5387830f4861"
+      "champion_count": 40,
+      "sha256": "9fd757021d5caea19bc4dcfa0e7aaffe1b1516f6d62e697833d1fc83df303ebe"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "diamond",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.183734+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/diamond/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.098167+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 46,
-      "sha256": "300b9b143200f6ba90366a49faaa6bcd674e3da32946ad3133a88b00db93abcf"
+      "champion_count": 47,
+      "sha256": "2ea842ba9675a2ed5daf7226b792dd415338fefd1a5162a9d1b4353581d04ebf"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "master",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.191564+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/master/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.107891+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 46,
-      "sha256": "10d4d5002197e26b2ae329c529e6abc8cd43b39fa8beb19ffe1b4518c7a6e00d"
+      "champion_count": 45,
+      "sha256": "12f1b1ea90faaa360e3b1468271ebe5acbbc88cfd65b361e3c630f435d9728d8"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "master",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.198999+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/master/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.117793+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 38,
-      "sha256": "bc08b0234995a706a5fc45d2125572e6095d43030f12f0e90aa524d932775536"
+      "champion_count": 39,
+      "sha256": "a6b48e471101e15dfe3b7813e50d769f3908b56ee8e8a013b54799dd19fc82d5"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "master",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.205553+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/lan/master/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.126179+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 40,
-      "sha256": "a950c2b04a24c95b5baded0e9ba2b6c20fd1b39209028e52e4012138a78d6005"
+      "champion_count": 38,
+      "sha256": "094b91b3a11872e620e22083278cdf6c3542426696663eeb25dfc0d865cfaecd"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "iron",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.212415+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/iron/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.135077+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
       "champion_count": 35,
-      "sha256": "777988eea8136ae37a9dee726005f4aa12cbcc38e9e1c08135709c31ea5e8ffb"
+      "sha256": "5bf3ad3734ea3f0afbde8c5bdbc9e7f575b9aed6f13dbd38cc292202140185f7"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "iron",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.218014+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/iron/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.142363+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
       "champion_count": 34,
-      "sha256": "96c966595cd29d5f45c5ddc29562fc1586bd5bf98ec06eb628e6df631d14582a"
+      "sha256": "2cddcfdd28f593f66e65d50c35d997c67ff9bfd54688d015b5fc41102a67c70f"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "iron",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.226203+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/iron/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.149897+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 34,
-      "sha256": "971dfd5e8c69e4ba535726463e975bf4090c740b2d7eb9f2784fd610d3ad7ff2"
+      "champion_count": 37,
+      "sha256": "596de02bfe865b8a143c80c5c87b5581e5a8428b63342caa4a3f932f5cf60d2d"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "bronze",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.232417+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/bronze/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.157395+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
       "champion_count": 38,
-      "sha256": "b138973dc845b2cffcd00b60b615f8324758e69685a439236e78dc31f590aabc"
+      "sha256": "62a1fde6d0512a0d195cf1a45119b0eebc52b306c3a5e3f08aedf05e4a19367d"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "bronze",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.238843+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/bronze/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.165509+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 39,
-      "sha256": "ba271d65ca396e1a08a99da7b8ca593c205d54eb902a093362bc8b85442f3414"
+      "champion_count": 40,
+      "sha256": "d67fd1adc3e816ed6f2f01be2aea079172861e1cf84f46f2316b22d7f5660f99"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "bronze",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.245619+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/bronze/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.173875+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 37,
-      "sha256": "49211a4e56546fb27b46477c4a78aff2b20506aad08317fab79676b507be036b"
+      "champion_count": 38,
+      "sha256": "0fecb99c631ee699f09f5bf4922d9b312dc5e0f646e1622c0f8244918d82bf65"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "silver",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.252376+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/silver/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.182041+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
       "champion_count": 36,
-      "sha256": "6019776593d7ef0a7268ef5f71aa56a32126106b0f88ff0998ae4725511af570"
+      "sha256": "575546d44c18a5b00cf418f4fed5b4f4fcf1c7298fc7e44d79b123f9394eb1e2"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "silver",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.258921+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/silver/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.190431+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 38,
-      "sha256": "0fa396b09d5add1553ab08b2feb63638397090f975e67a4bc71eef19588be780"
+      "champion_count": 41,
+      "sha256": "5db29eb96ab876c166a22698fbabf576ad25c7f5b26bf90aadbc63607844b020"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "silver",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.266204+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/silver/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.198963+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 37,
-      "sha256": "0323b628037951a024900169ed9a6edf05e558a74c3c966806ec4cb393684890"
+      "champion_count": 39,
+      "sha256": "2c4923fb386b61b7e1bcbe1dd180c55d6ff8308a0108e0febb835b1bf1a02b22"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "gold",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.273173+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/gold/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.207737+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 35,
-      "sha256": "34fb218770bbfb53e7ca1676ee0896391d72fe9e92ea08c479b708bcfdc0a58f"
+      "champion_count": 34,
+      "sha256": "884cb9d1a98097d312bdd5549a57cd2505a00181d3cfdd3371c64852fa130caf"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "gold",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.280005+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/gold/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.216338+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 35,
-      "sha256": "f5190c8601df04be269460b8d0cafb54b4c78f6ba3a089a8a592aca0f6c9b49c"
+      "champion_count": 38,
+      "sha256": "a267d3cbe32594987957b511b604b4080a13a25b542769d3c77ab7d7e36f39b6"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "gold",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.286774+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/gold/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.224657+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 33,
-      "sha256": "6a8db80b1559b09b3bd3825b07fb7fbbfb60310d7da288cb164e8dd969aa2163"
+      "champion_count": 36,
+      "sha256": "1e06de2d993f8021b48282194b58becfddafd2bf6c61e58c654e331885a1ba62"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "platinum",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.293593+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/platinum/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.232899+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 43,
-      "sha256": "2eba3dc41021c65806b4bd968aed9950fd3bb148243f74b3dd334bb4bd044e1f"
+      "champion_count": 44,
+      "sha256": "4ea988a1425130c5b7c65569601318affa35dcfbd05449b6b51350040c684658"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "platinum",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.301342+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/platinum/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.242453+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 48,
-      "sha256": "034c0a6edfc895b860b223e262cdca2b35f5efb15f8ebe40c899a38318146ae7"
+      "champion_count": 47,
+      "sha256": "c95402d6c994b4dec7fa4fbbdbcef28c34703328fdd316d723b9a3ad8d90aa2a"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "platinum",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.309416+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/platinum/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.252863+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 47,
-      "sha256": "4486d2ffc63ec5456e25b5e4cdc4676577b71b100802aaccad11fc7be5dc4b51"
+      "champion_count": 46,
+      "sha256": "0059ba4557033d3fa3241e17469f278eb9d08ed0e723ac72f6cbecd0310f179f"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "emerald",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.317636+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/emerald/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.263277+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 53,
-      "sha256": "219de693dc474e0d8f1a228f42972b1c75030b8570bea53be2792db3512bd396"
+      "champion_count": 52,
+      "sha256": "d3b35fc62cc3337325e974ab9f0292c1d079d9d791906b9e814e5ee1eaed45a5"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "emerald",
       "window": "7d",
+      "generated_at_utc": "2026-12-30T11:53:52.326149+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/emerald/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.274019+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 45,
-      "sha256": "54a4d78e1461a7e88a404530a9bf509be4db5d8977570e5d8ef963a5f44b8f08"
+      "champion_count": 42,
+      "sha256": "cf9d66778f49cf1c34072fecd554e6dfa962187190c353b796b27c6653becc89"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "emerald",
       "window": "14d",
+      "generated_at_utc": "2026-12-30T11:53:52.333611+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/emerald/14d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.283475+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 48,
-      "sha256": "97a02a8ca8620248a3f0220ece4f97b18d7a80c55981ca8e13889f509acff0b5"
+      "champion_count": 52,
+      "sha256": "ee3e971312523e710f796d0e7eab4b268c2131771ddce939ee5856b49b76cf3e"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "diamond",
       "window": "current",
+      "generated_at_utc": "2026-12-30T11:53:52.342111+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
+      "failed_lanes": [],
+      "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
+        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
+      ],
+      "is_partial": true,
       "path": "/data/teamplay/las/diamond/current.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.293413+00:00",
-      "is_partial": true,
-      "failed_lanes": [],
-      "warnings": [
-        "Oracle competitive slice includes rows where datacompleteness != 'complete'."
-      ],
-      "champion_count": 54,
-      "sha256": "02bd3358fd207e9fb64227c30f03f5d10ab8c3b924ea0ddb102050af757199b4"
+      "champion_count": 55,
+      "sha256": "aa22da0a2051f0b0782f67fb2298d51ca67f57b64586100df4953210e9986ae4"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "diamond",
       "window": "7d",
-      "path": "/data/teamplay/las/diamond/7d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.303952+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.350687+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [],
       "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 42,
-      "sha256": "d9e1cd64a7add34ea7d2e641221c9fa0cc539c66b396ca5055f6f0747403b7f7"
+      "is_partial": true,
+      "path": "/data/teamplay/las/diamond/7d.json",
+      "status": "partial",
+      "champion_count": 44,
+      "sha256": "07df7a11b1bdecaa06745cb1a8209da18d9bbcf905dcb353f6a0aac862f8c1d0"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "diamond",
       "window": "14d",
-      "path": "/data/teamplay/las/diamond/14d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.312828+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.357907+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [],
       "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 46,
-      "sha256": "9ca38695f6e438cac70d0187697dca2c0e5bf9bd5df940f1ba7128ec1070e5fb"
+      "is_partial": true,
+      "path": "/data/teamplay/las/diamond/14d.json",
+      "status": "partial",
+      "champion_count": 47,
+      "sha256": "c3c8c41dd2cbbb47315c6ad6d5731411d9a9bea9b5cfa2081c011be1faa5f749"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "master",
       "window": "current",
-      "path": "/data/teamplay/las/master/current.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.322324+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.365806+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [],
       "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
+      "is_partial": true,
+      "path": "/data/teamplay/las/master/current.json",
+      "status": "partial",
       "champion_count": 48,
-      "sha256": "3f1925448a0abe35deb07e795b91b453523a2997f1a8046c83b18a04adacee5e"
+      "sha256": "2a4362baa29c249ef278ed46af2bde69175bc40bc88f35a5d834013b58178da5"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "master",
       "window": "7d",
-      "path": "/data/teamplay/las/master/7d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.332056+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.373515+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [],
       "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
-      "champion_count": 38,
-      "sha256": "579b5d3feac93bf7b2d3a5a1c0c3b893d3ff68d08b34b374905d0f6c6bb5b6a7"
+      "is_partial": true,
+      "path": "/data/teamplay/las/master/7d.json",
+      "status": "partial",
+      "champion_count": 39,
+      "sha256": "671b336361f4ac123bd101d80ab4e6ad6d00c773c3c35f049d48a248bb51fdd5"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "master",
       "window": "14d",
-      "path": "/data/teamplay/las/master/14d.json",
-      "status": "partial",
-      "generated_at_utc": "2026-12-30T07:51:39.340343+00:00",
-      "is_partial": true,
+      "generated_at_utc": "2026-12-30T11:53:52.380312+00:00",
+      "availability": {
+        "state": "available",
+        "reason": null
+      },
       "failed_lanes": [],
       "warnings": [
+        "Skipped 276 professional rows outside the configured season.",
         "Oracle competitive slice includes rows where datacompleteness != 'complete'."
       ],
+      "is_partial": true,
+      "path": "/data/teamplay/las/master/14d.json",
+      "status": "partial",
       "champion_count": 46,
-      "sha256": "57ae0200c2539c971b955cd9485beb3191650cfdd39b8748daced5515ceedd59"
+      "sha256": "106b425bd76d125c97cf352275db81fa4607c0b4404158d854c1304f6db1ce3b"
     }
   ]
 }
