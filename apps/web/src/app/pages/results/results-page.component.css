@@ -87,6 +87,18 @@
   background: var(--surface-primary);
 }
 .recovery-state p { max-width: 64ch; color: var(--text-secondary); }
+.competitive-state h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 1.125rem;
+  line-height: 1.4;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.competitive-state p { margin-block: 6px; }
+.competitive-state button { padding-inline: 6px; white-space: normal; max-width: 100%; }
+.competitive-state button:focus-visible { outline-offset: -2px; }
 .error { border-left-color: var(--error); }
 .recovery-state__action, .picks-state-note__action { min-height: 44px; }
 .picks-state-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }

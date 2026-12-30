@@ -130,7 +130,8 @@ class OracleDownloadTests(unittest.TestCase):
         return {"md5_verified": True}
 
     def failed(self, *args, **kwargs):
-        raise RuntimeError("synthetic-client-secret synthetic-access-token")
+        from loltee_scraper.oracle_drive_api import DiagnosticError
+        raise DiagnosticError("synthetic-client-secret synthetic-access-token")
 
     def test_fresh_and_old_match(self):
         result = self.resolve(self.live)

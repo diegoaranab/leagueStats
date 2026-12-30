@@ -4,6 +4,7 @@ import csv
 import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
@@ -17,6 +18,10 @@ ORACLE_POSITION_TO_LANE = {
 }
 BAN_FIELDS = ["ban1", "ban2", "ban3", "ban4", "ban5"]
 FLEX_ROLE_MIN_PICK_COUNT = 3
+
+
+class InsufficientEvidence(ValueError):
+    """The validated CSV has no eligible competitive slice."""
 
 
 @dataclass(slots=True)
@@ -76,11 +81,25 @@ def parse_result_flag(value: str) -> Optional[int]:
     return None
 
 
+def matches_season(row: dict, expected_year: int | None) -> bool:
+    # Small local scoring fixtures predate the production year/date columns.
+    if expected_year is None:
+        return True
+    try:
+        stamp = datetime.fromisoformat((row.get("date") or "").strip())
+        if stamp.tzinfo is not None:
+            stamp = stamp.astimezone(timezone.utc)
+        return int(row.get("year") or "") == stamp.year == expected_year
+    except (ValueError, OverflowError):
+        return False
+
+
 def select_latest_patches(
     csv_path: Path,
     *,
     leagues: List[str],
     patch_count: int = 3,
+    expected_year: int | None = None,
 ) -> List[str]:
     allowed_leagues = set(leagues)
     patches = set()
@@ -91,7 +110,8 @@ def select_latest_patches(
             patch = clean_text(row.get("patch", ""))
             if clean_text(row.get("league", "")) not in allowed_leagues or not patch:
                 continue
-            patches.add(patch)
+            if matches_season(row, expected_year):
+                patches.add(patch)
 
     return sorted(patches, key=parse_patch_key)[-patch_count:]
 
@@ -101,16 +121,19 @@ def load_oracle_teamplay_snapshot(
     *,
     leagues: List[str] | None = None,
     patch_count: int = 3,
+    expected_year: int | None = None,
 ) -> OracleTeamplaySnapshot:
     leagues_used = list(leagues or TEAMPLAY_LEAGUES)
-    patches_used = select_latest_patches(csv_path, leagues=leagues_used, patch_count=patch_count)
+    patches_used = select_latest_patches(csv_path, leagues=leagues_used, patch_count=patch_count,
+                                         expected_year=expected_year)
     if not patches_used:
-        raise ValueError(f"No Oracle patches found in {csv_path} for leagues={leagues_used}")
+        raise InsufficientEvidence(f"No Oracle patches found in {csv_path} for leagues={leagues_used}")
 
     allowed_leagues = set(leagues_used)
     allowed_patches = set(patches_used)
 
     games_filtered = set()
+    excluded_season = 0
     pick_slot_seen = set()
     ban_seen = set()
     pick_counts: Counter[Tuple[str, str]] = Counter()
@@ -131,6 +154,9 @@ def load_oracle_teamplay_snapshot(
             if league not in allowed_leagues or patch not in allowed_patches:
                 continue
 
+            if not matches_season(row, expected_year):
+                excluded_season += 1
+                continue
             gameid = clean_text(row.get("gameid", ""))
             if not gameid:
                 continue
@@ -183,7 +209,7 @@ def load_oracle_teamplay_snapshot(
 
     total_games_filtered = len(games_filtered)
     if total_games_filtered == 0:
-        raise ValueError(f"No Oracle games remained after filtering leagues={leagues_used} patches={patches_used}")
+        raise InsufficientEvidence(f"No Oracle games remained after filtering leagues={leagues_used} patches={patches_used}")
 
     champion_stats: Dict[str, OracleChampionStats] = {}
     global_max_ban_rate = 0.0
@@ -233,6 +259,8 @@ def load_oracle_teamplay_snapshot(
             role_adjusted_ban_rate,
         )
 
+    if excluded_season:
+        warnings.append(f"Skipped {excluded_season} professional rows outside the configured season.")
     if len(patches_used) < patch_count:
         warnings.append(
             f"Oracle competitive slice only had {len(patches_used)} patch values available; requested {patch_count}."

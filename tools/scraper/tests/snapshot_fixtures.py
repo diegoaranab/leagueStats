@@ -80,3 +80,46 @@ def write_snapshot(root, *, source=None, warning=False, without_pro=()):
                       "lanes": list(source["data"]), "modes": ["solo", "teamplay"]},
         "datasets": entries,
     })
+
+
+def solo_artifact(root, *datasets):
+    entries = []
+    for data in datasets:
+        meta = data["meta"]
+        path = Path(meta["region"], meta["tier"], meta["window"] + ".json")
+        write_json(root / path, data)
+        entries.append({
+            **{k: meta[k] for k in ("region", "tier", "window", "generated_at_utc", "is_partial",
+                                   "failed_lanes", "warnings")},
+            "mode": "solo", "path": f"/data/{path}", "sha256": digest(data),
+            "status": "partial" if meta["is_partial"] else "ok",
+            "champion_count": count_champions(data["data"]),
+        })
+    supported = {k + "s": sorted({e[k] for e in entries}) for k in ("tier", "region", "window")}
+    write_json(root / "manifest.json", {
+        "meta": {"source": "loltee_scraper", "generated_at_utc": entries[-1]["generated_at_utc"]},
+        "supported": dict(supported, modes=["solo"], lanes=DEFAULT_LANES),
+        "datasets": entries,
+    })
+
+
+def publish_outage(root):
+    """Turn an isolated two-mode test fixture into a real failed-source publication."""
+    from datetime import datetime
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+
+    from loltee_scraper.data_io import read_json
+    from loltee_scraper.oracle_download import OracleDownloader
+    from loltee_scraper.publish_teamplay import publish
+
+    with TemporaryDirectory() as tmp:
+        stage = Path(tmp)
+        solo_artifact(stage / "solo", read_json(root / "na/iron/current.json"))
+        report, csv = stage / "metadata.json", stage / "missing"
+        with patch("loltee_scraper.oracle_download.download_authenticated", side_effect=TimeoutError):
+            OracleDownloader(attempts=1, now=lambda: datetime.fromisoformat(STAMP)).resolve(
+                file_id="test", output_path=csv, metadata_path=report)
+        publish(stage / "solo", stage / "out", csv, report)
+        for path in (stage / "out").rglob("*.json"):
+            write_json(root / path.relative_to(stage / "out"), read_json(path))

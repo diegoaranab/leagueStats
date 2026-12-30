@@ -72,7 +72,9 @@ class OracleProductionWorkflowTests(unittest.TestCase):
                                  '--output "$ORACLE_CSV_PATH"', 'oracle-cache/${ORACLE_CACHE_FILE}'):
                     self.assertIn(argument, resolve["run"])
                 self.assertIn('--oe-csv "$ORACLE_CSV_PATH"', text)
-                self.assertIn('total_games_filtered', text)
+                validator = (ROOT / ".github/scripts/validate-production-data.py").read_text()
+                self.assertIn('total_games_filtered', validator)
+                self.assertIn('--summary', text)
                 self.assertIn('validate-production-data.py', text)
                 self.assertNotIn("2026", text)
 
@@ -103,7 +105,7 @@ class OracleProductionWorkflowTests(unittest.TestCase):
                     "Content changed",
                     "Patches used",
                 ):
-                    self.assertIn(field, text)
+                    self.assertIn(field, text + (ROOT / ".github/scripts/validate-production-data.py").read_text())
 
 
 if __name__ == "__main__":

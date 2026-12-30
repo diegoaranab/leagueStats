@@ -84,7 +84,8 @@ export class ResultsPageComponent implements OnInit {
   private historyPosition: [number, number] | null = null;
   private datasetRendered = false;
 
-  requestState: 'loading' | 'success' | 'unavailable' | 'failure' = 'loading';
+  competitiveMessage = '';
+  requestState: 'competitive' | 'loading' | 'success' | 'unavailable' | 'failure' = 'loading';
   showSpinner = false;
   private request?: Subscription;
   private requestId = 0;
@@ -193,6 +194,17 @@ export class ResultsPageComponent implements OnInit {
   clearDifficulty(): void {
     this.onDifficultyChange('all');
     afterNextRender(() => this.element.nativeElement.querySelector<HTMLElement>('#picks-heading')?.focus({ preventScroll: true }), { injector: this.injector });
+  }
+
+  async viewSolo(): Promise<void> {
+    const changed = await this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { ...this.query, mode: 'solo' },
+      scroll: 'manual',
+    });
+    if (changed && !this.destroyRef.destroyed && this.query.mode === 'solo') {
+      this.element.nativeElement.querySelector<HTMLElement>('h1')?.focus();
+    }
   }
 
   onModeChange(mode: ProductMode): void {
@@ -329,6 +341,7 @@ export class ResultsPageComponent implements OnInit {
   }
   get statusText(): string {
     switch (this.requestState) {
+      case 'competitive': return this.competitiveMessage + ' Solo Queue remains available.';
       case 'loading': return 'Loading recommendations';
       case 'unavailable': return 'Dataset unavailable';
       case 'failure': return 'Request failed';
@@ -372,6 +385,7 @@ export class ResultsPageComponent implements OnInit {
     this.datasetRendered = false;
     this.datasetKey = nextKey;
     this.dataset = null;
+    this.competitiveMessage = '';
     this.champions = [];
     this.spotlightChampion = null;
     this.spotlightRank = null;
@@ -391,10 +405,20 @@ export class ResultsPageComponent implements OnInit {
       next: (dataset) => {
         if (requestId !== this.requestId) return;
         if (!this.isValidDataset(dataset)) {
-          this.finishFailure('failure');
+          this.finishWithoutRanking('failure');
           return;
         }
         clearTimeout(this.spinnerTimer);
+        const availability = dataset.meta.availability;
+        if (availability && availability.state !== 'available') {
+          this.competitiveMessage = availability.state === 'insufficient_data'
+            ? 'There isn’t enough competitive data for recommendations yet.'
+            : availability.reason === 'teamplay_generation_failed'
+              ? 'Flex / Clash picks are temporarily unavailable.'
+              : 'Competitive data is temporarily unavailable.';
+          this.finishWithoutRanking('competitive');
+          return;
+        }
         this.dataset = dataset;
         this.easyClashLineup = this.query.mode === 'teamplay' ? buildEasyClashLineup(dataset) : null;
         this.availableLanes = dataset.meta.lane_states ? [...this.laneOrder] : this.laneOrder.filter(lane => Array.isArray(dataset.data[lane]) && (dataset.data[lane]!.length > 0 || !this.failedLanes.includes(lane)));
@@ -418,7 +442,7 @@ export class ResultsPageComponent implements OnInit {
       },
       error: (error: unknown) => {
         if (requestId !== this.requestId) return;
-        this.finishFailure(error instanceof HttpErrorResponse && (error.status === 404 || error.status === 410) ? 'unavailable' : 'failure');
+        this.finishWithoutRanking(error instanceof HttpErrorResponse && (error.status === 404 || error.status === 410) ? 'unavailable' : 'failure');
       },
     });
   }
@@ -431,6 +455,25 @@ export class ResultsPageComponent implements OnInit {
     if (meta.failed_lanes != null && (!Array.isArray(meta.failed_lanes) || meta.failed_lanes.some(lane => !this.laneOrder.includes(lane)))) return false;
     if (meta.leagues_used != null && !Array.isArray(meta.leagues_used)) return false;
     if (meta.patches_used != null && !Array.isArray(meta.patches_used)) return false;
+    if (meta.availability !== undefined) {
+      const value = meta.availability;
+      if (this.query.mode !== 'teamplay' || meta.mode !== 'teamplay' || !value || meta.lane_states !== undefined ||
+          meta.region !== this.query.region || meta.tier !== this.query.tier || meta.window !== this.query.window ||
+          !Number.isInteger(meta.ranked_season) || !Number.isInteger(meta.oracle_season) || !meta.generated_at_utc ||
+          Object.keys(dataset.data).length !== this.laneOrder.length ||
+          !this.laneOrder.every(lane => Array.isArray(dataset.data[lane]))) return false;
+      const hasPicks = this.laneOrder.some(lane => dataset.data[lane]!.length > 0);
+      if (value.state === 'available') {
+        if (value.reason !== null || !hasPicks) return false;
+      } else {
+        const validReason = value.state === 'insufficient_data'
+          ? value.reason === 'insufficient_professional_evidence'
+          : value.state === 'unavailable' &&
+            (value.reason === 'oracle_unavailable' || value.reason === 'teamplay_generation_failed');
+        return validReason && !hasPicks && meta.is_partial === false && !meta.failed_lanes?.length &&
+          !meta.warnings?.length && !meta.rank_mode && !meta.score_formula;
+      }
+    } else if (meta.oracle_season !== undefined) return false;
     if (meta.lane_states !== undefined) {
       if (this.query.mode !== 'solo' || !meta.lane_states || typeof meta.ranked_season !== 'number' ||
           !Number.isInteger(meta.ranked_season) ||
@@ -465,7 +508,7 @@ export class ResultsPageComponent implements OnInit {
     this.retryFocusPending = false;
   }
 
-  private finishFailure(state: 'unavailable' | 'failure'): void {
+  private finishWithoutRanking(state: 'competitive' | 'unavailable' | 'failure'): void {
     clearTimeout(this.spinnerTimer);
     this.showSpinner = false;
     this.requestState = state;

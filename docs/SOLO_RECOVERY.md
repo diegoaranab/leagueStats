@@ -13,7 +13,7 @@ travels in the same file. This keeps picks, bans and provenance together through
 artifact downloads, Git and Pages bootstrap. A whole-file backup can lose a
 healthy neighboring lane on the next partial acquisition. A second lane store
 would require coordinating two publications. Solo no longer creates or reads
-`.last_success.json` copies. Existing Teamplay backups remain separate.
+`.last_success.json` copies. New Teamplay publications use Git ancestry for inspection.
 
 A validated Phase 1 file can supply its recorded Solo acquisition timestamp
 (`generated_at_utc`), ranked season, observation and warnings. This is the
@@ -68,8 +68,8 @@ the complete Solo artifact and replaces only eligible fresh lane contexts.
 A fallback cannot rescore the original rows or supply a new sample. Teamplay
 joins only current Solo lanes to Oracle and identifies each excluded lane.
 The Oracle cache, professional scoring, thresholds and season are unchanged.
-Independent publication is deferred to Phase 3. Phase 4 handles recovery of a
-complete historical Teamplay snapshot.
+See the [publication policy](ARCHITECTURE.md#publication-policy) for professional
+outages. Historical Teamplay recovery is deferred to Phase 4.
 
 ## Generation and failure handling
 
@@ -86,7 +86,7 @@ complete historical Teamplay snapshot.
 - Validation checks both modes, exact paths, one batch, a unique manifest,
   contexts, counts, numeric fields, provenance, checksums and Teamplay joins.
   It reports degraded counts. An unexplained empty lane, a matrix with no
-  fresh Solo lanes, or no usable Teamplay champions blocks replacement. When
+  fresh Solo lanes, or empty Teamplay without a valid declaration blocks replacement. When
   neither archive validates, even a first publication requires every Solo lane
   fresh. This conservative guard protects potentially recoverable evidence.
   A damaged matrix can therefore hold back otherwise usable new rows.

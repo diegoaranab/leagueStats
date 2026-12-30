@@ -8,6 +8,7 @@
 - `current` / `7d` / `14d` windows
 - Five lanes: top, jungle, middle, bottom, support
 - Validated [per-lane Solo recovery](SOLO_RECOVERY.md) with source diagnostics and original dates
+- Independent Solo publication with [explicit Teamplay availability](DATA_SCHEMA.md#teamplay-availability)
 - Flex / Clash mode using Oracle's Elixir professional evidence and Solo strength
 - Teamplay v3 ranking with role-specific pick and ban evidence
 - Solo Recommended Bans based on positive PBI
@@ -19,7 +20,6 @@
 
 ## Remaining season readiness work
 
-- Phase 3 separates Solo publication from Oracle availability.
 - Phase 4 retains the previous complete validated Teamplay snapshot when
   professional evidence is insufficient. Today Teamplay excludes lanes without
   current Solo input. Both active seasons remain 2026.

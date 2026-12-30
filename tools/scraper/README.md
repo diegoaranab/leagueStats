@@ -66,6 +66,16 @@ The isolated GitHub workflow `oracle-download-validation.yml` exposes this
 validation only through `workflow_dispatch` and does not generate or publish
 application data.
 
+For a full production or preview refresh, validate the isolated `run_matrix`
+output with `validate-production-data.py --solo-only --generated` and the
+production dimensions before resolving Oracle. The workflows use
+`--require-production-current --allow-unavailable` to explicitly report an
+exhausted search. The independent diagnostic and default CLI still fail on
+download failure. Assemble the selected matrix into a new directory with
+`python -m loltee_scraper.publish_teamplay --solo-root "$solo" --output-root "$output" --oe-csv "$csv" --oracle-metadata "$metadata"`.
+Run the complete validator with `--generated` and the same replacement guards
+before any upload. See the [decision table and rollback](../../docs/ARCHITECTURE.md#publication-policy).
+
 ### Oracle season change
 
 `src/loltee_scraper/oracle_season.py` selects the active year explicitly.
@@ -82,7 +92,7 @@ compatible. A new year starts with a separate cache.
    games, and last match. A fresh download can contain old games. Keep the
    minimum size, record ratio, year and date checks unchanged.
 3. Run **Validate Data Generation** on that same branch. Require a live
-   authenticated result for cutover evidence. Check the filtered Teamplay
+   authenticated result and a non-degraded preview for cutover evidence. Check the filtered Teamplay
    games, actual patches, warnings and nonempty rankings in the preview.
    The production validator must accept all 72 Solo and 72 Teamplay files.
    No eligible games or missing datasets block cutover. With fewer than three

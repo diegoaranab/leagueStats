@@ -7,7 +7,6 @@ env:
   PYTHON_VERSION: '3.12'
   ORACLE_CACHE_MAX_AGE_HOURS: '48'
   SOLO_OUTPUT_ROOT: apps/web/public/data
-  TEAMPLAY_OUTPUT_ROOT: apps/web/public/data/teamplay
   DATA_REGIONS: 'na lan las'
   DATA_TIERS: 'iron bronze silver gold platinum emerald diamond master'
   DATA_WINDOWS: 'current 7d 14d'
@@ -29,6 +28,11 @@ jobs:
           PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: source .github/scripts/restore-production-data.sh
 
+      - name: Prepare read-only preview
+        run: |
+          rm -rf "$SOLO_OUTPUT_ROOT"
+          echo "Full acquisition preview from ${{ github.sha }}. History persistence disabled." >> "$GITHUB_STEP_SUMMARY"
+
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
@@ -45,6 +49,44 @@ jobs:
 
       - name: Install Playwright Chromium
         run: python -m playwright install --with-deps chromium
+
+      - name: Load difficulty history for scoring
+        run: bash .github/scripts/checkout-difficulty-history.sh
+
+      - name: Generate Solo Queue datasets
+        env:
+          DIFFICULTY_OBSERVATION_BATCH: ${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          previous_args=()
+          if [[ -n "$PREVIOUS_ROOT" ]]; then
+            previous_args=(--previous-root "$PREVIOUS_ROOT")
+          fi
+          history_args=()
+          if [[ -f "$HISTORY_FILE" ]]; then
+            history_args=(--difficulty-history-file "$HISTORY_FILE")
+          fi
+          python -m loltee_scraper.run_matrix \
+            --output-root "$RUNNER_TEMP/solo-input" \
+            --regions $DATA_REGIONS \
+            --tiers $DATA_TIERS \
+            --windows $DATA_WINDOWS \
+            --lanes $DATA_LANES \
+            "${previous_args[@]}" \
+            "${history_args[@]}" \
+            --fail-fast
+
+      - name: Validate and pin Solo acquisition
+        id: solo
+        run: |
+          set -euo pipefail
+          checks=(--protect-root "$RUNNER_TEMP/production-data-snapshot/data")
+          if [[ -z "$PREVIOUS_ROOT" ]]; then
+            checks+=(--complete)
+          fi
+          python3 .github/scripts/validate-production-data.py --solo-only --generated --summary \
+            --root "$RUNNER_TEMP/solo-input" "${checks[@]}" \
+            --regions $DATA_REGIONS --tiers $DATA_TIERS --windows $DATA_WINDOWS --lanes $DATA_LANES
+          bash .github/scripts/matrix-digest.sh "$RUNNER_TEMP/solo-input" >> "$GITHUB_OUTPUT"
 
       - name: Select configured Oracle season
         run: python -m loltee_scraper.oracle_season >> "$GITHUB_ENV"
@@ -72,7 +114,7 @@ jobs:
             --metadata "${RUNNER_TEMP}/oracle-download/metadata.json" \
             --cache "${RUNNER_TEMP}/oracle-cache/${ORACLE_CACHE_FILE}" \
             --cache-max-age-hours "$ORACLE_CACHE_MAX_AGE_HOURS" \
-            --require-production-current
+            --require-production-current --allow-unavailable
 
       - name: Summarize Oracle resolution
         if: always()
@@ -86,8 +128,12 @@ jobs:
           print(f"## Oracle production data ({sys.argv[2]})")
           if not path.is_file():
               print("Oracle resolution did not produce metadata.")
-              raise SystemExit(0)
+              raise SystemExit(1)
           metadata = json.loads(path.read_text(encoding="utf-8"))
+          if metadata["state"] in ("FAILED", "CACHED"):
+              rejected = {a["detail"] for a in metadata["attempts"] if a["outcome"] == "rejected"}
+              category = "invalid CSV" if "invalid_csv" in rejected else "download failed"
+              print(f"- Live source unavailable ({category}). Check authenticated download diagnostics and cache age.")
           def age(value):
               return "unknown" if value is None else f"{value / 3600:.1f} hours"
           print(f"- **State/source:** `{metadata['state']}` / `{metadata['source']}`")
@@ -105,57 +151,18 @@ jobs:
           path: ${{ runner.temp }}/oracle-cache
           key: ${{ env.ORACLE_CACHE_PREFIX }}${{ github.run_id }}
 
-      - name: Load difficulty history for scoring
-        run: bash .github/scripts/checkout-difficulty-history.sh
-
-      - name: Generate Solo Queue datasets
+      - name: Assemble isolated Teamplay publication
         env:
-          DIFFICULTY_OBSERVATION_BATCH: ${{ github.run_id }}-${{ github.run_attempt }}
+          SOLO_DIGEST: ${{ steps.solo.outputs.digest }}
         run: |
-          previous_args=()
-          if [[ -n "$PREVIOUS_ROOT" ]]; then
-            previous_args=(--previous-root "$PREVIOUS_ROOT")
-          fi
-          history_args=()
-          if [[ -f "$HISTORY_FILE" ]]; then
-            history_args=(--difficulty-history-file "$HISTORY_FILE")
-          fi
-          python -m loltee_scraper.run_matrix \
-            --output-root "$SOLO_OUTPUT_ROOT" \
-            --regions $DATA_REGIONS \
-            --tiers $DATA_TIERS \
-            --windows $DATA_WINDOWS \
-            --lanes $DATA_LANES \
-            "${previous_args[@]}" \
-            "${history_args[@]}" \
-            --fail-fast
-
-      - name: Generate Teamplay datasets
-        run: |
-          python -m loltee_scraper.build_teamplay \
+          set -euo pipefail
+          bash .github/scripts/matrix-digest.sh "$RUNNER_TEMP/solo-input" "$SOLO_DIGEST"
+          python -m loltee_scraper.publish_teamplay \
             --oe-csv "$ORACLE_CSV_PATH" \
-            --solo-root "$SOLO_OUTPUT_ROOT" \
-            --output-root "$TEAMPLAY_OUTPUT_ROOT" \
-            --regions $DATA_REGIONS \
-            --tiers $DATA_TIERS \
-            --windows $DATA_WINDOWS \
-            --oracle-metadata "${RUNNER_TEMP}/oracle-download/metadata.json" \
-            --fail-fast
-
-      - name: Add Teamplay coverage to workflow summary
-        run: |
-          python - "$TEAMPLAY_OUTPUT_ROOT" "${DATA_REGIONS%% *}" "${DATA_TIERS%% *}" "${DATA_WINDOWS%% *}" >> "$GITHUB_STEP_SUMMARY" <<'PY'
-          import json
-          import sys
-          from pathlib import Path
-
-          root, region, tier, window = sys.argv[1:]
-          dataset = Path(root) / region / tier / f"{window}.json"
-          meta = json.loads(dataset.read_text(encoding="utf-8"))["meta"]
-          patches = meta["patches_used"]
-          print(f"- **Eligible Teamplay games:** `{meta['total_games_filtered']}`")
-          print(f"- **Patches used:** `{', '.join(patches)}`")
-          PY
+            --solo-root "$RUNNER_TEMP/solo-input" \
+            --output-root "$SOLO_OUTPUT_ROOT" \
+            --oracle-metadata "$RUNNER_TEMP/oracle-download/metadata.json"
+          bash .github/scripts/matrix-digest.sh "$RUNNER_TEMP/solo-input" "$SOLO_DIGEST"
 
       - name: Validate generated production data
         run: |
@@ -164,7 +171,7 @@ jobs:
             checks+=(--complete)
           fi
           checks+=(--generated)
-          python3 .github/scripts/validate-production-data.py "${checks[@]}" \
+          python3 .github/scripts/validate-production-data.py --summary --preview "${checks[@]}" \
             --root "$SOLO_OUTPUT_ROOT" \
             --regions $DATA_REGIONS \
             --tiers $DATA_TIERS \
@@ -176,4 +183,5 @@ jobs:
         with:
           name: generated-data-preview
           path: apps/web/public/data
+          if-no-files-found: error
           retention-days: 7

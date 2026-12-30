@@ -2,6 +2,10 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import http.client
+import ssl
+import socket
+import urllib.error
 import json
 import os
 import re
@@ -114,7 +118,8 @@ def download_authenticated(file_id: str, path: Path, *, max_bytes: int = MAX_BYT
         return safe
     except DiagnosticError:
         raise
-    except Exception:
+    except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError,
+            socket.gaierror, ssl.SSLError, ValueError):
         # Never propagate remote bodies, HTTP headers, credentials, or exception chains.
         raise DiagnosticError("Authenticated Drive diagnostic failed") from None
 

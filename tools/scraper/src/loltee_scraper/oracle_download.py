@@ -16,7 +16,7 @@ from enum import StrEnum
 from pathlib import Path
 from typing import Callable, Sequence
 
-from loltee_scraper.oracle_drive_api import download_authenticated
+from loltee_scraper.oracle_drive_api import DiagnosticError, download_authenticated
 from loltee_scraper.oracle_season import ACTIVE_SEASON
 
 
@@ -188,7 +188,7 @@ def validate_oracle_csv(
     not_after = (not_after or _utc_now()).astimezone(timezone.utc)
     try:
         size_bytes = path.stat().st_size
-    except OSError as error:
+    except FileNotFoundError as error:
         raise CsvValidationError(f"CSV is unavailable: {error}") from error
 
     if size_bytes > max_bytes:
@@ -353,9 +353,10 @@ class OracleDownloader:
                 report = self._validate(temporary, not_after=self.now().astimezone(timezone.utc))
                 attempts.append(AttemptReport(source, attempt, "accepted", "valid CSV"))
                 return temporary, report
-            except Exception:  # Do not expose remote errors or credentials.
+            except (DiagnosticError, CsvValidationError, TimeoutError, ConnectionError) as error:
                 attempts.append(
-                    AttemptReport(source, attempt, "rejected", "authenticated download or CSV validation failed")
+                    AttemptReport(source, attempt, "rejected",
+                                  "invalid_csv" if isinstance(error, CsvValidationError) else "download_failed")
                 )
                 temporary.unlink(missing_ok=True)
                 if attempt < self.attempts:
@@ -375,7 +376,7 @@ class OracleDownloader:
                         if metadata.get("sha256") != report.sha256:
                             continue
                     return report.sha256
-                except (OSError, UnicodeError, ValueError, CsvValidationError):
+                except (FileNotFoundError, ValueError, CsvValidationError):
                     continue
         return None
 
@@ -488,33 +489,24 @@ class OracleDownloader:
                 cache_metadata: dict[str, object] = {}
                 if cache_metadata_path.is_file():
                     cache_metadata = json.loads(cache_metadata_path.read_text(encoding="utf-8"))
-                expected_checksum = cache_metadata.get("sha256")
-                checksum_verified = isinstance(expected_checksum, str)
-                if checksum_verified and expected_checksum != report.sha256:
-                    raise CsvValidationError(
-                        "cache checksum does not match its metadata"
-                    )
-                if not checksum_verified:
-                    raise CsvValidationError("cache checksum missing")
-                downloaded_raw = cache_metadata.get("downloaded_at")
-                downloaded_at = (
-                    _parse_datetime(downloaded_raw)
-                    if isinstance(downloaded_raw, str)
-                    else None
-                )
-                if downloaded_at is None:
-                    raise CsvValidationError("cache download timestamp missing")
-                for field in ("selected_at", "last_match_at"):
-                    value = cache_metadata.get(field)
-                    if isinstance(value, str):
-                        _age_seconds(selected_at, _parse_datetime(value))
+                if (not isinstance(cache_metadata, dict)
+                        or cache_metadata.get("state") != DownloadState.FRESH
+                        or cache_metadata.get("source") != "google-drive-api-oauth"
+                        or cache_metadata.get("checksum_verified") is not True
+                        or any(cache_metadata.get(k) != v for k, v in asdict(report).items())):
+                    raise CsvValidationError("Unverified cache content or origin")
+                raw = cache_metadata.get("downloaded_at")
+                if not isinstance(raw, str) or not raw.endswith("Z") or raw != cache_metadata.get("selected_at"):
+                    raise CsvValidationError("Invalid original cache timestamp")
+                downloaded_at = _parse_datetime(raw)
+                _age_seconds(downloaded_at, _parse_datetime(report.last_match_at))
                 download_age = _age_seconds(selected_at, downloaded_at)
-                cache_is_recent = (
-                    checksum_verified
-                    and download_age <= self.cache_max_age_seconds
-                )
-                if not cache_is_recent:
+                if (selected_at - downloaded_at).total_seconds() > self.cache_max_age_seconds:
                     raise CsvValidationError("cache expired")
+                checksum_verified = True
+            except (FileNotFoundError, ValueError, OverflowError, CsvValidationError):
+                attempts.append(AttemptReport("cache", 1, "rejected", "invalid or expired cache"))
+            else:
                 state = DownloadState.CACHED
                 _atomic_copy(cache_path, output_path)
                 attempts.append(
@@ -539,8 +531,6 @@ class OracleDownloader:
                     attempts=attempts,
                 )
                 return self._write_result(result, metadata_path)
-            except Exception:
-                attempts.append(AttemptReport("cache", 1, "rejected", "invalid or expired cache"))
 
         result = self._base_result(
             state=DownloadState.FAILED,
@@ -608,11 +598,15 @@ def build_parser() -> argparse.ArgumentParser:
             "cache within --cache-max-age-hours. Match age does not affect this gate."
         ),
     )
+    parser.add_argument("--allow-unavailable", action="store_true",
+                        help="Report an exhausted production search for explicit Solo-only publication.")
     return parser
 
 
 def main(argv: Sequence[str] | None = None) -> int:
     args = build_parser().parse_args(argv)
+    if args.allow_unavailable and not args.require_production_current:
+        raise ValueError("Production policy required")
     if args.require_production_current and (
         args.expected_year != ACTIVE_SEASON.year or args.file_id != ACTIVE_SEASON.file_id
     ):
@@ -626,7 +620,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         min_bytes=args.min_bytes,
         max_bytes=args.max_bytes,
         min_records=args.min_records,
-        cache_max_age_hours=args.cache_max_age_hours,
+        cache_max_age_hours=min(args.cache_max_age_hours, 48) if args.require_production_current else args.cache_max_age_hours,
     )
     result = downloader.resolve(
         file_id=args.file_id,
@@ -635,6 +629,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         cache_path=args.cache,
     )
     _write_github_outputs(result)
+    if result.state == DownloadState.CACHED:
+        print("::warning::Live Oracle unavailable. Using verified cache within the original age limit.")
+    if args.allow_unavailable and result.state == DownloadState.FAILED:
+        print("::warning::Oracle unavailable after authenticated download and cache checks")
+        return 0
     print(json.dumps(result.to_dict(), indent=2, sort_keys=True))
     if args.require_production_current:
         return 0 if is_production_current(result) else 1

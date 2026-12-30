@@ -53,6 +53,11 @@ null mastery gaps stay missing. A fresh rerun replaces its eligible contexts for
 that date, including removing champions now absent. Excluded contexts never
 replace valid same-day evidence. Each series retains at most 30 UTC dates.
 
+The Solo artifact includes its own manifest and is validated and uploaded
+before Oracle resolution. Source exhaustion and isolated Teamplay failures
+do not affect eligible observations. The scheduled writer rejects cancellation,
+checks the pinned file digest after download and validates the Solo-only matrix.
+
 The writer validates every file, all lane states and their evidence checksums
 before merging. The generation date and batch must match the day captured
 before the scrape and the exact workflow run and attempt. Each fresh lane must
