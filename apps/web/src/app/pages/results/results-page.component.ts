@@ -308,9 +308,13 @@ export class ResultsPageComponent implements OnInit {
     return !!this.dataset?.data[this.query.lane]?.length;
   }
 
-  get mixedOrigins(): boolean {
-    const indices = Object.values(this.dataset?.recovery?.display ?? {});
-    return indices.length > 0 && (indices.length !== this.laneOrder.length || new Set(indices).size !== 1);
+  get lineupCoverage(): 'missing' | 'mixed' | 'coherent' {
+    const dataset = this.dataset;
+    if (!dataset || this.laneOrder.some(lane => !dataset.data[lane]?.length)) return 'missing';
+
+    // Only populated roles contribute an origin. Index zero is a valid historical batch.
+    const origins = this.laneOrder.map(lane => dataset.recovery?.display[lane] ?? 'current');
+    return new Set(origins).size === 1 ? 'coherent' : 'mixed';
   }
 
   get attemptAt() {
@@ -371,9 +375,6 @@ export class ResultsPageComponent implements OnInit {
     if (this.warnings.some(w => /only had .* patch|datacompleteness/i.test(w))) notes.push('Professional coverage is limited.');
     if (!notes.length && this.datasetMeta?.is_partial) notes.push('Some underlying data is partial.');
     return notes.join(' ');
-  }
-  get lineupDataUnavailable(): boolean {
-    return this.missingLanes.length > 0 || this.failedLanes.some(lane => !this.dataset?.data[lane]?.length);
   }
   get laneAvailability(): 'eligible' | 'filtered' | 'empty' | 'unavailable' {
     const lane = this.dataset?.data[this.query.lane];
@@ -466,7 +467,8 @@ export class ResultsPageComponent implements OnInit {
         }
         // Resolve once, before filters, counts, ranking, bans and lineup.
         this.dataset = presentation(dataset);
-        this.easyClashLineup = this.query.mode === 'teamplay' && !this.mixedOrigins ? buildEasyClashLineup(this.dataset) : null;
+        this.easyClashLineup = this.query.mode === 'teamplay' && this.lineupCoverage === 'coherent'
+          ? buildEasyClashLineup(this.dataset) : null;
         this.availableLanes = dataset.meta.lane_states || availability ? [...this.laneOrder] : this.laneOrder.filter(lane => Array.isArray(dataset.data[lane]) && (dataset.data[lane]!.length > 0 || !this.failedLanes.includes(lane)));
         this.laneCounts = this.laneOrder.reduce<Partial<Record<Lane, number>>>((counts, lane) => {
           const rows = this.dataset?.data[lane];

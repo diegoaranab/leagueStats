@@ -171,17 +171,19 @@
 
         @if (query.mode === 'teamplay' && (hasTeamPicks || !datasetMeta?.availability)) {
           <aside class="draft side-rail" aria-labelledby="draft-heading">
+            @let coverage = lineupCoverage;
             <h2 id="draft-heading" tabindex="-1">Draft</h2>
             @if (origin) {
-              <p class="draft-date">Historical {{ mixedOrigins ? 'bans' : 'draft' }} from {{ historicalDate }}</p>
+              <p class="draft-date">Historical {{ coverage === 'coherent' ? 'draft' : 'bans' }} from {{ historicalDate }}</p>
             }
             @if (hasTeamPicks) {
               <app-recommended-bans class="teamplay" [champions]="recommendedBans" [mode]="query.mode" [lane]="query.lane" [difficultyFiltered]="difficultyFilter !== 'all'"></app-recommended-bans>
             }
-            @if (mixedOrigins) {
+            @if (coverage === 'missing') {
+              <p>Lineup unavailable because lane data is missing.</p>
+            } @else if (coverage === 'mixed') {
               <p>Five-role lineup unavailable. These roles come from different updates.</p>
-            } @else if (lineupDataUnavailable) { <p>Lineup unavailable because lane data is missing.</p> }
-            @if (easyClashLineup && !lineupDataUnavailable) {
+            } @else if (easyClashLineup) {
               <app-easy-clash-lineup
                 [lineup]="easyClashLineup"
                 [expanded]="easyClashLineupExpanded"

@@ -28,9 +28,20 @@ def fixtures(root):
     sparse = make(7, no_pro=['bottom'], prior=partial)
     empty = make(8, no_pro=['bottom'])
     restored = make(9, prior=partial)
+    four = make(10, missing=['bottom'], previous_solo=read_json(restored / PATH))
+    outage = make(11, failure=NO_SOURCE, prior=four)
+    repeated = make(12, failure=NO_SOURCE, prior=outage)
+    adc_only = make(13, no_pro=['top', 'jungle', 'middle', 'support'], prior=repeated)
+    split = make(14, failure=NO_SOURCE, prior=adc_only)
     result = {name: read_json(path / TEAM) for name, path in (
         ('live', live), ('cache', cache), ('history', down), ('mixed', partial),
-        ('sparse', sparse), ('empty', empty), ('restored', restored))}
+        ('sparse', sparse), ('empty', empty), ('restored', restored),
+        ('outage', outage), ('repeated', repeated), ('split', split))}
+    assert result['outage']['recovery']['display'] == dict.fromkeys(['top', 'jungle', 'middle', 'support'], 0)
+    assert result['repeated']['recovery'] == result['outage']['recovery']
+    assert set(result['split']['recovery']['display'].values()) == {0, 1}
+    assert not result['empty']['meta']['failed_lanes']
+    assert result['empty']['meta']['empty_lanes'] == {'bottom': 'no_eligible_pro'}
     result['solo'] = read_json(live / PATH)
     result['season'] = deepcopy(result['history'])
     result['season']['meta'].update(ranked_season=2027, generated_at_utc='2027-01-05T00:00:00Z')
@@ -66,9 +77,9 @@ def exercise(page, base, data, evidence, measurements):
     draft = page.locator('.draft-date')
     width, height = page.viewport_size.values()
 
-    def show(key):
+    def show(key, lane='bottom'):
         state['case'] = key
-        assert page.goto(base + URL).ok
+        assert page.goto(base + URL.replace('lane=bottom', 'lane=' + lane)).ok
         expect(page.locator('#picks-heading')).to_be_visible()
 
     def capture(key):
@@ -118,12 +129,46 @@ def exercise(page, base, data, evidence, measurements):
     show('empty')
     expect(page.locator('.draft,.quick-jumps,.ban-item')).to_have_count(0)
     expect(page.locator('.data-details')).to_contain_text('enough pro evidence')
+    rail = page.locator('.draft')
+    missing = 'Lineup unavailable because lane data is missing.'
+    for key in ('outage', 'repeated', 'empty'):
+        show(key, 'top')
+        if key != 'empty':
+            expect(draft).to_have_text('Historical bans from Jan 11, 2026')
+        else:
+            expect(draft).to_have_count(0)
+        expect(page.locator('.ban-item__name')).to_have_text(['Ahri'])
+        expect(page.locator('app-easy-clash-lineup')).to_have_count(0)
+        url = page.url
+        if width <= 864:
+            exercise_jump(page, 'Draft tools (bans & lineup)', '#draft-heading')
+        capture(key + '-draft')
+        expect(rail).to_contain_text(missing)
+        expect(rail).not_to_contain_text('different updates')
+        if width <= 864:
+            return_to_picks(page, url)
+        page.locator('mat-button-toggle').nth(3).click()
+        expect(page.locator('.draft,.quick-jumps,.ban-item')).to_have_count(0)
+        expect(page.get_by_role('button', name='View Solo Queue picks')).to_be_visible()
+    show('split')
+    expect(draft).to_have_text('Historical bans from Jan 14, 2026')
+    expect(rail).to_contain_text('different updates')
+    expect(page.locator('app-easy-clash-lineup')).to_have_count(0)
+    page.locator('mat-button-toggle').first.click()
+    expect(draft).to_have_text('Historical bans from Jan 11, 2026')
+    expect(rail).to_contain_text('different updates')
+    capture('split')
     show('cache')
     expect(page.locator('.data-details')).to_contain_text('Cached professional source')
     expect(notice).to_have_count(0)
     show('restored')
     expect(page.locator('.identity h3')).to_have_text(['Ahri'])
     expect(page.locator('.draft-date,.lane-notice')).to_have_count(0)
+    expect(rail).not_to_contain_text(missing)
+    expect(rail).not_to_contain_text('different updates')
+    page.locator('.lineup-toggle').click()
+    expect(rail).to_contain_text('Only 1 unique Easy champions')
+    print('PASS missing Solo, no eligible pro, repeated outage, split historical sources, restored lineup', width, height)
     print('PASS historical, mixed, season, cache, sparse and restored', width, height)
     if width != 390:
         return
@@ -135,6 +180,8 @@ def exercise(page, base, data, evidence, measurements):
     expect(page.locator('.identity h3')).to_have_count(0)
     expect(page.locator('.ban-item__name')).to_have_text(['Ahri'])
     expect(notice).to_contain_text('Historical')
+    expect(draft).to_have_text('Historical draft from Jan 5, 2026')
+    expect(page.locator('.lineup-toggle')).to_be_visible()
     page.get_by_role('button', name='Clear difficulty').click()
     expect(page.locator('.identity h3')).to_have_count(1)
     assert 'sort=ban_priority' in page.url
