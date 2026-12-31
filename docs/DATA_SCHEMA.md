@@ -136,8 +136,34 @@ observation and `generated_at_utc` for publication. A failed source has no
 acquisition or coverage fields. After a verified selection the seven Oracle
 source fields remain, with leagues, patches and filtered game count only when
 the slice is known. All contexts share source provenance. A technical outage
-covers the whole matrix. A file without professional evidence cannot serve
-as a last successful ranking.
+covers the whole matrix. A declaration cannot itself supply an original ranking.
+
+## Teamplay recovery v1
+
+New Teamplay JSON adds a sibling named `recovery`. The top-level `meta`
+and `data` still describe the current attempt exclusively. The old two-key
+payload remains readable. All 72 Teamplay and 72 Solo paths stay fixed.
+
+| Field | Contract |
+| --- | --- |
+| `version` | Integer 1 |
+| `basis` | Null on a declaration. Otherwise each role carries the original professional pick and adjusted-ban normalization maxima, plus rejected pick/ban count pairs in Solo order |
+| `sources` | Newest first, at most one needed origin per role plus a complete reserve. Each source stores one context's original `team` and `solo` files, original `basis` (null for Phase 3) and `origin` checksums. No nested recovery |
+| `display` | Only historical roles, mapped to zero-based source indices. Use the entire associated lane array, including its denial ranks. A missing index leaves current rows or the explicit empty reason in force |
+
+The manifest entry's `champion_count` counts current rows. Its `sha256`
+covers the complete dataset including reserves. Its `recovery` summary gives
+`version`, `served_count`, `historical_lanes`, `current` and ordered `origins`.
+Each identity contains `teamplay_sha256` of the original two-key payload,
+`solo_sha256` of the matching original Solo file and `basis_sha256` of the
+normalization evidence (or JSON null). All use the canonical digest above.
+The publisher verifies the original manifest entries and matrix before
+taking these identities. Phase 3's two dataset checksums already cover the
+first two inputs. A reserve preserves the original acquisition evidence and
+batch. The current reason and attempt timestamp stay outside the origin.
+
+See [resolution and trust boundaries](TEAMPLAY_RECOVERY.md) for source
+selection, age, seasonal provenance, integrity checks and rollback.
 
 ## Champion Object
 
@@ -208,7 +234,7 @@ Contains:
   - `is_partial`
   - `failed_lanes`
   - `warnings`
-  - `champion_count` across all displayed rows
+  - `champion_count` across all Solo rows or current Teamplay rows
   - `sha256` of the complete dataset for new generations
 
 ## Teamplay Recommended Bans

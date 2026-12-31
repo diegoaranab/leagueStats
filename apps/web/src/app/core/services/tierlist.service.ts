@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { DOCUMENT } from '@angular/common';
 import { Inject, Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, map } from 'rxjs';
 
 import { DataManifest, Region, Tier, TierlistDataset, WindowKey } from '../models/tierlist.model';
+import { checkRecovery } from '../utils/teamplay-recovery';
 
 @Injectable({
   providedIn: 'root',
@@ -40,6 +41,6 @@ export class TierlistService {
   }
 
   getTeamplayDataset(region: Region, tier: Tier, window: WindowKey): Observable<TierlistDataset> {
-    return this.http.get<TierlistDataset>(this.buildTeamplayDatasetPath(region, tier, window));
+    return this.http.get<TierlistDataset>(this.buildTeamplayDatasetPath(region, tier, window)).pipe(map(checkRecovery));
   }
 }

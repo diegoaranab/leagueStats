@@ -15,12 +15,16 @@ from .manifest import sort_manifest_entries
 from .oracle_download import validate_oracle_csv
 from .oracle_season import ACTIVE_SEASON as ORACLE
 from .oracle_teamplay import InsufficientEvidence, load_oracle_teamplay_snapshot
+from .production_data import inspect_publication
 from .ranked_season import ACTIVE_SEASON as RANKED
 from .solo_snapshot import digest, require, utc, validate_solo
 from .teamplay_availability import (
     AVAILABLE, BUILD_FAILED, COVERAGE, NO_EVIDENCE, NO_SOURCE,
     placeholder, source_fields, validate_source, validate_teamplay,
 )
+
+from .teamplay_history import recover
+from .teamplay_snapshot import attempt, check_scores, scoring_basis, summary
 
 # Catch only inside professional computation. Reads, writes, input validation and
 # final artifact verification must never turn into a successful degradation.
@@ -83,6 +87,9 @@ def compute(inputs: dict, csv: Path, metadata: dict) -> dict:
                 else:
                     team = placeholder(solo, NO_EVIDENCE, source, coverage)
                 validate_teamplay(team, solo, DEFAULT_LANES)
+                basis = scoring_basis(solo, pro) if team["meta"]["availability"] == AVAILABLE else None
+                check_scores(team, solo, basis)
+                team["recovery"] = dict(version=1, basis=basis)
                 digest(team)
             except COMPUTATION_ERRORS as exc:
                 print(f"::warning::Teamplay computation failed for {path} ({type(exc).__name__})")
@@ -94,11 +101,17 @@ def compute(inputs: dict, csv: Path, metadata: dict) -> dict:
             return staged
 
     print(f"::warning::Teamplay unavailable ({failure['reason']})")
-    return {path: placeholder(solo, failure, source, coverage) for path, solo in inputs.items()}
+    return {path: dict(placeholder(solo, failure, source, coverage), recovery=dict(version=1, basis=None))
+            for path, solo in inputs.items()}
 
 
-def publish(solo_root: Path, output: Path, csv: Path, metadata_path: Path) -> None:
-    require(not output.exists() and not output.resolve().is_relative_to(solo_root.resolve()),
+def publish(solo_root: Path, output: Path, csv: Path, metadata_path: Path, *,
+            previous_root: Path | None = None, revision: str | None = None) -> None:
+    if previous_root:
+        for path in (output, solo_root):
+            require(not path.resolve().is_relative_to(previous_root.resolve())
+                    and not previous_root.resolve().is_relative_to(path.resolve()), "Overlapping storage")
+    require(not output.is_symlink() and not output.exists() and not output.resolve().is_relative_to(solo_root.resolve()),
             "Publication requires an isolated empty destination")
     manifest = read_json(solo_root / "manifest.json")
     inputs = {}
@@ -115,8 +128,10 @@ def publish(solo_root: Path, output: Path, csv: Path, metadata_path: Path) -> No
         inputs[relative] = solo
     require(any(item["state"] == "fresh" for solo in inputs.values()
                 for item in solo["meta"]["lane_states"].values()), "No fresh Solo evidence")
+    inspect_publication(solo_root, inputs, solo_only=True)
     teams = compute(inputs, csv, read_json(metadata_path))
 
+    recover(teams, inputs, previous_root, revision)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(dir=output.parent) as directory:
         stage = Path(directory) / "data"
@@ -127,7 +142,7 @@ def publish(solo_root: Path, output: Path, csv: Path, metadata_path: Path) -> No
             solo = read_json(stage / path)
             require(digest(solo) == entry["sha256"] == digest(inputs[path]), "Solo changed during generation")
             team = teams[path]
-            validate_teamplay(team, solo, DEFAULT_LANES)
+            validate_teamplay(attempt(team), solo, DEFAULT_LANES)
             meta = team["meta"]
             write_json(stage / "teamplay" / path, team)
             status = "partial" if meta["is_partial"] else "ok"
@@ -137,12 +152,14 @@ def publish(solo_root: Path, output: Path, csv: Path, metadata_path: Path) -> No
                 **{key: meta[key] for key in ("mode", "region", "tier", "window", "generated_at_utc",
                                               "availability", "failed_lanes", "warnings", "is_partial")},
                 "path": f"/data/teamplay/{path}", "status": status,
+                "recovery": summary(team, solo),
                 "champion_count": count_champions(team["data"]), "sha256": digest(team),
             })
         manifest["datasets"] = sort_manifest_entries(entries)
         manifest["supported"]["modes"] = ["solo", "teamplay"]
         manifest["meta"]["generated_at_utc"] = max(t["meta"]["generated_at_utc"] for t in teams.values())
         write_json(stage / "manifest.json", manifest)
+        inspect_publication(stage, inputs)
         stage.rename(output)
 
 
@@ -150,5 +167,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for arg in ("solo-root", "output-root", "oe-csv", "oracle-metadata"):
         parser.add_argument("--" + arg, type=Path, required=True)
+    parser.add_argument("--previous-root", type=Path)
+    parser.add_argument("--revision", help="Pinned production-data SHA, absent on first publication")
     args = parser.parse_args()
-    publish(args.solo_root, args.output_root, args.oe_csv, args.oracle_metadata)
+    publish(args.solo_root, args.output_root, args.oe_csv, args.oracle_metadata,
+            previous_root=args.previous_root, revision=args.revision)

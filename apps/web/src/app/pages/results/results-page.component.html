@@ -84,7 +84,7 @@
     }
 
     @if (requestState === 'success') {
-      @if (query.mode === 'teamplay' || laneAvailability !== 'unavailable') {
+      @if (query.mode === 'teamplay' ? hasTeamPicks : laneAvailability !== 'unavailable') {
         <div class="quick-jumps">
           <button type="button" class="plain-action task-jump"
             (click)="jumpToTask(query.mode === 'teamplay' ? 'draft-heading' : 'recommended-bans-heading')">
@@ -132,7 +132,9 @@
               </button>
             </p>
           }
-          @if (laneAvailability === 'filtered') {
+          @if (teamReason && !hasTeamPicks) {
+            <button type="button" class="plain-action" (click)="viewSolo()">View Solo Queue picks</button>
+          } @else if (laneAvailability === 'filtered') {
             <p class="picks-state-note">
               No picks match {{ query.difficulty | titlecase }} difficulty.
               @if (failedLanes.includes(query.lane)) { <span class="quality-note">This lane has partial results.</span> }
@@ -167,14 +169,21 @@
           </ol>
         </section>
 
-        @if (query.mode === 'teamplay') {
+        @if (query.mode === 'teamplay' && (hasTeamPicks || !datasetMeta?.availability)) {
           <aside class="draft side-rail" aria-labelledby="draft-heading">
+            @let coverage = lineupCoverage;
             <h2 id="draft-heading" tabindex="-1">Draft</h2>
-            @if (laneAvailability !== 'unavailable') {
+            @if (origin) {
+              <p class="draft-date">Historical {{ coverage === 'coherent' ? 'draft' : 'bans' }} from {{ historicalDate }}</p>
+            }
+            @if (hasTeamPicks) {
               <app-recommended-bans class="teamplay" [champions]="recommendedBans" [mode]="query.mode" [lane]="query.lane" [difficultyFiltered]="difficultyFilter !== 'all'"></app-recommended-bans>
             }
-            @if (lineupDataUnavailable) { <p>Lineup unavailable because lane data is missing.</p> }
-            @if (easyClashLineup && !lineupDataUnavailable) {
+            @if (coverage === 'missing') {
+              <p>Lineup unavailable because lane data is missing.</p>
+            } @else if (coverage === 'mixed') {
+              <p>Five-role lineup unavailable. These roles come from different updates.</p>
+            } @else if (easyClashLineup) {
               <app-easy-clash-lineup
                 [lineup]="easyClashLineup"
                 [expanded]="easyClashLineupExpanded"
@@ -183,7 +192,7 @@
             }
             <button type="button" class="plain-action task-return" (click)="jumpToTask('picks-heading')">Return to Picks</button>
           </aside>
-        } @else if (laneAvailability !== 'unavailable') {
+        } @else if (query.mode === 'solo' && laneAvailability !== 'unavailable') {
           <aside class="solo-bans side-rail" aria-labelledby="recommended-bans-heading">
             <app-recommended-bans [champions]="recommendedBans" [mode]="query.mode" [lane]="query.lane" [difficultyFiltered]="difficultyFilter !== 'all'"></app-recommended-bans>
             @if (historicalDate) {
@@ -204,8 +213,10 @@
       <summary>
         @if (hasDatasetWarning) {
           <app-ranked-icon name="warning"></app-ranked-icon>
-          @if (laneState) {
-            <span class="lane-notice">{{ qualityMessage }}<span>{{ recoveryNote }}</span></span>
+          @if (laneState || origin) {
+            <span class="lane-notice">{{ qualityMessage }}
+              <span>{{ recoveryNote }} @if (origin && meta.oracle_source === 'cache') { The original ranking used a verified cache. }</span>
+            </span>
           } @else { {{ qualityMessage }} }
         } @else if (laneState?.state === 'fresh' || (meta.generated_at_utc && query.mode === 'solo' && meta.is_partial === false && !warnings.length)) {
           <app-ranked-icon name="check"></app-ranked-icon>
@@ -213,7 +224,7 @@
         } @else {
           Data details
         }
-        @if (meta.oracle_source === 'cache') { <span>Cached professional source</span> }
+        @if (!origin && meta.oracle_source === 'cache') { <span>Cached professional source</span> }
         <app-ranked-icon name="down" class="data-chevron"></app-ranked-icon>
       </summary>
       <div class="dataset-evidence">
@@ -225,7 +236,14 @@
             <ul>@for (warning of evidence.warnings; track $index) { <li>{{ warning }}</li> }</ul>
           }
         }
-        @if (meta.generated_at_utc) { <p>Generated: {{ meta.generated_at_utc }}</p> }
+        @if (origin; as snapshot) {
+          <p>Ranking generated {{ meta.generated_at_utc }} (Season {{ meta.ranked_season }})</p>
+          <p>{{ laneLabels[query.lane] }} ladder data from {{ snapshot.solo.meta.lane_states?.[query.lane]?.evidence?.acquired_at_utc }}</p>
+          @if (query.window === 'current') { <p>Current patch refers to the patch on {{ historicalDate }}.</p> }
+          <p>Professional sample of {{ meta.total_games_filtered }} games. Source selected {{ meta.oracle_selected_at }}</p>
+          <p>Latest attempt {{ attemptAt }}</p>
+          <button type="button" class="plain-action" (click)="viewSolo()">View Solo Queue picks</button>
+        } @else if (meta.generated_at_utc) { <p>Generated: {{ meta.generated_at_utc }}</p> }
         @if (failedLanes.length) { <p>Affected lanes: {{ failedLanes.join(', ') }}</p> }
         @if (missingLanes.length) { <p>Unavailable lanes: {{ missingLanes.join(', ') }}</p> }
         @if (meta.leagues_used?.length) { <p>Professional leagues: {{ meta.leagues_used?.join(', ') }}</p> }

@@ -11,7 +11,7 @@ from .build_teamplay import (
     compute_solo_strength_score, teamplay_ban_sort_key,
 )
 from .data_io import count_champions
-from .oracle_season import ACTIVE_SEASON
+from .oracle_season import ACTIVE_SEASON, DRIVE_FILES
 from .oracle_teamplay import TEAMPLAY_LEAGUES, parse_patch_key
 from .solo_snapshot import digest, numeric, require, strings, utc
 
@@ -59,7 +59,7 @@ def placeholder(solo: dict, availability: dict, source: dict, coverage: dict) ->
     }
 
 
-def validate_declaration(team: dict, solo: dict, lanes: list[str]) -> None:
+def validate_declaration(team: dict, solo: dict, lanes: list[str], *, previous=False) -> None:
     meta, data = team["meta"], team["data"]
     state = meta["availability"]
     require(state in (AVAILABLE, NO_SOURCE, NO_EVIDENCE, BUILD_FAILED)
@@ -67,7 +67,8 @@ def validate_declaration(team: dict, solo: dict, lanes: list[str]) -> None:
             and set(team) == {"meta", "data"}, "Invalid Teamplay declaration")
     require(all(meta[k] == solo["meta"][k] for k in CONTEXT)
             and type(meta["ranked_season"]) is int and type(meta["oracle_season"]) is int
-            and meta["oracle_season"] == ACTIVE_SEASON.year, "Inconsistent generation or season")
+            and meta["oracle_season"] in DRIVE_FILES and meta["oracle_season"] <= ACTIVE_SEASON.year
+            and (previous or meta["oracle_season"] == ACTIVE_SEASON.year), "Inconsistent generation or season")
     generated = utc(meta["generated_at_utc"])
     require(generated >= utc(solo["meta"]["generated_at_utc"]), "Teamplay predates Solo")
     keys = {*CONTEXT, "mode", "availability", "oracle_season", "generated_at_utc",
@@ -94,11 +95,11 @@ def validate_declaration(team: dict, solo: dict, lanes: list[str]) -> None:
                 "Contradictory unavailable Teamplay payload")
 
 
-def validate_teamplay(team: dict, solo: dict, lanes: list[str]) -> None:
+def validate_teamplay(team: dict, solo: dict, lanes: list[str], *, previous=False) -> None:
     meta, data = team["meta"], team["data"]
     source = solo["meta"]
     if "availability" in meta:
-        validate_declaration(team, solo, lanes)
+        validate_declaration(team, solo, lanes, previous=previous)
         if meta["availability"] != AVAILABLE:
             return
     else:

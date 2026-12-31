@@ -85,6 +85,10 @@ production dimensions before resolving Oracle. The workflows use
 exhausted search. The independent diagnostic and default CLI still fail on
 download failure. Assemble the selected matrix into a new directory with
 `python -m loltee_scraper.publish_teamplay --solo-root "$solo" --output-root "$output" --oe-csv "$csv" --oracle-metadata "$metadata"`.
+With validated previous evidence also pass `--previous-root "$previous"`.
+Supply `--revision "$base"` when a pinned production-data commit exists.
+The [Teamplay recovery guide](../../docs/TEAMPLAY_RECOVERY.md) describes
+the cold search and why a full validator rollback needs a compatibility plan.
 Run the complete validator with `--generated` and the same replacement guards
 before any upload. See the [decision table and rollback](../../docs/ARCHITECTURE.md#publication-policy).
 

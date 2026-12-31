@@ -24,6 +24,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Restore previous production evidence
+        id: data_source
         env:
           PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: source .github/scripts/restore-production-data.sh
@@ -153,11 +154,14 @@ jobs:
 
       - name: Assemble isolated Teamplay publication
         env:
+          PRODUCTION_BASE: ${{ steps.data_source.outputs.base || 'invalid' }}
+          PREVIOUS_DIGEST: ${{ steps.data_source.outputs.previous_digest }}
           SOLO_DIGEST: ${{ steps.solo.outputs.digest }}
         run: |
           set -euo pipefail
           bash .github/scripts/matrix-digest.sh "$RUNNER_TEMP/solo-input" "$SOLO_DIGEST"
-          python -m loltee_scraper.publish_teamplay \
+          source .github/scripts/teamplay-recovery.sh
+          python -m loltee_scraper.publish_teamplay "${recovery[@]}" \
             --oe-csv "$ORACLE_CSV_PATH" \
             --solo-root "$RUNNER_TEMP/solo-input" \
             --output-root "$SOLO_OUTPUT_ROOT" \
