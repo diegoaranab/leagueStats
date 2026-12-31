@@ -18,11 +18,12 @@
 - Scheduled production generation and GitHub Pages deployment at 00:23 and 12:23 UTC
 - PR validation CI with offline Python tests, compile validation, and Angular production build
 
-## Remaining season readiness work
+## Phase 4 candidate · publication pending
 
-- Phase 4 retains the previous complete validated Teamplay snapshot when
-  professional evidence is insufficient. Today Teamplay excludes lanes without
-  current Solo input. Both active seasons remain 2026.
+- [Teamplay recovery](TEAMPLAY_RECOVERY.md) keeps a validated complete draft
+  and per-role reserves for missing evidence. Visual acceptance, independent
+  review and production validation remain separate gates.
+- Both active seasons remain 2026. Season activation requires separate review.
 
 ## Near-term technical priorities
 

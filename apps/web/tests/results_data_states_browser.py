@@ -328,6 +328,8 @@ async def check_loading_and_races(base):
         region = page.get_by_role('dialog').get_by_role('combobox', name='Region')
         await region.click()
         await page.get_by_role('option', name='North America', exact=True).click()
+        # The next click belongs to the new Material panel, after the exit transition.
+        await async_expect(page.locator('.cdk-overlay-pane [role="listbox"]')).to_have_count(0)
         await region.click()
         await page.get_by_role('option', name='Latin America North', exact=True).click()
         await async_expect(page.get_by_role('heading', name='Ahritoprace request3', exact=True)).to_be_visible()

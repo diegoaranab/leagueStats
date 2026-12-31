@@ -13,7 +13,7 @@ travels in the same file. This keeps picks, bans and provenance together through
 artifact downloads, Git and Pages bootstrap. A whole-file backup can lose a
 healthy neighboring lane on the next partial acquisition. A second lane store
 would require coordinating two publications. Solo no longer creates or reads
-`.last_success.json` copies. New Teamplay publications use Git ancestry for inspection.
+`.last_success.json` copies. Teamplay uses a separate bounded reserve in its own JSON.
 
 A validated Phase 1 file can supply its recorded Solo acquisition timestamp
 (`generated_at_utc`), ranked season, observation and warnings. This is the
@@ -69,7 +69,7 @@ A fallback cannot rescore the original rows or supply a new sample. Teamplay
 joins only current Solo lanes to Oracle and identifies each excluded lane.
 The Oracle cache, professional scoring, thresholds and season are unchanged.
 See the [publication policy](ARCHITECTURE.md#publication-policy) for professional
-outages. Historical Teamplay recovery is deferred to Phase 4.
+outages. [Teamplay recovery](TEAMPLAY_RECOVERY.md) preserves original joins separately.
 
 ## Generation and failure handling
 

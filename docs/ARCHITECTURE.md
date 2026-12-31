@@ -60,8 +60,9 @@ at least five combined professional picks and bans. Teamplay v3 pick ranking
 asks “What should we pick/value?”; the separate denial ranking asks “What should
 we deny?” Ban evidence receives role-specific credit through role pick share.
 The stored lane arrays retain pick order, with separate ban scores and ranks.
-Teamplay omits a lane with historical or missing Solo evidence, labels its
-absence and continues to rank unaffected lanes.
+New Teamplay calculations exclude historical or missing Solo inputs.
+[Teamplay recovery](TEAMPLAY_RECOVERY.md) can serve the last validated
+picks and bans separately while preserving the current classification.
 
 See [Data Schema](DATA_SCHEMA.md#teamplay-recommended-bans) for the scoring
 formulas, eligibility, tie breakers, and frontend Recommended Bans behavior.
@@ -167,9 +168,9 @@ The [publisher](../tools/scraper/src/loltee_scraper/publish_teamplay.py)
 checks the selected file against its resolution report. It isolates computed
 results in memory, checks joins, reloads the original Solo files, compares
 digests and writes a new directory with a new manifest. It renames that
-directory into the empty output location. No previous Teamplay files or
-backups are merged. The final validator checks all 144 entries and protects
-prior Solo timestamps. Separate digest checks bind the writer and Pages build
+directory into the empty output location. Before sealing it resolves a
+separate historical presentation from validated origins. The final validator
+checks all 144 entries and protects original Solo and Teamplay evidence. Separate digest checks bind the writer and Pages build
 to the same validated bytes. The history writer checks its own input digest,
 manifest, acquisition day, batch, scoring revision and current main.
 
@@ -186,38 +187,10 @@ Every successful snapshot push adds a normal Git descendant. When only Pages
 can supply a validated parent for a full refresh, transfer that recovery once,
 recheck its digest and matrix and commit it as an ancestor in the writer's
 local checkout. A single push publishes the final tip. This also protects the
-only surviving ranking if the first replacement is degraded. To locate the
-last usable Teamplay revision after consecutive outages, fetch full
-`production-data` history and examine ancestors newest first in a temporary
-directory. From the repository root run the following in Bash.
+only surviving ranking if the first replacement is degraded.
 
-```bash
-set -euo pipefail
-git fetch origin production-data:refs/remotes/origin/production-data
-scratch=$(mktemp -d)
-for revision in $(git rev-list --first-parent origin/production-data); do
-  mkdir "$scratch/$revision"
-  git archive "$revision" data | tar -x -C "$scratch/$revision"
-  if python3 .github/scripts/validate-production-data.py --previous --require-teamplay \
-      --root "$scratch/$revision/data" --regions na lan las \
-      --tiers iron bronze silver gold platinum emerald diamond master \
-      --windows current 7d 14d --lanes top jungle middle bottom support; then
-    echo "Inspect $revision and its manifest for the needed contexts"
-    break
-  fi
-done
-```
-
-This is read-only inspection. The check requires at least one usable ranking.
-Verify the specific context, acquisition dates and exclusions before further
-analysis. No ancestor is served or copied forward. Phase 4 historical Teamplay
-presentation remains deferred.
-
-Prefer a targeted fix through a reviewed PR. Preserve both operational branches
-and pin their current revisions and Pages contents. Before reverting a reader
-or validator, run that revision's validator and browser against those exact
-files, including mixed Solo lanes and declarations. An older reader can show
-an invalid Draft for a declared outage. If incompatible, keep the new contract
-until a compatible validated generation exists. Verify automatic deployment,
-the selected snapshot and the next eligible history write. Never reset a
-branch, replay observations or copy an older Teamplay ranking into newer Solo.
+See [Teamplay recovery and rollback](TEAMPLAY_RECOVERY.md) for first-parent
+search, validation commands, migration boundaries and forward repair. Keep the
+operational history intact and verify both the reader and validator before
+changing either. Older Angular can read the current attempt, but the Phase 3
+validator rejects the extended manifest.

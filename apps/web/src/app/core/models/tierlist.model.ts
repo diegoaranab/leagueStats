@@ -61,6 +61,8 @@ export interface TierlistMeta {
   mode?: 'solo' | 'teamplay';
   availability?: TeamplayAvailability;
   oracle_season?: number;
+  empty_lanes?: Partial<Record<Lane, 'solo_unavailable' | 'no_eligible_pro'>>;
+  difficulty_observation?: { batch: string; date: string; source: string };
   ranked_season?: number;
   lane_states?: Record<Lane, SoloLaneState>;
   source?: string;
@@ -144,7 +146,21 @@ export interface Champion {
   badges?: string[];
 }
 
+export interface TeamplayOrigin {
+  team: TierlistDataset;
+  solo: TierlistDataset;
+  origin: { teamplay_sha256: string; solo_sha256: string; basis_sha256: string };
+}
+
+export interface TeamplayRecovery {
+  version: 1;
+  sources: TeamplayOrigin[];
+  display: Partial<Record<Lane, number>>;
+  basis: Record<Lane, { picks: number; bans: number }> | null;
+}
+
 export interface TierlistDataset {
+  recovery?: TeamplayRecovery;
   meta: TierlistMeta;
   data: Partial<Record<Lane, Champion[]>>;
 }
@@ -164,6 +180,7 @@ export interface DataManifest {
     mode: 'solo' | 'teamplay';
     availability?: TeamplayAvailability;
     sha256?: string;
+    recovery?: { version: 1; served_count: number; historical_lanes: Lane[] };
     region: Region;
     tier: Tier;
     window: WindowKey;

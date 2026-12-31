@@ -46,7 +46,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
         with:
-          fetch-depth: 0
+          fetch-depth: 2
 
       - name: Resolve deployed Pages configuration
         id: pages
@@ -277,11 +277,14 @@ jobs:
       - name: Assemble isolated Teamplay publication
         if: steps.data_source.outputs.refresh == 'true'
         env:
+          PRODUCTION_BASE: ${{ steps.data_source.outputs.base || 'invalid' }}
+          PREVIOUS_DIGEST: ${{ steps.data_source.outputs.previous_digest }}
           SOLO_DIGEST: ${{ steps.solo.outputs.digest }}
         run: |
           set -euo pipefail
           bash .github/scripts/matrix-digest.sh "$RUNNER_TEMP/solo-input" "$SOLO_DIGEST"
-          python -m loltee_scraper.publish_teamplay \
+          source .github/scripts/teamplay-recovery.sh
+          python -m loltee_scraper.publish_teamplay "${recovery[@]}" \
             --oe-csv "$ORACLE_CSV_PATH" \
             --solo-root "$RUNNER_TEMP/solo-input" \
             --output-root "$SOLO_OUTPUT_ROOT" \
@@ -390,7 +393,7 @@ jobs:
 
           case "$lookup_status" in
             0)
-              git fetch --no-tags origin production-data
+              git fetch --no-tags --depth=1 origin production-data
               if [[ "$(git rev-parse FETCH_HEAD)" != "$SNAPSHOT_BASE" ]]; then
                 echo "Production data changed after recovery" >&2
                 exit 1
