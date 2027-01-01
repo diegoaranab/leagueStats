@@ -80,13 +80,16 @@ gitignored. The results route uses query state for `mode`, `region`, `tier`,
 `window`, `lane`, and `sort`. Mode chooses the dataset family; lane and sorting
 operate on the loaded data. The responsive lane selector supports mobile use.
 Recommended Bans show up to three champions from the selected pool, independently
-of Difficulty and Sort.
+of Difficulty and Sort. [Results evidence](RESULTS_EVIDENCE.md) resolves
+the original ranking and acquisition for each selected role. Only older
+current Teamplay rankings may need an optional local Solo read on demand.
 
 ## CI and deployment
 
 [PR Validation](../.github/workflows/pr-validation.yml) runs on pull requests
 targeting `main` and supports manual dispatch. It runs Python offline unit tests,
-Python compile validation, and an Angular production build. It performs no
+Python compile validation, deterministic Node checks for role evidence and
+an Angular production build. It performs no
 scraping, deployment, or history writes. A newer run cancels an older run for
 the same PR/ref.
 

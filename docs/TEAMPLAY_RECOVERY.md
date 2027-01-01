@@ -23,7 +23,8 @@ Results derives one display pool before sorting or filtering. It shows
 the original ranking date, previous season when applicable, current reason
 and a dated Draft. Expand the notice for UTC times, coverage and a path to
 Solo. A historical current-patch ranking describes the patch at that date.
-The pro patches and latest pro match describe a separate clock. Mixed
+The latest valid Oracle file record and the latest included match use
+[separate scopes](DATA_SCHEMA.md#competitive-sample-and-solo-inputs). Mixed
 sources disable the five-role calculation. An all-current or complete
 historical pool still goes through the existing optimal Easy assignment.
 HTTP and malformed responses use the normal request handling. Retry only
@@ -115,3 +116,11 @@ and migration that preserves the reserves and demonstrates compatibility
 before deployment. Never strip history in place, force a push, backdate a
 sample or replay a historical CSV. Verify the next Pages release, branch
 tip, and eligible Solo history write independently.
+
+Phase 5 adds optional provenance to v1. For a UI rollback the Phase 4 reader
+can still resolve these datasets. Keep the compatible publisher **and**
+validator, including the validation code used for snapshots, previews,
+Pages recovery and hidden originals. Phase 4's strict metadata allowlist
+rejects the new shapes. Reverting only the writer would also discard the new
+facts on subsequent generations. Rehearse `--previous` and `--generated`
+with `--protect-root` on isolated copies before changing production.

@@ -54,7 +54,7 @@ Top-level shape:
 - `oracle_source`: string (live endpoint name or `cache`)
 - `oracle_downloaded_at`: ISO timestamp | null (when LeagueStats retrieved this exact CSV)
 - `oracle_selected_at`: ISO timestamp (when this workflow selected the source)
-- `oracle_last_match_at`: ISO timestamp | null (newest professional match in the CSV)
+- `oracle_last_match_at`: ISO timestamp | null (newest valid record in the file before competitive filtering)
 - `oracle_download_age_seconds`: number | null
 - `oracle_data_age_seconds`: number | null
 - `oracle_content_changed`: boolean | null
@@ -67,6 +67,31 @@ Top-level shape:
 - `teamplay_ban_score_formula`: string (see below)
 - `ban_credit_mode`: string
 - `eligibility_rule`: string
+
+## Competitive sample and Solo inputs
+
+New dated Teamplay calculations add two independent facts to `meta`.
+The [Results field map](RESULTS_EVIDENCE.md) describes their presentation.
+
+- `professional_sample` accompanies computed positive coverage, including
+  declarations that retain that coverage. Its exact keys are `last_match_at`
+  (maximum UTC timestamp among eligible records), `leagues` (sorted unique
+  represented subset of configured `leagues_used`) and `incomplete_records`
+  (boolean from the same slice). These values use the same validated rows as
+  the distinct game IDs in `total_games_filtered`, after league and patch
+  selection and before champion slot and ban deduplication. No raw rows ship.
+  The date must belong to the selected Oracle season and be no later than
+  `oracle_last_match_at`. All contexts in one publication agree on this sample.
+- `solo_inputs` appears on rankings with the new sample. Each fresh Solo lane,
+  including a lane with no qualifying professional picks, maps to exactly
+  `acquired_at_utc` and `source` from its original observation. Context,
+  ranked season and batch are already bound by the paired files.
+  Non-fresh lanes have no entry. Placeholders carry no ladder inputs.
+
+Earlier v1 publications omit both fields. The validator checks the full new
+shape when present, including hidden reserves. The manifest dataset digest
+and the origin team digest cover the new fields. The recovery version, basis,
+selection rules, pre-existing hashes and stored originals stay unchanged.
 
 ## Lane provenance
 

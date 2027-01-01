@@ -62,6 +62,18 @@ class OracleTeamplaySnapshot:
     warnings: List[str]
     duplicate_pick_rows_skipped: int
     duplicate_bans_skipped: int
+    last_match_at: datetime | None = None
+    represented_leagues: tuple[str, ...] = ()
+
+    def sample(self) -> dict:
+        """Undated local fixtures cannot establish competitive chronology."""
+        if self.last_match_at is None:
+            return {}
+        return {"professional_sample": {
+            "last_match_at": self.last_match_at.isoformat(),
+            "leagues": list(self.represented_leagues),
+            "incomplete_records": self.is_partial,
+        }}
 
 
 def normalize_champion_key(name: str) -> str:
@@ -89,7 +101,7 @@ def parse_result_flag(value: str) -> Optional[int]:
 def _competitive_rows(
     reader: csv.DictReader, leagues: set[str], expected_year: int | None, not_after: datetime,
     *, patches: set[str] | None = None, rejected: Counter[str] | None = None,
-) -> Iterator[dict]:
+) -> Iterator[tuple[dict, datetime | None]]:
     # Only the exact undated local fixture schema may omit dates. Both
     # production entry points explicitly supply the configured year.
     legacy = expected_year is None and set(reader.fieldnames or ()) == REQUIRED_COLUMNS - {"year", "date"}
@@ -99,9 +111,9 @@ def _competitive_rows(
             continue
         if patches is not None and clean_text(row.get("patch")) not in patches:
             continue
-        reason, _ = classify_row(row, expected_year=year, not_after=not_after, legacy_fixture=legacy)
+        reason, match_at = classify_row(row, expected_year=year, not_after=not_after, legacy_fixture=legacy)
         if reason is None:
-            yield row
+            yield row, match_at
         elif rejected is not None:
             rejected[reason] += 1
 
@@ -120,7 +132,7 @@ def select_latest_patches(
 
     with csv_path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle, strict=True)
-        for row in _competitive_rows(reader, allowed_leagues, expected_year, not_after):
+        for row, _ in _competitive_rows(reader, allowed_leagues, expected_year, not_after):
             patches.add(clean_text(row["patch"]))
 
     return sorted(patches, key=parse_patch_key)[-patch_count:]
@@ -145,6 +157,8 @@ def load_oracle_teamplay_snapshot(
     allowed_patches = set(patches_used)
 
     games_filtered = set()
+    last_match_at = None
+    represented = set()
     rejected = Counter()
     pick_slot_seen = set()
     ban_seen = set()
@@ -160,11 +174,16 @@ def load_oracle_teamplay_snapshot(
 
     with csv_path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle, strict=True)
-        for row in _competitive_rows(
+        for row, match_at in _competitive_rows(
             reader, allowed_leagues, expected_year, not_after, patches=allowed_patches, rejected=rejected,
         ):
             gameid = clean_text(row["gameid"])
+            # Eligibility is shared with the game denominator. Slot and ban
+            # deduplication below affect champion statistics only.
             games_filtered.add(gameid)
+            represented.add(clean_text(row["league"]))
+            if match_at is not None and (last_match_at is None or match_at > last_match_at):
+                last_match_at = match_at
 
             completeness = clean_text(row.get("datacompleteness", "")).lower()
             if completeness and completeness != "complete":
@@ -284,6 +303,8 @@ def load_oracle_teamplay_snapshot(
         leagues_used=leagues_used,
         patches_used=patches_used,
         total_games_filtered=total_games_filtered,
+        last_match_at=last_match_at,
+        represented_leagues=tuple(sorted(represented)),
         role_stats=role_stats,
         champion_stats=champion_stats,
         lane_max_role_pick_rate=lane_max_role_pick_rate,

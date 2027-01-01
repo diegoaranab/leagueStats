@@ -92,6 +92,16 @@ the cold search and why a full validator rollback needs a compatibility plan.
 Run the complete validator with `--generated` and the same replacement guards
 before any upload. See the [decision table and rollback](../../docs/ARCHITECTURE.md#publication-policy).
 
+### Sample provenance
+
+The aggregation pass keeps the UTC maximum and represented leagues alongside
+the distinct filtered game IDs. The original file timestamp and configured
+leagues remain separate. The publisher checks the [additive fields](../../docs/DATA_SCHEMA.md#competitive-sample-and-solo-inputs)
+across the matrix, including Solo acquisition against each fresh input.
+Undated local fixtures cannot supply a last included match. Run the offline
+suite and [rollback checks](../../docs/TEAMPLAY_RECOVERY.md#verification-and-rollback)
+before publishing changes.
+
 ### Oracle season change
 
 `src/loltee_scraper/oracle_season.py` selects the active year explicitly.

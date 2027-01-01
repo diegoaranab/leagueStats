@@ -70,7 +70,7 @@ def compute(inputs: dict, csv: Path, metadata: dict) -> dict:
             failure = BUILD_FAILED
 
     if not failure:
-        coverage = {key: getattr(pro, key) for key in COVERAGE}
+        coverage = {key: getattr(pro, key) for key in COVERAGE} | pro.sample()
         staged = {}
         for path, solo in inputs.items():
             context = {key: solo["meta"][key] for key in ("region", "tier", "window")}

@@ -76,6 +76,11 @@
       }
     </dl>
 
+    @if (detailsOpen) {
+      <p class="history-note">
+        {{ difficultyExplanation(champion, minSamples) }}
+      </p>
+    }
     @if (mode === 'teamplay' && visibleBadges.length) {
       <p class="badge-row">{{ visibleBadges.join(' · ') }}</p>
     }
