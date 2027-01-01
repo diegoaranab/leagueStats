@@ -1,7 +1,7 @@
 {
   "meta": {
     "source": "loltee_scraper",
-    "generated_at_utc": "2026-12-31T20:56:09.059200+00:00"
+    "generated_at_utc": "2027-01-01T08:17:14.851858+00:00"
   },
   "supported": {
     "regions": [
@@ -44,12 +44,12 @@
       "window": "current",
       "path": "/data/na/iron/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:00:57.217149+00:00",
+      "generated_at_utc": "2027-01-01T07:21:40.808166+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 66,
-      "sha256": "d6d4adeb8335d5a666446750e9161a46121304972274ff0610872ba0ad008b61"
+      "champion_count": 68,
+      "sha256": "e3631d87ef1935bd3afdef5da950308c6ce36c9bb9991894cb4b9bf40f74d00d"
     },
     {
       "mode": "solo",
@@ -58,12 +58,12 @@
       "window": "7d",
       "path": "/data/na/iron/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:01:38.073040+00:00",
+      "generated_at_utc": "2027-01-01T07:22:21.320760+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 86,
-      "sha256": "9354332cd74c40d308bff085d797268872874b7c19ec2af26d3f48908eaab28e"
+      "champion_count": 85,
+      "sha256": "26c3dcc486479525ac477d3cf3b8e38b4ff650bbcd4ce52b52b759b456d31af7"
     },
     {
       "mode": "solo",
@@ -72,12 +72,12 @@
       "window": "14d",
       "path": "/data/na/iron/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:02:24.055787+00:00",
+      "generated_at_utc": "2027-01-01T07:23:07.268768+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 69,
-      "sha256": "2d491cd3821f4898c7143ad38e75f4ff5bc5b62c0dca8eb09c92281c0128b6a5"
+      "champion_count": 70,
+      "sha256": "29283834b9184535e85e8305f042f041f106a2f7e94fb4b1ca03ce6a2658997a"
     },
     {
       "mode": "solo",
@@ -86,12 +86,12 @@
       "window": "current",
       "path": "/data/na/bronze/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:03:19.562362+00:00",
+      "generated_at_utc": "2027-01-01T07:24:02.532970+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 98,
-      "sha256": "6f50c8b4bccf1fbe70f8bbc38b985079f678cb8c83803bc2eb3e44e58b7b0bee"
+      "champion_count": 97,
+      "sha256": "266a16b21d22d7c490e4509a6d1bb0184b3b57cab7d3e5145e13d51309faa33f"
     },
     {
       "mode": "solo",
@@ -100,12 +100,12 @@
       "window": "7d",
       "path": "/data/na/bronze/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:04:07.766995+00:00",
+      "generated_at_utc": "2027-01-01T07:24:50.032939+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 90,
-      "sha256": "c92fe3d59e9e97dd50a637d2a079be97278cdfb23a850814e7d0e2724e443340"
+      "champion_count": 93,
+      "sha256": "e3fb07062c1bb0150de1e01914a042c7057d54f719a27317c1a70ba3100ca98f"
     },
     {
       "mode": "solo",
@@ -114,12 +114,12 @@
       "window": "14d",
       "path": "/data/na/bronze/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:05:00.604312+00:00",
+      "generated_at_utc": "2027-01-01T07:25:42.604873+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 91,
-      "sha256": "3a81cc2255f79d6ef78a51893aaf1aa170f19fe1ac59234b75a74ba1f47df631"
+      "champion_count": 97,
+      "sha256": "b47003fc95d1da7b59e6ad22b1dc43c8886e01eb538ed9577dff2181f7b2346b"
     },
     {
       "mode": "solo",
@@ -128,12 +128,12 @@
       "window": "current",
       "path": "/data/na/silver/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:05:55.679441+00:00",
+      "generated_at_utc": "2027-01-01T07:26:39.219972+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 104,
-      "sha256": "e014ae5b12d7124299bf27717979ac13cf58e0c57ae3c6dcf78fb1f63032fdd4"
+      "champion_count": 109,
+      "sha256": "5af19a32dd822e6422726ab9810c45d3e87e3a65f96f1283d82fdd4ca6aba10b"
     },
     {
       "mode": "solo",
@@ -142,12 +142,12 @@
       "window": "7d",
       "path": "/data/na/silver/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:06:45.907390+00:00",
+      "generated_at_utc": "2027-01-01T07:27:28.685691+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 105,
-      "sha256": "1b8de104cc26c033b4fd0542e1b38e210379088103a7dc6726bb64b135a5db86"
+      "champion_count": 104,
+      "sha256": "60029041f882b747d0d0ee93faebcb3e22cb69eca35dab0c235894e458825484"
     },
     {
       "mode": "solo",
@@ -156,12 +156,12 @@
       "window": "14d",
       "path": "/data/na/silver/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:07:40.295248+00:00",
+      "generated_at_utc": "2027-01-01T07:28:24.603645+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 104,
-      "sha256": "a75d184747024a97f495fb948329ec3fb3817ef2293c5f731cf27ba9dd6635c1"
+      "champion_count": 103,
+      "sha256": "b151551145e8dc084643549ca7f2d9af4d58ebfbdc5c60630c286ad72596359b"
     },
     {
       "mode": "solo",
@@ -170,12 +170,12 @@
       "window": "current",
       "path": "/data/na/gold/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:08:35.637625+00:00",
+      "generated_at_utc": "2027-01-01T07:29:24.495368+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 117,
-      "sha256": "5c7ff692ddcea9be8fd8080e64a28165f223af764ccefb057e5e3f36a5cb05fe"
+      "sha256": "4f29c8f65a3f433cc716a46c72eb2052ec344b4b140f670db63b579ddf527f43"
     },
     {
       "mode": "solo",
@@ -184,12 +184,12 @@
       "window": "7d",
       "path": "/data/na/gold/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:09:26.856312+00:00",
+      "generated_at_utc": "2027-01-01T07:30:15.643070+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 103,
-      "sha256": "2fb997a73b8346eab34eed8a41bc600984516f4357c51d0a57be3da2d58456ce"
+      "champion_count": 107,
+      "sha256": "2099988e6c3c99faf33d26d0bb6a7e12e785ac5a7eb3810532f0df07aa6e98ae"
     },
     {
       "mode": "solo",
@@ -198,12 +198,12 @@
       "window": "14d",
       "path": "/data/na/gold/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:10:20.695685+00:00",
+      "generated_at_utc": "2027-01-01T07:31:09.537444+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 110,
-      "sha256": "659c190eb1b83ecfd7719aab5abb270aa49c35884993a733c578f26a81de5ba3"
+      "champion_count": 109,
+      "sha256": "f51e9221f4a9343ce2d3b6065929ae735655ba87d090d29bcc2d201e37360369"
     },
     {
       "mode": "solo",
@@ -212,12 +212,12 @@
       "window": "current",
       "path": "/data/na/platinum/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:11:13.344277+00:00",
+      "generated_at_utc": "2027-01-01T07:32:02.759828+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 131,
-      "sha256": "6be35c8f86ca73cb469ca5ac8c167158dd9b9a2bb7b686678a95f0b80e6ba802"
+      "champion_count": 127,
+      "sha256": "40607ce0d574c5601978c1d70610bb3fe4fe30d9ebf8bd6f922565565d9cc68e"
     },
     {
       "mode": "solo",
@@ -226,12 +226,12 @@
       "window": "7d",
       "path": "/data/na/platinum/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:12:04.700033+00:00",
+      "generated_at_utc": "2027-01-01T07:32:52.061537+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 120,
-      "sha256": "544fc652b773ed2c75fce60766ad60b69f3582ffe01a907022be06ef5afefc78"
+      "champion_count": 122,
+      "sha256": "5ed3d3f80df7c5eb04ecd24800e798b92cc34702c17b9c9aee9756ef3ca0d619"
     },
     {
       "mode": "solo",
@@ -240,12 +240,12 @@
       "window": "14d",
       "path": "/data/na/platinum/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:12:57.416907+00:00",
+      "generated_at_utc": "2027-01-01T07:33:45.093645+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 121,
-      "sha256": "997c29139b3c51d1bbc69614217f6eda127233c90cce03bc49230cf757c028f4"
+      "champion_count": 124,
+      "sha256": "613c9622244ea66e25317ae2b76b05066831fd61d67e8a566c356c8e82eac1c9"
     },
     {
       "mode": "solo",
@@ -254,12 +254,12 @@
       "window": "current",
       "path": "/data/na/emerald/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:13:49.183036+00:00",
+      "generated_at_utc": "2027-01-01T07:34:37.039898+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 135,
-      "sha256": "f807f8509822a36dc6f5b81e83faf2fed87bef4ec67d30b56fa405b18b02d963"
+      "sha256": "2680caf72bdcf28e1d2eeb4f525ad9a64651f959000508803e08d3a43d9fa762"
     },
     {
       "mode": "solo",
@@ -268,12 +268,12 @@
       "window": "7d",
       "path": "/data/na/emerald/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:14:38.085572+00:00",
+      "generated_at_utc": "2027-01-01T07:35:29.221457+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 116,
-      "sha256": "41fff06eac3eda8e2545afea22f94a067d22577600b858b01298973a39bd423a"
+      "champion_count": 119,
+      "sha256": "b4183d575581e46d8fd13eb9397d3a2070a69edac080de46be9a3112dfa80332"
     },
     {
       "mode": "solo",
@@ -282,12 +282,12 @@
       "window": "14d",
       "path": "/data/na/emerald/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:15:28.563138+00:00",
+      "generated_at_utc": "2027-01-01T07:36:24.684807+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 133,
-      "sha256": "2ee5fa2c1ed326bc24503fe2d2f1a860726146416b8db0719579212a432b08e9"
+      "champion_count": 134,
+      "sha256": "8518e9e8c6610d73ee690fb25210ed71792e3bf647c8e293aa1a244696cc7def"
     },
     {
       "mode": "solo",
@@ -296,12 +296,12 @@
       "window": "current",
       "path": "/data/na/diamond/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:16:19.000827+00:00",
+      "generated_at_utc": "2027-01-01T07:37:15.073593+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 135,
-      "sha256": "782483de48192d9e7e637d8cb3c809993a20be4b8ceb36777e9b5442c2dfb31d"
+      "champion_count": 133,
+      "sha256": "11b61bc631fc650197dd231fb684dc799abaa607d6b5a85b443d70a7fa62289f"
     },
     {
       "mode": "solo",
@@ -310,12 +310,12 @@
       "window": "7d",
       "path": "/data/na/diamond/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:17:01.473245+00:00",
+      "generated_at_utc": "2027-01-01T07:37:57.969974+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 114,
-      "sha256": "7c728898afec66d50c9aed44a4d90e6fba1e6a1acbc2b434eed657832e1c3bb1"
+      "champion_count": 112,
+      "sha256": "cefd3625481e6776e58a1a658401122302ef11a8d158354dfae82fffa8c89158"
     },
     {
       "mode": "solo",
@@ -324,12 +324,12 @@
       "window": "14d",
       "path": "/data/na/diamond/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:17:52.124273+00:00",
+      "generated_at_utc": "2027-01-01T07:38:47.962719+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 121,
-      "sha256": "13d589034999141ded9d70f115477e4002d4440afa48bc640b20fb91ac83ab4f"
+      "champion_count": 123,
+      "sha256": "303c51554be842ba5684bba80fc4aea1c4195f7c88bb86e48c181e5426251ed2"
     },
     {
       "mode": "solo",
@@ -338,12 +338,12 @@
       "window": "current",
       "path": "/data/na/master/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:18:42.483701+00:00",
+      "generated_at_utc": "2027-01-01T07:39:38.049591+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 123,
-      "sha256": "95ba8ad78b5deafac82b3317d528a1516e29373e0260a3b28fc4571ad68b3e1a"
+      "champion_count": 126,
+      "sha256": "80cbe519f205efbc362d91083135dc2441b21a1cfd4403d4c76ccd46783659de"
     },
     {
       "mode": "solo",
@@ -352,12 +352,12 @@
       "window": "7d",
       "path": "/data/na/master/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:19:23.983009+00:00",
+      "generated_at_utc": "2027-01-01T07:40:19.653941+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 110,
-      "sha256": "2acdb3ce5acf73c1704bdfc337c229bf84061340eab8fd88ba8e6031c7a2395c"
+      "champion_count": 108,
+      "sha256": "ccfabbfd6b654ee8ef7916ef286f6bbb41ee5d025d48e2809c1558141d3b5a66"
     },
     {
       "mode": "solo",
@@ -366,12 +366,12 @@
       "window": "14d",
       "path": "/data/na/master/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:20:10.064901+00:00",
+      "generated_at_utc": "2027-01-01T07:41:05.476386+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 117,
-      "sha256": "734e40e5797bf11778ee525192e034acb0bd04f5b30defe19f5917e0751a91b7"
+      "champion_count": 118,
+      "sha256": "21e6132e8c72d7b79cc1f613c64bae047a044d2f5e897d6a574174457e935cfd"
     },
     {
       "mode": "solo",
@@ -380,12 +380,12 @@
       "window": "current",
       "path": "/data/lan/iron/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:20:52.457196+00:00",
+      "generated_at_utc": "2027-01-01T07:41:47.821364+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 84,
-      "sha256": "1fd356447a72ca1566bba898d376d414d737330ec38a2f8b7a5b1751af64f145"
+      "champion_count": 82,
+      "sha256": "afcd9457fc81709dab81cd356bcb8fc79d7eb287b91702fc03b77021cba2069b"
     },
     {
       "mode": "solo",
@@ -394,14 +394,14 @@
       "window": "7d",
       "path": "/data/lan/iron/7d.json",
       "status": "partial",
-      "generated_at_utc": "2026-12-31T20:21:43.047934+00:00",
+      "generated_at_utc": "2027-01-01T07:42:38.170449+00:00",
       "is_partial": true,
       "failed_lanes": [],
       "warnings": [
         "Lane bottom failed after 3 attempts (incomplete_load)."
       ],
-      "champion_count": 70,
-      "sha256": "74bb334d898cf51cb35739e09a392988b9c6934e8de5fca0a93256123fe30ec9"
+      "champion_count": 72,
+      "sha256": "d7c9c4d3ee11c1262e28a8c438f9cebf1761646242a938334b2f17bf6a3f88d8"
     },
     {
       "mode": "solo",
@@ -410,12 +410,12 @@
       "window": "14d",
       "path": "/data/lan/iron/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:22:22.490276+00:00",
+      "generated_at_utc": "2027-01-01T07:43:16.998865+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 82,
-      "sha256": "67e0e4e87d3343ef4d25e9bfb14c7f1cdfca4322abccdaf2fec82f55006ab1d0"
+      "sha256": "ac02dcfbfef30d94b9ff984ddf3d45b3b1ae0ee55317deab41e07a62bf1bc853"
     },
     {
       "mode": "solo",
@@ -424,12 +424,12 @@
       "window": "current",
       "path": "/data/lan/bronze/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:23:10.688818+00:00",
+      "generated_at_utc": "2027-01-01T07:44:05.917181+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 88,
-      "sha256": "748f7e1d72f359bba3e101f74dbff7816be77dd830d98b76670d7b3b1791ff06"
+      "champion_count": 85,
+      "sha256": "3519cf4e927098a2abc1a8a2ede0d01fda032f565ad1dd9362f3a56b4f490ad7"
     },
     {
       "mode": "solo",
@@ -438,12 +438,12 @@
       "window": "7d",
       "path": "/data/lan/bronze/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:23:52.830818+00:00",
+      "generated_at_utc": "2027-01-01T07:44:48.056818+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 89,
-      "sha256": "fc16f2aa2aee9ac6fd5885ea06f37849f04abda5f8a1ca850849897cd730942f"
+      "champion_count": 90,
+      "sha256": "b7f0d8ae3809d663370686a8c9af2361c29760dbaf054c128ddf8b9df198b7bc"
     },
     {
       "mode": "solo",
@@ -452,12 +452,12 @@
       "window": "14d",
       "path": "/data/lan/bronze/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:24:38.147011+00:00",
+      "generated_at_utc": "2027-01-01T07:45:33.362581+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 92,
-      "sha256": "4efde452352073943bda37d9f4427be607a8f3c93dec6a51050b7e088ca81e37"
+      "champion_count": 93,
+      "sha256": "d66ad339f4dcd006c43083a17c294d5a05bdce7762c09c901e89eeeffa63833b"
     },
     {
       "mode": "solo",
@@ -466,12 +466,12 @@
       "window": "current",
       "path": "/data/lan/silver/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:25:28.771876+00:00",
+      "generated_at_utc": "2027-01-01T07:46:24.606618+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 89,
-      "sha256": "0b3b5f17c9c1f55db0200a6468102b352df4a748dde66bb41387166cc51f99a7"
+      "champion_count": 90,
+      "sha256": "2fc6c33cc3db47606aadab9aedf77aeb487d67a0a6dd6ab1f49b1a11bd869e67"
     },
     {
       "mode": "solo",
@@ -480,12 +480,12 @@
       "window": "7d",
       "path": "/data/lan/silver/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:26:11.649666+00:00",
+      "generated_at_utc": "2027-01-01T07:47:07.613237+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 92,
-      "sha256": "54e24221ab4bf8369d9921acd927668016338522c72d59b06cd1e7c87a7fd1e9"
+      "champion_count": 89,
+      "sha256": "c6bee4d73594d18c573331511b38fa7bc9f207b35428f6a6c46a0920ba875cee"
     },
     {
       "mode": "solo",
@@ -494,12 +494,12 @@
       "window": "14d",
       "path": "/data/lan/silver/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:26:58.179779+00:00",
+      "generated_at_utc": "2027-01-01T07:47:58.184427+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 96,
-      "sha256": "a6c907125cbda79960bc6f7e3c62c62ae7ac91562b3e3181cd6f456d231ca7c9"
+      "champion_count": 90,
+      "sha256": "d98339569e41f865e2d19d7e22a1a6f846e0c40253bcfd51d55d0992ec3c7be7"
     },
     {
       "mode": "solo",
@@ -508,12 +508,12 @@
       "window": "current",
       "path": "/data/lan/gold/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:27:46.925366+00:00",
+      "generated_at_utc": "2027-01-01T07:48:47.930370+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 104,
-      "sha256": "c0a755bead3e0c8618b864d10e78fda479a0d5c7d3104e653b17279902179fea"
+      "champion_count": 107,
+      "sha256": "1e2e217beb80c195e489bf6ecd9d12c3f99819043c24b163848a78a63a8f22e4"
     },
     {
       "mode": "solo",
@@ -522,12 +522,12 @@
       "window": "7d",
       "path": "/data/lan/gold/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:28:29.893962+00:00",
+      "generated_at_utc": "2027-01-01T07:49:33.056628+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 95,
-      "sha256": "2ee5dac874d9cdecfcca6389da2bb0b5b0e4639052c5954cc66dca9c36b4cb54"
+      "champion_count": 98,
+      "sha256": "67a02484a9b9449d4f96622345299e740d5d8300c5bf00aca12dda4b540cd1cd"
     },
     {
       "mode": "solo",
@@ -536,12 +536,12 @@
       "window": "14d",
       "path": "/data/lan/gold/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:29:17.721344+00:00",
+      "generated_at_utc": "2027-01-01T07:50:21.342568+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 104,
-      "sha256": "a6c63dd15bf42b32555adb2832f19880608b68bb5de9124b65027641dfaa492c"
+      "sha256": "f342e32387719344aa66c72918a48e0b9f1e2f6029b381b5519cbd617000435e"
     },
     {
       "mode": "solo",
@@ -550,12 +550,12 @@
       "window": "current",
       "path": "/data/lan/platinum/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:30:07.675844+00:00",
+      "generated_at_utc": "2027-01-01T07:51:11.361712+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 106,
-      "sha256": "59eb4c3d93a39f2b1213a5f7f751463c7ab26fb95d4ebb85aed50ca435888f3f"
+      "sha256": "5d02c0600133dd0c06df948de3a1039e522b601493c00a4b2860e1beaddd81b5"
     },
     {
       "mode": "solo",
@@ -564,12 +564,12 @@
       "window": "7d",
       "path": "/data/lan/platinum/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:30:50.622035+00:00",
+      "generated_at_utc": "2027-01-01T07:51:54.724835+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 107,
-      "sha256": "039191d3818155bbe88adf0988b93c47d007088b615508ba7cdaf5fa99537f44"
+      "champion_count": 103,
+      "sha256": "024445e67f9aed024e66bc8b1e4d307babac9d06b6c821d3a5070d919365a5e2"
     },
     {
       "mode": "solo",
@@ -578,12 +578,12 @@
       "window": "14d",
       "path": "/data/lan/platinum/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:31:37.897352+00:00",
+      "generated_at_utc": "2027-01-01T07:52:41.988141+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 106,
-      "sha256": "a058327f9d69eb6988a021845d627946038f41a924a4bfef17393cf68ffb74a9"
+      "champion_count": 104,
+      "sha256": "0011e37d787d5d82723d4411faea866394fe32b38506f5997d11d1e4b7fdcddd"
     },
     {
       "mode": "solo",
@@ -592,12 +592,12 @@
       "window": "current",
       "path": "/data/lan/emerald/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:32:25.583015+00:00",
+      "generated_at_utc": "2027-01-01T07:53:29.159198+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 112,
-      "sha256": "3a50eb09ad5fb442a17edf55b54b507ee1626b780acb954a15c57bae67e098f0"
+      "champion_count": 110,
+      "sha256": "de565cc193953b1dca7dafad7ac68d32468c496f90cbc7446e0ab985373e0674"
     },
     {
       "mode": "solo",
@@ -606,12 +606,12 @@
       "window": "7d",
       "path": "/data/lan/emerald/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:33:09.034343+00:00",
+      "generated_at_utc": "2027-01-01T07:54:12.635022+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 104,
-      "sha256": "28d38536250cb55446d95c89b04c0e1f571b6846c88d88ff3e674ea11e781f1d"
+      "champion_count": 106,
+      "sha256": "dd1153126af0c3ef16a0d4979004d8145c255db103efeee7290f9358f841405c"
     },
     {
       "mode": "solo",
@@ -620,12 +620,12 @@
       "window": "14d",
       "path": "/data/lan/emerald/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:33:55.040892+00:00",
+      "generated_at_utc": "2027-01-01T07:54:57.712466+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 113,
-      "sha256": "70c73e619a39a11d68bcb6f36c5bfd79e39c16c59e35c00e9e7edade0e642ce5"
+      "champion_count": 111,
+      "sha256": "83c4cb77a3578d78704759e750980b6f5774ae08e68f47d44ba722b1cc36fc90"
     },
     {
       "mode": "solo",
@@ -634,12 +634,12 @@
       "window": "current",
       "path": "/data/lan/diamond/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:34:40.393521+00:00",
+      "generated_at_utc": "2027-01-01T07:55:43.654436+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 113,
-      "sha256": "cca989301754781252f786c36cdabc86b4723c837ddcdabdfee61972de87c6ba"
+      "sha256": "a9d43efc8577cfbadabfd53aa3236b4876e4b00f69e626ddd65408cf65853104"
     },
     {
       "mode": "solo",
@@ -648,12 +648,12 @@
       "window": "7d",
       "path": "/data/lan/diamond/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:35:20.061505+00:00",
+      "generated_at_utc": "2027-01-01T07:56:23.051594+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 93,
-      "sha256": "b8670b563fc7af80a0960054a6f389338e435357391aa0b189492c87f7d5436f"
+      "champion_count": 92,
+      "sha256": "6a6975fb0b350e72b9ca2eafa244adf49956216a8da7aea030f8420f713084dd"
     },
     {
       "mode": "solo",
@@ -662,12 +662,12 @@
       "window": "14d",
       "path": "/data/lan/diamond/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:36:03.981153+00:00",
+      "generated_at_utc": "2027-01-01T07:57:05.985384+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 105,
-      "sha256": "5ba96665cf77e9cf829da05adffb356c424b7c42f75aee04eb0cc90959c9fc18"
+      "champion_count": 107,
+      "sha256": "d1a3af192e9fd09759e613e171739d40be59868c87c3a2217148feb4b900f687"
     },
     {
       "mode": "solo",
@@ -676,12 +676,12 @@
       "window": "current",
       "path": "/data/lan/master/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:36:47.069977+00:00",
+      "generated_at_utc": "2027-01-01T07:57:50.530947+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 109,
-      "sha256": "2c34db562396e15ab6f8b0cdee73b25246b9c2b7d38b91855b25b8990db98b8a"
+      "sha256": "2a501ff69668064f64df6af27444f120ea1d5d9670904419d0f2b41b5feb2d97"
     },
     {
       "mode": "solo",
@@ -690,12 +690,12 @@
       "window": "7d",
       "path": "/data/lan/master/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:37:23.810784+00:00",
+      "generated_at_utc": "2027-01-01T07:58:27.943371+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 87,
-      "sha256": "ed415541c37886913305b18b86b12bdff319499cbf8bd7066fa04aee3bf95024"
+      "champion_count": 90,
+      "sha256": "baaa031aa5b8d3121c2e507ee285f22320821ae8988bb947b048b271a2aa0e05"
     },
     {
       "mode": "solo",
@@ -704,12 +704,12 @@
       "window": "14d",
       "path": "/data/lan/master/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:38:02.619132+00:00",
+      "generated_at_utc": "2027-01-01T07:59:06.607748+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 99,
-      "sha256": "13246f98757823403ca6869939148b7ee8a53ea10424610d9b5d63d7486c0627"
+      "champion_count": 98,
+      "sha256": "286b7b00b5f67e37a0f80c08ba589515e67c2e56de90ddedaabc23227815b4aa"
     },
     {
       "mode": "solo",
@@ -718,12 +718,12 @@
       "window": "current",
       "path": "/data/las/iron/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:38:44.691011+00:00",
+      "generated_at_utc": "2027-01-01T07:59:49.397646+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 70,
-      "sha256": "4411b340f9eb498971e17313ea6e06c1d7862ea1862c7169144b14144b5228d2"
+      "sha256": "fdc2aefee2368bd415fcae60e682e5770a990760c56bacec6b1f2d3292bdddaf"
     },
     {
       "mode": "solo",
@@ -732,12 +732,12 @@
       "window": "7d",
       "path": "/data/las/iron/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:39:20.617047+00:00",
+      "generated_at_utc": "2027-01-01T08:00:26.737669+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 79,
-      "sha256": "7189b55c2c614cf0c0c3472b460160e12659a106378f8fb29c564023ddb79b9a"
+      "champion_count": 81,
+      "sha256": "2ae1f90fa8954a152b1648eb9456e4902dcbd350c7f9dac43810c4ea9227783f"
     },
     {
       "mode": "solo",
@@ -746,12 +746,12 @@
       "window": "14d",
       "path": "/data/las/iron/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:39:58.736082+00:00",
+      "generated_at_utc": "2027-01-01T08:01:04.772728+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 82,
-      "sha256": "99f4ddbbf31b7d29ba7cd7ddba064a4119d9992838defea3365b7f5dbc6dc17e"
+      "sha256": "2676cd8b999566bcd123083f4ecff55f8753c992e817a0dea93bd6d4daa432db"
     },
     {
       "mode": "solo",
@@ -760,12 +760,12 @@
       "window": "current",
       "path": "/data/las/bronze/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:40:45.714314+00:00",
+      "generated_at_utc": "2027-01-01T08:01:51.205749+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 81,
-      "sha256": "6c980addce450c4472551eaea310d97711a0a16aaf057c7cef5f6ad9654f4eba"
+      "champion_count": 83,
+      "sha256": "1c89aa29774a8c39bd9cee2c197a5047e3827803a676932222df36c409fe9c04"
     },
     {
       "mode": "solo",
@@ -774,12 +774,12 @@
       "window": "7d",
       "path": "/data/las/bronze/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:41:27.077131+00:00",
+      "generated_at_utc": "2027-01-01T08:02:33.017623+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 86,
-      "sha256": "c081de9a57a44f35d8ecb733420d38bd4a935b3eb26fde8444c497034d64b285"
+      "champion_count": 85,
+      "sha256": "3f7ccbf41c2f4283730ed6887df7c645a5c59054d43432e416b403cca4a0dc96"
     },
     {
       "mode": "solo",
@@ -788,12 +788,12 @@
       "window": "14d",
       "path": "/data/las/bronze/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:42:10.888530+00:00",
+      "generated_at_utc": "2027-01-01T08:03:16.926609+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 89,
-      "sha256": "ddb5707c09f438c52da185907451de821efc64d1972529890b5da1021927ab12"
+      "sha256": "541d6eca0a14b8a6d4538641f232ba63751cf6a791e8887c9514e9e2006071f6"
     },
     {
       "mode": "solo",
@@ -802,12 +802,12 @@
       "window": "current",
       "path": "/data/las/silver/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:43:00.871373+00:00",
+      "generated_at_utc": "2027-01-01T08:04:07.431186+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 94,
-      "sha256": "c5b8f77b221c62afb245f4d8ba66701aacc7789af9e07ef6372ac7e63902ef69"
+      "champion_count": 97,
+      "sha256": "7a71a8e4caa08f3535c5e0577f74688ea19c5cece9670ca42723839a290aadb7"
     },
     {
       "mode": "solo",
@@ -816,12 +816,12 @@
       "window": "7d",
       "path": "/data/las/silver/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:43:43.168259+00:00",
+      "generated_at_utc": "2027-01-01T08:04:49.791944+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 94,
-      "sha256": "db4fc5944f4605fd094fe7aa7230afd55fb8e769d15194f89c1f2751f35d5b7b"
+      "champion_count": 93,
+      "sha256": "c101bf7d4f395e7aac849b2fd30f1598e9f61794a5527a6df79a97dacffd9b4c"
     },
     {
       "mode": "solo",
@@ -830,12 +830,12 @@
       "window": "14d",
       "path": "/data/las/silver/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:44:29.840962+00:00",
+      "generated_at_utc": "2027-01-01T08:05:36.633969+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 100,
-      "sha256": "0bf1a296b89c4a4f87cdcca0205daf15dfd9c16d52237c8b53e54c4cfaaafe18"
+      "champion_count": 95,
+      "sha256": "92bb4872f7f0cecd53bf2a5fd29b6f1661bc7fb4617c4cb53610274122cb224f"
     },
     {
       "mode": "solo",
@@ -844,12 +844,12 @@
       "window": "current",
       "path": "/data/las/gold/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:45:19.940643+00:00",
+      "generated_at_utc": "2027-01-01T08:06:28.876894+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 102,
-      "sha256": "f7b3fbbbe0c0ee20a5b3e34fdcb7f5485a8b43c4a3836d185e327c73d9f72b4b"
+      "champion_count": 103,
+      "sha256": "fee1a2cebf97ae91c51d7f95c51d0ce8238204eaf7a42957410687303f4ebc72"
     },
     {
       "mode": "solo",
@@ -858,12 +858,12 @@
       "window": "7d",
       "path": "/data/las/gold/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:46:04.967493+00:00",
+      "generated_at_utc": "2027-01-01T08:07:13.886295+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 99,
-      "sha256": "44bf3cefcbafe3ae3f42fd59af431b2476478b38a58912fed92c27993d1e621d"
+      "sha256": "04f50ba12c8c72b139bb0510b126c4a059fcae50a49592c303a088a7b5b3993f"
     },
     {
       "mode": "solo",
@@ -872,12 +872,12 @@
       "window": "14d",
       "path": "/data/las/gold/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:46:52.210085+00:00",
+      "generated_at_utc": "2027-01-01T08:08:01.284801+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 101,
-      "sha256": "d1c4ec03ea821d9e3f7ab784be440eaa86d86a9690e387009b2220836fad297e"
+      "champion_count": 103,
+      "sha256": "dcfefd032360a44e90ae7b6329815b3a357f693d9cfea68b4ec0f1d5cdac26b3"
     },
     {
       "mode": "solo",
@@ -886,12 +886,12 @@
       "window": "current",
       "path": "/data/las/platinum/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:47:43.075832+00:00",
+      "generated_at_utc": "2027-01-01T08:08:50.614022+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 113,
-      "sha256": "357930c6acc6828f910c6a52531a7b13768ac1e14f07f0f2c6816950b9f55db7"
+      "champion_count": 115,
+      "sha256": "34ab1ac679f6b107321be73d6a113dad6f51a8f272d33dca39376111aba9d075"
     },
     {
       "mode": "solo",
@@ -900,12 +900,12 @@
       "window": "7d",
       "path": "/data/las/platinum/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:48:27.507955+00:00",
+      "generated_at_utc": "2027-01-01T08:09:34.945426+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 110,
-      "sha256": "e51d520ef96fef162b1478a0771f388fa59059d2b0f4fece5b30939e5d5fcd5f"
+      "champion_count": 109,
+      "sha256": "19e6f164c4d9296d6d8a7f7b3b22cef81abb7abc8b69d22899066f0e088a3f4c"
     },
     {
       "mode": "solo",
@@ -914,12 +914,12 @@
       "window": "14d",
       "path": "/data/las/platinum/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:49:14.929031+00:00",
+      "generated_at_utc": "2027-01-01T08:10:22.237347+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 114,
-      "sha256": "80bd0dec3a101eeb40e7492952b0080576675b9b90d8bed7c9745c1984e3b285"
+      "champion_count": 113,
+      "sha256": "1c6fb048375ac51ff72b331af442c6337371a56d7b34f513a88b471c1c182efb"
     },
     {
       "mode": "solo",
@@ -928,12 +928,12 @@
       "window": "current",
       "path": "/data/las/emerald/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:50:02.866369+00:00",
+      "generated_at_utc": "2027-01-01T08:11:10.371732+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 119,
-      "sha256": "e2562b5edee87d1986bb7fdb574a8ee7961b7f24684f1263cb079de622f52580"
+      "champion_count": 121,
+      "sha256": "a277519fbce518e1622cc1b500752939e9b6d087c893fe3f2b6e8b7b80bde664"
     },
     {
       "mode": "solo",
@@ -942,12 +942,12 @@
       "window": "7d",
       "path": "/data/las/emerald/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:50:45.809032+00:00",
+      "generated_at_utc": "2027-01-01T08:11:54.271540+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 99,
-      "sha256": "eb6e61b99ba2348a1eac7493d1bba805f0f84b3144717e8f218970d18d06aaca"
+      "champion_count": 103,
+      "sha256": "0de995d7c32f26880761620a1582d7934a8e7f1a839afa877eec5ea4ac3c6426"
     },
     {
       "mode": "solo",
@@ -956,12 +956,12 @@
       "window": "14d",
       "path": "/data/las/emerald/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:51:32.282258+00:00",
+      "generated_at_utc": "2027-01-01T08:12:41.824759+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 111,
-      "sha256": "e13f4d44b9189adcd65180b72e9f23d8ef6feebab9dd4e56849365d24ed6912c"
+      "champion_count": 113,
+      "sha256": "62bbd8edfeb64335906f830b5f23f8d865feaee290d4be66894596208c554e51"
     },
     {
       "mode": "solo",
@@ -970,12 +970,12 @@
       "window": "current",
       "path": "/data/las/diamond/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:52:18.141184+00:00",
+      "generated_at_utc": "2027-01-01T08:13:27.474179+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 116,
-      "sha256": "00195cd625554415438d77248d9515ba0c13e970a7760497857f58daecb8e5df"
+      "champion_count": 113,
+      "sha256": "8c7c725f17e50727ed4e0b61ddb2f643d375425e07acd207aaea36bf459569d5"
     },
     {
       "mode": "solo",
@@ -984,12 +984,12 @@
       "window": "7d",
       "path": "/data/las/diamond/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:52:58.096262+00:00",
+      "generated_at_utc": "2027-01-01T08:14:07.740873+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 97,
-      "sha256": "2367fd84e51c56891c4c2a39f8f972fc0dcd0bb2f3e6486e859d694bd5472c45"
+      "champion_count": 99,
+      "sha256": "6b304b66863dcd2bbe7dde434cbb2c5edba4f84de9b0cced40891f8a97a07b9c"
     },
     {
       "mode": "solo",
@@ -998,12 +998,12 @@
       "window": "14d",
       "path": "/data/las/diamond/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:53:47.903469+00:00",
+      "generated_at_utc": "2027-01-01T08:14:52.935781+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 103,
-      "sha256": "a0537471512dd3a7fd94458ae93ec900df2122825a1b5c50930f610469d8ad57"
+      "champion_count": 107,
+      "sha256": "0e85cf8aa9ad326448243a28f6293594094cc2b5bd55756e2d3633dd0052f713"
     },
     {
       "mode": "solo",
@@ -1012,12 +1012,12 @@
       "window": "current",
       "path": "/data/las/master/current.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:54:32.909045+00:00",
+      "generated_at_utc": "2027-01-01T08:15:37.468294+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 110,
-      "sha256": "09f52e21a9613e1153a9cee87584e515424ca91270ebc4c1e054c64106520ba6"
+      "sha256": "a457c3f6ec7536e0575bd309896ad71bef867483f7e1d5e15117e6e8dd81ac52"
     },
     {
       "mode": "solo",
@@ -1026,12 +1026,12 @@
       "window": "7d",
       "path": "/data/las/master/7d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:55:12.400069+00:00",
+      "generated_at_utc": "2027-01-01T08:16:17.051053+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
-      "champion_count": 94,
-      "sha256": "955160dbe2ed2c3e8abc623a650269ad946f7f1057c6c71cea5a8ae1e12eb822"
+      "champion_count": 93,
+      "sha256": "6cd20efb2670f01a9f95b5d9b10a9c383ca9ca628aecc8180733300b2ad18c97"
     },
     {
       "mode": "solo",
@@ -1040,19 +1040,19 @@
       "window": "14d",
       "path": "/data/las/master/14d.json",
       "status": "ok",
-      "generated_at_utc": "2026-12-31T20:55:55.472527+00:00",
+      "generated_at_utc": "2027-01-01T08:17:00.078839+00:00",
       "is_partial": false,
       "failed_lanes": [],
       "warnings": [],
       "champion_count": 102,
-      "sha256": "73b5ba7150d6414709d253a78b45935c8936de42c59f8830a1b4705c53ff3721"
+      "sha256": "163503fdbf7f02f96b22c683b47e237b1ca4ceb4bcba41c4a1f119d2235a423d"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "iron",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.665880+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.418407+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1067,24 +1067,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 26,
+        "served_count": 27,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "8f0ffb37aea1dcc57298a60e681e8e193bcd1e4dabeb0f64ad735d61eda46a78",
-          "solo_sha256": "d6d4adeb8335d5a666446750e9161a46121304972274ff0610872ba0ad008b61",
-          "basis_sha256": "fd6e42378d85f1664f9471f545319f2f70da2ffb57e6cd2d1ea0e575a912f715"
+          "teamplay_sha256": "a25238308e40bb96d0d8dd310686b38f17376d86667ff2a790a222fa985e815b",
+          "solo_sha256": "e3631d87ef1935bd3afdef5da950308c6ce36c9bb9991894cb4b9bf40f74d00d",
+          "basis_sha256": "24214df855dafbbac9fedaa5b1c8e21dd8502d73ff5b7ecbdb36a74035f24e26"
         },
         "origins": []
       },
-      "champion_count": 26,
-      "sha256": "b76828e5640cac2caf8ac82412c173da842b7080341bf12a7656c75a48b43a8c"
+      "champion_count": 27,
+      "sha256": "0cdf431537ff5b947e172ef91ba4b3116b02a2ea1aaa1a178370241f94e49da4"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "iron",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.669898+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.422879+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1099,24 +1099,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 43,
+        "served_count": 44,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "eec8eea2b94fc3ff61358388cf821de5105ad29d138586f1d47d785b61972793",
-          "solo_sha256": "9354332cd74c40d308bff085d797268872874b7c19ec2af26d3f48908eaab28e",
-          "basis_sha256": "b733c60599303aefcac8243811e544c8271a22343b3882f80804c329829d0e18"
+          "teamplay_sha256": "175fb682f8d20eebf23c388c76706049a42d4801fc9a5cdd3dca6869c0db630d",
+          "solo_sha256": "26c3dcc486479525ac477d3cf3b8e38b4ff650bbcd4ce52b52b759b456d31af7",
+          "basis_sha256": "3806238b1fc62e46369cc9ae7216175fb30256327c213f1aaaf595a42d483184"
         },
         "origins": []
       },
-      "champion_count": 43,
-      "sha256": "551af8c5a75ca1f496d103b8a79114a4fa57f164a6249d66b6c92c1a49102ba4"
+      "champion_count": 44,
+      "sha256": "0e7659baf90a659e01dd3cd4687dfe17c9534a4b6b65f37a5fc743895d4147f0"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "iron",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.675138+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.428696+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1131,24 +1131,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 28,
+        "served_count": 29,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "bb02d34bd09197ed260d62d2f3d7432027224da77c22ee85d6eeb827a1d024dc",
-          "solo_sha256": "2d491cd3821f4898c7143ad38e75f4ff5bc5b62c0dca8eb09c92281c0128b6a5",
-          "basis_sha256": "26506d66627a08a4ef37fcd5a2d3fe367803d3f48085574bd5953d8c7651bfc0"
+          "teamplay_sha256": "2f664d488ffe1270d51ab02b8cbac77bbae6be7b37d8d13bb75fdf779e8f0443",
+          "solo_sha256": "29283834b9184535e85e8305f042f041f106a2f7e94fb4b1ca03ce6a2658997a",
+          "basis_sha256": "73d3622337c6fb5a5a2bd8b25dfb5359e1aa62d49e9d4766beea5b89b52e51ce"
         },
         "origins": []
       },
-      "champion_count": 28,
-      "sha256": "f44d00fe5dd305698ce00880ffd36a39aa4b83bbe5caf3bacf72a6fc2598fe1c"
+      "champion_count": 29,
+      "sha256": "949f71a57d97654055e49c7540d5124bf095cc9615effefc990574a488bbf823"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "bronze",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.678896+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.432985+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1163,24 +1163,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 36,
+        "served_count": 38,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "e83c413410467c8061836c74a4faf9b7de65b74d3fb378782a52d87391c06a4a",
-          "solo_sha256": "6f50c8b4bccf1fbe70f8bbc38b985079f678cb8c83803bc2eb3e44e58b7b0bee",
-          "basis_sha256": "66dd4c3b8db2e171ed7f5d8226bfad74088a2463960b4fcc55a0246c56f641f8"
+          "teamplay_sha256": "e49b3aa4b939c6e9d3d3b8cc93a0fc94536e70aec2c73a4bba2881e3bedb42b8",
+          "solo_sha256": "266a16b21d22d7c490e4509a6d1bb0184b3b57cab7d3e5145e13d51309faa33f",
+          "basis_sha256": "4c61c32a8836238acd3af6c351996d37535285346caa4a91329a5f735ff08ed4"
         },
         "origins": []
       },
-      "champion_count": 36,
-      "sha256": "f9769ef7e1c4b9a8da54816b2a0af8aa273b26f8f3922a6d5fcb290df69bbb53"
+      "champion_count": 38,
+      "sha256": "94426f946985148cdecb01a43d22b5e4457e370e1b55c064e0aac09b8ae4a649"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "bronze",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.683721+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.438520+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1195,24 +1195,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 33,
+        "served_count": 32,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "3c57de452bbe6ad118ee46f5c1954b0139d5f1c0c44b4e9ae43a1bceed5680a5",
-          "solo_sha256": "c92fe3d59e9e97dd50a637d2a079be97278cdfb23a850814e7d0e2724e443340",
-          "basis_sha256": "b7b58a3edbef321c5ba3382e0eea1a5cb64511dd94363fab51a4c03a487d2f4d"
+          "teamplay_sha256": "52af79ce1551d67d5f488280dda0dc9e51e873e4faec2bc308109a0c52c66c3a",
+          "solo_sha256": "e3fb07062c1bb0150de1e01914a042c7057d54f719a27317c1a70ba3100ca98f",
+          "basis_sha256": "8d0b27ce6580de5b87d7c0e593e0cd9c745fbf3447e3298a90468d035c68b207"
         },
         "origins": []
       },
-      "champion_count": 33,
-      "sha256": "e9461ea59373175e28f9d8fd87fd34fb909c56bfb0384b23543e1aca0000648f"
+      "champion_count": 32,
+      "sha256": "278f39be87d69829c4729f5030185698b317fab7ae24ea6c77d1e09df2964f8a"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "bronze",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.688200+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.443531+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1227,24 +1227,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 33,
+        "served_count": 38,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "aa6fa89bcf7b9f543ca504e61089d34908871e64c57bfbf12df35f38a9932c04",
-          "solo_sha256": "3a81cc2255f79d6ef78a51893aaf1aa170f19fe1ac59234b75a74ba1f47df631",
-          "basis_sha256": "34c961ed35341f5dee3666aa1975123a58ae88ba938cd314410366d01a267970"
+          "teamplay_sha256": "5dcaa39a71ce4d1d88a1685e95b3414af57aaa7a07b1f837aa147577505c1b9c",
+          "solo_sha256": "b47003fc95d1da7b59e6ad22b1dc43c8886e01eb538ed9577dff2181f7b2346b",
+          "basis_sha256": "1d5d49ea4b2a0dcd249454051e3ea5ba57f4e5a3e9e542139528fbdeae80f7da"
         },
         "origins": []
       },
-      "champion_count": 33,
-      "sha256": "968abcf03f5d31e0d66fb68100d2f6654f4f411a3a7de083bdaae8a7631ad810"
+      "champion_count": 38,
+      "sha256": "49994e4b96b6abd8277342883586deefb7b2e1582b542b6657dd3861379a123a"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "silver",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.692840+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.449265+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1259,24 +1259,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 37,
+        "served_count": 41,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "0d764f8eb8394a5efe590ad1301aff635284447eeea0698237bd003939c2d376",
-          "solo_sha256": "e014ae5b12d7124299bf27717979ac13cf58e0c57ae3c6dcf78fb1f63032fdd4",
-          "basis_sha256": "cb4841fdd6a9b0b678aae41c29c728fbe7e3eddf534ab09dd06a849944378296"
+          "teamplay_sha256": "f3a44bdd6c0909dc666295ffdec6ec2eb63f3b97c9e21eac18d0de3fd6c49167",
+          "solo_sha256": "5af19a32dd822e6422726ab9810c45d3e87e3a65f96f1283d82fdd4ca6aba10b",
+          "basis_sha256": "db2e4b58b23cbf80e0e3d963adee698f2daed5c334c04944a57e4c6d5854b3af"
         },
         "origins": []
       },
-      "champion_count": 37,
-      "sha256": "5f69d5500cdf7ca7891cd3bbd0a7bcb8d5d4237f23e2a723c73d33bdb9b779d1"
+      "champion_count": 41,
+      "sha256": "48250fda0bc6d16879e76c3da70c6c1d7b6fd0590e9ebef6305a05ef697bdd7b"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "silver",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.697754+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.455255+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1291,24 +1291,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 39,
+        "served_count": 38,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "616bdc43430a3e12a0fba2be1d044f68ee37602e586843dc0540b37a27ab044a",
-          "solo_sha256": "1b8de104cc26c033b4fd0542e1b38e210379088103a7dc6726bb64b135a5db86",
-          "basis_sha256": "7ce250a55e5f425c3ee7b8a7f9073e367ce9827ff481df7df5fd6e89e2b19b96"
+          "teamplay_sha256": "d0bc555721c4a8948d54f08f722e4efdd173600366452fe4b255b6696531e405",
+          "solo_sha256": "60029041f882b747d0d0ee93faebcb3e22cb69eca35dab0c235894e458825484",
+          "basis_sha256": "033bc33c7d9e592409c9b81db42e7996b80121e6801e96e54ccbd7293e208831"
         },
         "origins": []
       },
-      "champion_count": 39,
-      "sha256": "d477b6c94bde8c3e3062be98b5781d68c3349946e60136f3846cc92f8de68165"
+      "champion_count": 38,
+      "sha256": "4233131090e49d4500551d863133e810d50cb3b46e1b02238261a4e3eeb158c7"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "silver",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.702934+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.461064+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1323,24 +1323,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 40,
+        "served_count": 38,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "83ce95946c21e460290bd08736cf72cf31e9e941f488410f5fb5551f1da27157",
-          "solo_sha256": "a75d184747024a97f495fb948329ec3fb3817ef2293c5f731cf27ba9dd6635c1",
-          "basis_sha256": "ade090e639fcbab3741a4ba4e3cd600472beeec483089545bfcf7115a361f78d"
+          "teamplay_sha256": "da0a3d89d04dd1cc2ccb5ed986b914b7c120ce5bb624e0ea3f1bb63b43373caf",
+          "solo_sha256": "b151551145e8dc084643549ca7f2d9af4d58ebfbdc5c60630c286ad72596359b",
+          "basis_sha256": "3466c952e448081cd8c896c47f3bf523faeb04d4010bdf3773a104378e2ff0e5"
         },
         "origins": []
       },
-      "champion_count": 40,
-      "sha256": "3d8d481b97261a086d82e1bcd8df35e6c696eca2fb86a84ddb58274d84a07e7e"
+      "champion_count": 38,
+      "sha256": "769eed2a6b1aa353fb09b703ddd7a94a9fd57702233fd05fbcc04a7e4777465f"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "gold",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.708136+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.466786+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1355,24 +1355,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 45,
+        "served_count": 46,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "66db684c1ef1192e7809ccf63547de8db61895c61a1d3ebd95e4b82defd4c05d",
-          "solo_sha256": "5c7ff692ddcea9be8fd8080e64a28165f223af764ccefb057e5e3f36a5cb05fe",
-          "basis_sha256": "a4cc647936dbe8a611118f295ba1761dd43688e1cdae60dfae4a7ed673fbec23"
+          "teamplay_sha256": "d0fa51df5b267266156e12cbb2246a8148732ff42821ddf80920b83dc4c10c7b",
+          "solo_sha256": "4f29c8f65a3f433cc716a46c72eb2052ec344b4b140f670db63b579ddf527f43",
+          "basis_sha256": "4ffc9a596c1ef6080b28432bdd52279e84f6fce393cffa12ca5fddea2671067a"
         },
         "origins": []
       },
-      "champion_count": 45,
-      "sha256": "541d8aed91571067e3ac792cd99e95e348d4dab2809d0693f34a35f82dcd9294"
+      "champion_count": 46,
+      "sha256": "b1a76e54a8bea31d4b524e7ea61c946a4f6afa0f46293908a667c7a3407f875c"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "gold",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.714069+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.473566+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1387,24 +1387,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 36,
+        "served_count": 38,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "03880fc376159051b61320461eac55d090289402ea2c2e204afae9e115be7d93",
-          "solo_sha256": "2fb997a73b8346eab34eed8a41bc600984516f4357c51d0a57be3da2d58456ce",
-          "basis_sha256": "321b559fd2ba358e237d9d65a55eebaa6d4451866de784d1a42bd14fd7c2be24"
+          "teamplay_sha256": "d2d236a715fb043d4f80c4f9efc98ce7720bee5f9abd99bbedbff35b8dd6eaf8",
+          "solo_sha256": "2099988e6c3c99faf33d26d0bb6a7e12e785ac5a7eb3810532f0df07aa6e98ae",
+          "basis_sha256": "f597400a69a09454e9e629c1b3c989471d6043119e21d56043a5e58f13e4f7f7"
         },
         "origins": []
       },
-      "champion_count": 36,
-      "sha256": "9586d51de16367b635f7e8e5174cbba5fbcb499d538fa2ba66865f13a9c6ce85"
+      "champion_count": 38,
+      "sha256": "96b78ba44607da0e573ee6712c596fc52c0c8f4b9c7edebc00d01a95544e9b39"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "gold",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.719033+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.479469+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1422,21 +1422,21 @@
         "served_count": 42,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "f2523c14dfd8a9f7d31ce7cb0a9568b8812a2d6af4d694423e4fbf7b766444ee",
-          "solo_sha256": "659c190eb1b83ecfd7719aab5abb270aa49c35884993a733c578f26a81de5ba3",
-          "basis_sha256": "ca4598187cc0672bfdf5e087ba7579566311deea05f2c857625d58562ac22bff"
+          "teamplay_sha256": "9f5fba26b77b5cfbb7434ef05f4951092674174c1217ba523d52aa60bad01a80",
+          "solo_sha256": "f51e9221f4a9343ce2d3b6065929ae735655ba87d090d29bcc2d201e37360369",
+          "basis_sha256": "823aa0095f6453dfa4fd0d7321f97aa4d854fa203330e3f4214c738f135d0a82"
         },
         "origins": []
       },
       "champion_count": 42,
-      "sha256": "721cbd0056b9d8fd4fe8a23709509d6ddd01588a3eeb2c3c82e2ffee520c982c"
+      "sha256": "691e53c145fb16339d20c9111d8ed758cddf16ac175d570e1f4a7bfca7a5c51a"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "platinum",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.724602+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.485682+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1451,24 +1451,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 49,
+        "served_count": 48,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "578c62d5074a207cdccb7c1fff8e4a2c962ab9919d24bb1b24f079eb76150ee6",
-          "solo_sha256": "6be35c8f86ca73cb469ca5ac8c167158dd9b9a2bb7b686678a95f0b80e6ba802",
-          "basis_sha256": "83ec0a289f601ae25fa1dc0df23f5a656c82af34a875aa6aa43281136c28196b"
+          "teamplay_sha256": "b296a9f41f36688b07cac2c781654e4b7eb0050529c1fd4713a9349da6d20b24",
+          "solo_sha256": "40607ce0d574c5601978c1d70610bb3fe4fe30d9ebf8bd6f922565565d9cc68e",
+          "basis_sha256": "c93a82d9df4a2dae06f067c572b7f94fae854fde426699d961fe085b3d6286f1"
         },
         "origins": []
       },
-      "champion_count": 49,
-      "sha256": "13c918733fdadea614aae4de0f39907aadd65fad5e87d5d3ed07af2104dbe4c4"
+      "champion_count": 48,
+      "sha256": "c69aeb34a781564511ccd71d99bac677fc4133879295ff685fcab5d3967f61cb"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "platinum",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.730998+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.492646+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1483,24 +1483,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 46,
+        "served_count": 44,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "8e02b3e865c9d8bb2ff72cee124a2c315a2625874617133269a815d21afb3029",
-          "solo_sha256": "544fc652b773ed2c75fce60766ad60b69f3582ffe01a907022be06ef5afefc78",
-          "basis_sha256": "42c8b35c9c03b2c542b61e0dc002153e43de81b1b9de9782021ee712d8a666ba"
+          "teamplay_sha256": "8e1d667a52b85127547e873ef731d9dbaeb8662e87eeeb50c167da9cf573e03f",
+          "solo_sha256": "5ed3d3f80df7c5eb04ecd24800e798b92cc34702c17b9c9aee9756ef3ca0d619",
+          "basis_sha256": "39bf54bc472b540cd91016df008b5091144ecedf4dda6c0c2e0e08f85e0ed6c4"
         },
         "origins": []
       },
-      "champion_count": 46,
-      "sha256": "825f454be809784058ba05725eecb266cc1d8d6639aa76c3946d1ac20cc3b1f7"
+      "champion_count": 44,
+      "sha256": "38352f20f125097053454a9e86edbee7a09cb9b0bcf577e57f0600af57ce33bc"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "platinum",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.737140+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.499427+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1515,24 +1515,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 48,
+        "served_count": 50,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "27a2497974e7d5aaf1cc90d5553ac76d018b6a2feec60051c8ebbee36d4d0415",
-          "solo_sha256": "997c29139b3c51d1bbc69614217f6eda127233c90cce03bc49230cf757c028f4",
-          "basis_sha256": "5571399ed5a4e7aeae8358a873208755fd05f58efd1aff2b8151dd3142486982"
+          "teamplay_sha256": "9ffa730395c4a8dc47b536b39ac34fb5cf73f8a23a2ccb383032dbea78b6ee26",
+          "solo_sha256": "613c9622244ea66e25317ae2b76b05066831fd61d67e8a566c356c8e82eac1c9",
+          "basis_sha256": "5e77e442b4ca00fad7d824ec49b13249c006c3d50a7efc89c0965d5f3ae09fa7"
         },
         "origins": []
       },
-      "champion_count": 48,
-      "sha256": "3f4845f4d1dd779c124e72152acc0e809df94899566dbe31117c32f3c1971bb3"
+      "champion_count": 50,
+      "sha256": "2909786425574242ce9821e7a55dc0372ac0a6d81453e532ad44a909775fec32"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "emerald",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.743459+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.506572+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1547,24 +1547,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 56,
+        "served_count": 57,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "0dee3212af736be3d308636556168f0687fe504d97b6c7c32e2362886728cb92",
-          "solo_sha256": "f807f8509822a36dc6f5b81e83faf2fed87bef4ec67d30b56fa405b18b02d963",
-          "basis_sha256": "3954ecf03eff88f38b3995811058b1098472d31574e1b3b9ef1f06e1a461fbc2"
+          "teamplay_sha256": "a791445c047e2e736e7ad1671a25bc346481c4c21ef5dbccfc319d8c18c65d2c",
+          "solo_sha256": "2680caf72bdcf28e1d2eeb4f525ad9a64651f959000508803e08d3a43d9fa762",
+          "basis_sha256": "964a4f45712da9d211f57a5099122ce935db2c25088837c3e96b1418a91f007a"
         },
         "origins": []
       },
-      "champion_count": 56,
-      "sha256": "5d5be59a20873def2355cd3ccc733cae5d55f4a45f0ef205d0802acc2923426a"
+      "champion_count": 57,
+      "sha256": "5382db9b898f58264a6dcd8e3afee16832cc5db572ff263c4df0b0c2ec6b4897"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "emerald",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.750617+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.514425+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1582,21 +1582,21 @@
         "served_count": 48,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "dae09ee5c0d8f343c5386eb02385024b816df732f29193690da26db473caec26",
-          "solo_sha256": "41fff06eac3eda8e2545afea22f94a067d22577600b858b01298973a39bd423a",
-          "basis_sha256": "e2b609ff9e7d845f9c42910d96362e963d2d774a169c87a4e0017c6888126e0a"
+          "teamplay_sha256": "eff24c6dac73783ae92bb14cb1385482871e6afd9fad87fecd1dc29e67dc8999",
+          "solo_sha256": "b4183d575581e46d8fd13eb9397d3a2070a69edac080de46be9a3112dfa80332",
+          "basis_sha256": "93e9af3c4ad8ea838fbd3da15b2e503a926c499bc531638b99575edbddbc154d"
         },
         "origins": []
       },
       "champion_count": 48,
-      "sha256": "cc38411701d6a8b7892479962a66823f7a43474b5198d372644c0954cd163cf6"
+      "sha256": "304d108156662a912c8f51281d55c409d9d8912efa1c49373a2a35218d3aac83"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "emerald",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.757516+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.521728+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1614,21 +1614,21 @@
         "served_count": 58,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "f03e7d35758d2075522f533ff41045fe7946202cc8a15696af0feacbb0907152",
-          "solo_sha256": "2ee5fa2c1ed326bc24503fe2d2f1a860726146416b8db0719579212a432b08e9",
-          "basis_sha256": "c61785a7e31640cec5c570b5a26a00eb1427a6ebdb0c33a3517a1b4fc8fb89a3"
+          "teamplay_sha256": "d1fde874c43118ef59eacf289d67dc7c5129460b7af7488b0a8fb53cac2880e4",
+          "solo_sha256": "8518e9e8c6610d73ee690fb25210ed71792e3bf647c8e293aa1a244696cc7def",
+          "basis_sha256": "516a66ad2ad7779009a7ec508895479b4fe9674348d14b631bc1be369d459f5a"
         },
         "origins": []
       },
       "champion_count": 58,
-      "sha256": "41744f5329a581aea519c2d77bbcc52f7b32220136b5b5e1e5a0a55bf13418c2"
+      "sha256": "542924fea42e3c939804822013dadb69ecf63e374d34784a79df2f4f663a1185"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "diamond",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.764880+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.529731+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1643,24 +1643,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 60,
+        "served_count": 56,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "44b442a69bf6236eb1dfd4190bb394fe1057a5d9d128cf7f31ccc4a4c8d4fa94",
-          "solo_sha256": "782483de48192d9e7e637d8cb3c809993a20be4b8ceb36777e9b5442c2dfb31d",
-          "basis_sha256": "4a8f5019fd326e0f3431a2fec78ef7408a5235253348005b50403c1770df465a"
+          "teamplay_sha256": "d905a5efb606308f26bc70227679969f672d39de24b026d889a2bc84fe3cb3c6",
+          "solo_sha256": "11b61bc631fc650197dd231fb684dc799abaa607d6b5a85b443d70a7fa62289f",
+          "basis_sha256": "3f873a1522603e7c3184ebcd79667cdfed530ab70d303bfbf96bc9956f077dde"
         },
         "origins": []
       },
-      "champion_count": 60,
-      "sha256": "e3eef62847596d7be11e7bb964dedbffefa56328129d46ce39468cbedfd6c0f5"
+      "champion_count": 56,
+      "sha256": "3fc7d4a0498c05d2a9cb9d4d38b4f8a387d04904a6868363ad75eec4548c9769"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "diamond",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.772251+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.537523+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1675,24 +1675,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 54,
+        "served_count": 51,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "000ea34858578c88d28b05ee3e65d8fc1030fd1c745241ecf9a16e70fc777c1e",
-          "solo_sha256": "7c728898afec66d50c9aed44a4d90e6fba1e6a1acbc2b434eed657832e1c3bb1",
-          "basis_sha256": "f6091f494028e65cbd8e00dfd479609e611b588730797e07f91f6d4cc9bf2038"
+          "teamplay_sha256": "1819b8645348cbc8f45062a5f4c73657c85dc32b8284e5aec0d1b8d09d29d07a",
+          "solo_sha256": "cefd3625481e6776e58a1a658401122302ef11a8d158354dfae82fffa8c89158",
+          "basis_sha256": "a6706131d987f006441c3d143f7aa87771f13849d4289c398ff6efe23ecb3da5"
         },
         "origins": []
       },
-      "champion_count": 54,
-      "sha256": "d629d189f303dbb01f43394be2547ae017be80d34faab63baca65a922698f357"
+      "champion_count": 51,
+      "sha256": "3fd0d787d9e03986abcf4d63a284d0d9288c90e6abc31ca13c87fd70332a4320"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "diamond",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.778919+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.544533+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1707,24 +1707,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 52,
+        "served_count": 54,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "0749fa3b155fa8c39992a32f3d8e3dfca66681457b2465cdeacc3e0b1cc02387",
-          "solo_sha256": "13d589034999141ded9d70f115477e4002d4440afa48bc640b20fb91ac83ab4f",
-          "basis_sha256": "a7b22960bf96a85a0706ce26ff1d42305b19d2fb254f91a504f4e5f01bc6f2be"
+          "teamplay_sha256": "c3968ef954987c4815a7ee186c822dbd26e7048d530d2fd2a3b9c0ddeda310ab",
+          "solo_sha256": "303c51554be842ba5684bba80fc4aea1c4195f7c88bb86e48c181e5426251ed2",
+          "basis_sha256": "72282d4ae129356ee5a26eccddb67939fa6ce6128c7daff09d59b5f958ed1b83"
         },
         "origins": []
       },
-      "champion_count": 52,
-      "sha256": "86df4e5384f066bfa7af2625064d0352db407dbaa63435e80f64b848f704b5be"
+      "champion_count": 54,
+      "sha256": "1994da80c4707a7bf798ea657666b43c7d25d8352fe246d4e4369dafb925cea1"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "master",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.785718+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.551993+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1742,21 +1742,21 @@
         "served_count": 56,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "15b5e0bee2c9bffee7aa890886d1cdf5f382069e4d1cfa2ade89209f6209592b",
-          "solo_sha256": "95ba8ad78b5deafac82b3317d528a1516e29373e0260a3b28fc4571ad68b3e1a",
-          "basis_sha256": "ebb859e42bf5b22b5dc7a9966c3d9d68f1905f12403ebef38a035b4bb5ad5b39"
+          "teamplay_sha256": "05e91e3f58fabe13d9ca981d6c870d5b2be6336bdd3862038a26cf7f3afc9c61",
+          "solo_sha256": "80cbe519f205efbc362d91083135dc2441b21a1cfd4403d4c76ccd46783659de",
+          "basis_sha256": "daa9527773c44e2b342807ad45851a1f42966b6534f5904ede60cefe5d7ff021"
         },
         "origins": []
       },
       "champion_count": 56,
-      "sha256": "89498f94249ff8cc906be217b686e341d96fc9a3b10af91f7bc350f2b4104608"
+      "sha256": "ad6679bd685424f8a066569d7f2ee21cc78fc2e524614eb4231ddc0ef012c292"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "master",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.792624+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.559620+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1771,24 +1771,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 49,
+        "served_count": 47,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "ebb06252425d662d6dd8183da13b8e4d75ef92b3cd36ff1f5b2e6a8d2fb1e688",
-          "solo_sha256": "2acdb3ce5acf73c1704bdfc337c229bf84061340eab8fd88ba8e6031c7a2395c",
-          "basis_sha256": "12ee73965824dc6fd4c8bb8536eedbe1cbf4e0d6251d5fec4a45cf5a0fb579b2"
+          "teamplay_sha256": "8844d1b12f443c8fc007fb1035ba28b6fcffe8d4ca4f63cb8f403212cc159b50",
+          "solo_sha256": "ccfabbfd6b654ee8ef7916ef286f6bbb41ee5d025d48e2809c1558141d3b5a66",
+          "basis_sha256": "b8fa2a05fa55dfe3c25443604c18b3e6d7e650e69d43dbd0d9d4fa6264229042"
         },
         "origins": []
       },
-      "champion_count": 49,
-      "sha256": "94437d2695d723035cb1fd421f96114717e6c96e94b070320530e9d1b582fe5f"
+      "champion_count": 47,
+      "sha256": "2b055465a70d5c5ecf4434cbf6e83f9b6b42a293313cb5e0c17bf635860777a4"
     },
     {
       "mode": "teamplay",
       "region": "na",
       "tier": "master",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.798722+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.566167+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1803,24 +1803,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 51,
+        "served_count": 52,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "6bcabfe089cf857b8ca732b0c90feec7b3ff2424b243084b57d8b49962932637",
-          "solo_sha256": "734e40e5797bf11778ee525192e034acb0bd04f5b30defe19f5917e0751a91b7",
-          "basis_sha256": "67fe1679327a207c9083e7a0896a97d37cdfbe4169fd755b11845c2bdb2b2184"
+          "teamplay_sha256": "b0fa8682afc999ac268186bb39e20404c240b0052a0b29cf89d1128775d69f14",
+          "solo_sha256": "21e6132e8c72d7b79cc1f613c64bae047a044d2f5e897d6a574174457e935cfd",
+          "basis_sha256": "1f3364b13d228bab163779a059dccc938586c641428f4de96d49ed43ab6156fe"
         },
         "origins": []
       },
-      "champion_count": 51,
-      "sha256": "3a64d6ad74fdf08c4295766d1a3c5ee069ca27eeec2fe35c2346bc5675f8c19d"
+      "champion_count": 52,
+      "sha256": "ff13e250758ac4c02039a4a08e88173af3d6619c76c9f88eb9e89260b6cbea66"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "iron",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.805242+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.573488+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1835,24 +1835,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 46,
+        "served_count": 41,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "379434a9f04d9b805da0a03f8ad10b42d9d545444002e9c2cdede092da3f7cbe",
-          "solo_sha256": "1fd356447a72ca1566bba898d376d414d737330ec38a2f8b7a5b1751af64f145",
-          "basis_sha256": "8b18ba2a742acc7b748d46f7960868fda3c5debc8d04f098021cd6364ed14afd"
+          "teamplay_sha256": "e5ce87126a2429b528908488fcf79fe956d90da6c8cd20e590408ebb66b0f7dd",
+          "solo_sha256": "afcd9457fc81709dab81cd356bcb8fc79d7eb287b91702fc03b77021cba2069b",
+          "basis_sha256": "d56437d36c6e2c3d31b7e2278a5e5a1a059d82ff814f0a2ce70439e1e0f4f513"
         },
         "origins": []
       },
-      "champion_count": 46,
-      "sha256": "86c71deb36a15a5221b36f99b1337f2470b38e3b31ca5857558de0d5309987dc"
+      "champion_count": 41,
+      "sha256": "9cba16a98fd640eba1862c3022b4e64d1b50c74e6203375c8522b71aa11c6af5"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "iron",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.810571+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.578990+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1871,24 +1871,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 28,
+        "served_count": 27,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "c2f6f037cfc9ff9dd93bfaa30351a48dc8ca8c09fe124b15804fa93ebd4ba6c4",
-          "solo_sha256": "74bb334d898cf51cb35739e09a392988b9c6934e8de5fca0a93256123fe30ec9",
-          "basis_sha256": "8c2ab1258911e11f04b1c4cf97a58708bb972dfcf271dfebabb9dad830f7cd1b"
+          "teamplay_sha256": "a617ad54e38a15def95f16832da96f320a1fd472890626b6f7b1ab0641044bd5",
+          "solo_sha256": "d7c9c4d3ee11c1262e28a8c438f9cebf1761646242a938334b2f17bf6a3f88d8",
+          "basis_sha256": "a8d346acc6575de573b6aded4d4ed2f7f0314ef292ade4d7de87cc59e26cae95"
         },
         "origins": []
       },
-      "champion_count": 28,
-      "sha256": "49a56f6bdea3f7195f128aff89b396496ddd1dc36a5008838d7892b7e936d7a7"
+      "champion_count": 27,
+      "sha256": "b55d4b5298e075fdfe968dfdf689ec91383062fdea93e5162f620bcd7531b344"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "iron",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.814306+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.583088+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1903,24 +1903,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 37,
+        "served_count": 38,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "95f8ab34cfcf1efa7f7553f0f24d5289e20eb1f23e604a8d71b6dbbf0f3d94e3",
-          "solo_sha256": "67e0e4e87d3343ef4d25e9bfb14c7f1cdfca4322abccdaf2fec82f55006ab1d0",
-          "basis_sha256": "cf559ebbcbcb39339033d5f1986a1ed0c94622355b695a64710031aae5ff5cf4"
+          "teamplay_sha256": "7e5b6fac504507ed9b1c5f2b9560524a5b48a3246803025c60e423ea6b1035b7",
+          "solo_sha256": "ac02dcfbfef30d94b9ff984ddf3d45b3b1ae0ee55317deab41e07a62bf1bc853",
+          "basis_sha256": "a7f705ddeeee7be28ff89ad63a6828196d185ec1dd96fbec2205b9692754fb37"
         },
         "origins": []
       },
-      "champion_count": 37,
-      "sha256": "f4e9c2ca0f89e9ec19e463d0ca75ec225ce2320eb33cfa2db11dea4e5b473086"
+      "champion_count": 38,
+      "sha256": "2cdaf7d62b594897cf1568f7deecbe316504940b300dfc99c7c0220e1e875a8c"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "bronze",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.818968+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.588399+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1935,24 +1935,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 37,
+        "served_count": 35,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "e2f338dab7008fba8797902b33dc5759f1e3abffaeee5af6d7990ef363f12a1a",
-          "solo_sha256": "748f7e1d72f359bba3e101f74dbff7816be77dd830d98b76670d7b3b1791ff06",
-          "basis_sha256": "fd192eeece11c28db9ab1f71dd06c7c4b16a348879eff08199d53326a52eb836"
+          "teamplay_sha256": "cd07bfcb54ace99d21b0daadc6713c3a687a0179dabcf05dbddb750ab4da6894",
+          "solo_sha256": "3519cf4e927098a2abc1a8a2ede0d01fda032f565ad1dd9362f3a56b4f490ad7",
+          "basis_sha256": "a9ca46c74500cf40bf3a23d66ec3b845e3bcdeaed6a89c3446f39303177f570b"
         },
         "origins": []
       },
-      "champion_count": 37,
-      "sha256": "c724763c52451482da4d4bdf3fc609dec7c7b5b18164543adc885d9c9adf224c"
+      "champion_count": 35,
+      "sha256": "e8548df70124b21f69a1751fa0686f5e1c6c04fd3aea5aa1ced88641f3bd3250"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "bronze",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.823710+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.593424+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1970,21 +1970,21 @@
         "served_count": 37,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "d14095ac0a124e0a5c851503e37b4480bc3af71044747ca221a2ea25068014ce",
-          "solo_sha256": "fc16f2aa2aee9ac6fd5885ea06f37849f04abda5f8a1ca850849897cd730942f",
-          "basis_sha256": "cf9d0ca54d47943d451842f7272ef09664a6741a663529c437c7228a628c10a3"
+          "teamplay_sha256": "169200ab38b6a6f413aead83c43c48590770c2f58f31c297c987904580a3160d",
+          "solo_sha256": "b7f0d8ae3809d663370686a8c9af2361c29760dbaf054c128ddf8b9df198b7bc",
+          "basis_sha256": "76b325acc24955bd58a4cf0eb9697d14df92befe2ecd2f569a19f5188945ce4e"
         },
         "origins": []
       },
       "champion_count": 37,
-      "sha256": "faf10b6d75609358f7456c778d58e3fd3a83b3ffd53276aed13f4252cfdd5fce"
+      "sha256": "b61b48116c7a5635da317fdf700db236dfbd48b9018533a8f39a88671e88679b"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "bronze",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.828592+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.598864+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -1999,24 +1999,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 39,
+        "served_count": 38,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "f8897580a403d42596c5c50d6b28ec17b0db74e39a27bd9c797f9e3d9da7fdd9",
-          "solo_sha256": "4efde452352073943bda37d9f4427be607a8f3c93dec6a51050b7e088ca81e37",
-          "basis_sha256": "eef669b69c08b2e56139bc1300db132e6cda1484a2b0c371aa3cf35fd26a9219"
+          "teamplay_sha256": "c962736e56b07b9beea1f5d1498b9c7e6d013178727465925b4bc61ce4292f53",
+          "solo_sha256": "d66ad339f4dcd006c43083a17c294d5a05bdce7762c09c901e89eeeffa63833b",
+          "basis_sha256": "a72571d5d1012edaa4a9e260cdb65944c2dbe3fd4078514f030308485cf56c03"
         },
         "origins": []
       },
-      "champion_count": 39,
-      "sha256": "bc3c6d80de0725d808b844100503287e4eb3113988d65e423cc594e8655636d8"
+      "champion_count": 38,
+      "sha256": "c64cbbfbc730fa725791f226e778402ad1a3b6f5e27498ea4fae04d9b9b1b884"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "silver",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.833642+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.604393+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2034,21 +2034,21 @@
         "served_count": 34,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "460f83836a8a81ca47b6fd2088b7c86d5f6bf4018213aca1b077a559ff07a547",
-          "solo_sha256": "0b3b5f17c9c1f55db0200a6468102b352df4a748dde66bb41387166cc51f99a7",
-          "basis_sha256": "5ee85131551b17e264c839a9011fed07e9eb6861559e85b93e822689005e3d88"
+          "teamplay_sha256": "774a24a874adc844c0aee936584510cc56b8f7bf9c87768983917408239108c4",
+          "solo_sha256": "2fc6c33cc3db47606aadab9aedf77aeb487d67a0a6dd6ab1f49b1a11bd869e67",
+          "basis_sha256": "34d894ceb0a481d3ba47804098f280158a8efe1312b8b96419660d43a98a0a5d"
         },
         "origins": []
       },
       "champion_count": 34,
-      "sha256": "8c484e79cb22f4c220fa135051acd360a8d9c5ca42e199c1780002d699b7a4bc"
+      "sha256": "e34f79b33086f11efe0746024abc9e67fb6de48667ffede6c6d8c0c7169b95f3"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "silver",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.838197+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.609521+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2063,24 +2063,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 34,
+        "served_count": 33,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "382e9ba969a2471766f14e00d7289ecb14004afd0094202eb0e2fef14282a6cd",
-          "solo_sha256": "54e24221ab4bf8369d9921acd927668016338522c72d59b06cd1e7c87a7fd1e9",
-          "basis_sha256": "8a2bc1aad588be604c7d20656cc0b9d455df228c1288993aaa71305b6e15eb1b"
+          "teamplay_sha256": "5024bec1587d3e64b52f14745614536941ea8f868cb71c5189115c64789e8d42",
+          "solo_sha256": "c6bee4d73594d18c573331511b38fa7bc9f207b35428f6a6c46a0920ba875cee",
+          "basis_sha256": "35440f79d8b2cfee7c3d8e990910e4efd3d029ae168c4f793e3ed1a61fa3d5d8"
         },
         "origins": []
       },
-      "champion_count": 34,
-      "sha256": "0e01c92169e6797fe837dbcd707f2d587077ae04bcf346a9e664cca0188f1a51"
+      "champion_count": 33,
+      "sha256": "d15a5913a8dfe39052e5a49756470203f2c55d3379d2abf5b9dcaaf0a738f1de"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "silver",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.842921+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.614553+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2095,24 +2095,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 37,
+        "served_count": 34,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "7cf09471279212d4e3a99e9980e7b653b48637a736e905e11578272b5760a864",
-          "solo_sha256": "a6c907125cbda79960bc6f7e3c62c62ae7ac91562b3e3181cd6f456d231ca7c9",
-          "basis_sha256": "da4167bd9461547b4fde11d42ee6b0b97a9f7924c518cb9230fec50c155d2206"
+          "teamplay_sha256": "fe6fd96267c2e9299cb325d3937ad64217aa6c062129d211986e6941a50c5226",
+          "solo_sha256": "d98339569e41f865e2d19d7e22a1a6f846e0c40253bcfd51d55d0992ec3c7be7",
+          "basis_sha256": "a96b058009e938240c2c61f048ddc2f14d209a121ae5a737b82d4f26fd210e7e"
         },
         "origins": []
       },
-      "champion_count": 37,
-      "sha256": "56026610af203d12a15e9293795b69eb0582ea453538eec869e393f27e6afd55"
+      "champion_count": 34,
+      "sha256": "e520f2d0d9a2cc94f4beccf1003158913b7fb61c664ef1e3a04d7ac2d5e7c2c7"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "gold",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.847899+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.619785+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2127,24 +2127,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 40,
+        "served_count": 39,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "7eae6de9ab2257e243441d811b7832b1f42aa8a40e02b05f20b10e4f7aa4fa51",
-          "solo_sha256": "c0a755bead3e0c8618b864d10e78fda479a0d5c7d3104e653b17279902179fea",
-          "basis_sha256": "16051580208f85660b9060973a97a630f7198fb0069f21584b0855ee33d4acbc"
+          "teamplay_sha256": "cdd19d9bcaca8f6c30202b1078908f5c20a30188fd9d3dec2885f074155d5a29",
+          "solo_sha256": "1e2e217beb80c195e489bf6ecd9d12c3f99819043c24b163848a78a63a8f22e4",
+          "basis_sha256": "7fb19fab5d56421fa57e6c9953239409ef95474089d00c09877ca64aaede03a1"
         },
         "origins": []
       },
-      "champion_count": 40,
-      "sha256": "dd866c9aa0d8dbe52f0561017a00d93d848dadf039217612093bb8b77a51d30d"
+      "champion_count": 39,
+      "sha256": "62b787da88b7d09afedf0ff439f81e4d09e35d9f447465e60dfe4ede237170d1"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "gold",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.853390+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.625594+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2162,21 +2162,21 @@
         "served_count": 36,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "537bf20d3f5ed4abd65e4fe8c6928573a18955d86461387404e65258d6bfb1ca",
-          "solo_sha256": "2ee5dac874d9cdecfcca6389da2bb0b5b0e4639052c5954cc66dca9c36b4cb54",
-          "basis_sha256": "f8d86d632683491314fe7226504c5c43377c79cad164f2edd0f580d0c88a3e6b"
+          "teamplay_sha256": "9432968ddbaffeb12fea7730bfc779f1a90a5fdfbb3bdbc630cc700dfca2e2c6",
+          "solo_sha256": "67a02484a9b9449d4f96622345299e740d5d8300c5bf00aca12dda4b540cd1cd",
+          "basis_sha256": "af4c69e1c6c212623e251cf3fa9e99106475c946854cf1c891c6e54ddf383c59"
         },
         "origins": []
       },
       "champion_count": 36,
-      "sha256": "67f51e09b7fad3fcb28bd3184958ea5f08c88f7fd5c69dcc804590511cb82cf0"
+      "sha256": "6ae5e255f4f8c3d8ec35e8cf19cae263cb3ab7a1f439bbf1d27a9a3761a2ff1f"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "gold",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.858318+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.631085+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2191,24 +2191,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 40,
+        "served_count": 38,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "8f78470f6a70643760e14ee60d6c569d90485de288f5b63c74c1ff99a6592187",
-          "solo_sha256": "a6c63dd15bf42b32555adb2832f19880608b68bb5de9124b65027641dfaa492c",
-          "basis_sha256": "baa4bdaf8426f5cd45a9e0e7cddec0870d1095eebcf37edba0bb0925ec21e34e"
+          "teamplay_sha256": "6de8ad1461f7a286e3b42bde8cba3fea155449093896b619b700c042132ae005",
+          "solo_sha256": "f342e32387719344aa66c72918a48e0b9f1e2f6029b381b5519cbd617000435e",
+          "basis_sha256": "5095959500b0610cc36e66fffa0e4326fe7c9adb8b5248f008492bbfc41ed67a"
         },
         "origins": []
       },
-      "champion_count": 40,
-      "sha256": "c09a8966a11462f78a7c6c4b763744000615a09f30d1eb0f36e7281bb670bffc"
+      "champion_count": 38,
+      "sha256": "7d702e70dcccaefcd5cdee7d452a7dc6ca31bbee41b3c93b8af1cc75bc02808b"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "platinum",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.863804+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.636829+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2223,24 +2223,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 46,
+        "served_count": 45,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "97f2ce3360f91f4b9674576a18b4e5ffa38e50b16c48e9623452209a4387cfd7",
-          "solo_sha256": "59eb4c3d93a39f2b1213a5f7f751463c7ab26fb95d4ebb85aed50ca435888f3f",
-          "basis_sha256": "1eaa46451d8826f75e864b20bf7616fe8a77b7546391b1b8232c28f78104891c"
+          "teamplay_sha256": "4c6d8956423cca994c6388b7c90f629980b5c9f68d9b07187894c17609f3d244",
+          "solo_sha256": "5d02c0600133dd0c06df948de3a1039e522b601493c00a4b2860e1beaddd81b5",
+          "basis_sha256": "6459aec61e6a4e8d5286ca2f249bc4895c3613c9145db61113989317afa16aa3"
         },
         "origins": []
       },
-      "champion_count": 46,
-      "sha256": "2d08a169680daf6fcd8d0fafe8512f3a46e6c673e1c4ba6023005a5c9e85ba69"
+      "champion_count": 45,
+      "sha256": "13d7cd724376e4b52399386917355e01ae9b13a1c4af1733261251b0432c1146"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "platinum",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.869702+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.643212+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2255,24 +2255,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 46,
+        "served_count": 43,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "dbc5f6d47c36b51ddb5473ce2758f53febd383ff92926380195468ba49194100",
-          "solo_sha256": "039191d3818155bbe88adf0988b93c47d007088b615508ba7cdaf5fa99537f44",
-          "basis_sha256": "bb068ef3ade36b113bb10c63884f08fb05d1e49d8cc12c00a7444176e7b464e0"
+          "teamplay_sha256": "9dff503083826f2419f1cae7ab6536a17788935fe8b1f0272bf2a852abfbd5b8",
+          "solo_sha256": "024445e67f9aed024e66bc8b1e4d307babac9d06b6c821d3a5070d919365a5e2",
+          "basis_sha256": "09795c5383a4a767afc4def99a6a5418f32f2050d50c29b5ab9f52db9bde1df9"
         },
         "origins": []
       },
-      "champion_count": 46,
-      "sha256": "664172c3d31807382b7b723ba5a7b6929ee390aff0687b5ffc0ff14380fa6f7e"
+      "champion_count": 43,
+      "sha256": "bcb8764cf71e0f72f58fc9fcbb39e03d47e727a59b37fa106243e539a79d97ff"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "platinum",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.875794+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.649506+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2290,21 +2290,21 @@
         "served_count": 45,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "0250287cf69ce14f1070c07bf6fc03a756354488cfb4b39ac0fc4f3208f913e8",
-          "solo_sha256": "a058327f9d69eb6988a021845d627946038f41a924a4bfef17393cf68ffb74a9",
-          "basis_sha256": "f923f163aecef250cec9a402dd7e6131d59e9d776b3dc997f162625b76445050"
+          "teamplay_sha256": "f7d33b45551b71eb3a0abb77acf17056b5bb425c9e46d076351cd7a7b992c6d2",
+          "solo_sha256": "0011e37d787d5d82723d4411faea866394fe32b38506f5997d11d1e4b7fdcddd",
+          "basis_sha256": "24ec0913f1c33d2b178c6a93b1714b189be19e1b57c0ac7f4d3b0f7d508fd8c0"
         },
         "origins": []
       },
       "champion_count": 45,
-      "sha256": "07e438d4944e709401ae08d1037c828782a67558643f16b59a90247cc17087ab"
+      "sha256": "e608995c716b4abe9992129fcb0b2022dc3be43c1777e5ece40a235df489acdd"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "emerald",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.881758+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.656635+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2319,24 +2319,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 48,
+        "served_count": 46,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "e81793e2a75fd3325f9fab432bf8a1890f5b35d99360cd9397919105d93c1e5d",
-          "solo_sha256": "3a50eb09ad5fb442a17edf55b54b507ee1626b780acb954a15c57bae67e098f0",
-          "basis_sha256": "03a63f1a9bb0ebd2cf0d500a9871bf1850891d62f25ae4f455a09cfabc4dac7f"
+          "teamplay_sha256": "8156dd3b8d40c98335e43e3e6be4ae8f718110b200c9c5c1a590b148f8385950",
+          "solo_sha256": "de565cc193953b1dca7dafad7ac68d32468c496f90cbc7446e0ab985373e0674",
+          "basis_sha256": "86df40045af686acb24c540abb8f995e4716c8ba90bec256fb7136fe33713ccb"
         },
         "origins": []
       },
-      "champion_count": 48,
-      "sha256": "796153660a4f6aa5ee930f9d284fbcfab75ae945ecdce9267ba25b374b6c31d1"
+      "champion_count": 46,
+      "sha256": "dd2324891760de367da06657a59d74023bf49d87c3602b7144f80f7cdf0ad762"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "emerald",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.887912+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.663131+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2351,24 +2351,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 47,
+        "served_count": 46,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "f2f3ac17241ab9d2cabcd11eca5b0058d4036e20761f9a88e290fc533b2e25c7",
-          "solo_sha256": "28d38536250cb55446d95c89b04c0e1f571b6846c88d88ff3e674ea11e781f1d",
-          "basis_sha256": "39e07d1377cb701c8103250d4523200b2d732d9053f797b842b31f6b6b01c683"
+          "teamplay_sha256": "689bad281556f385d285302dee761307fa00b0e0c2e34f3e7fcd8d732c982cc5",
+          "solo_sha256": "dd1153126af0c3ef16a0d4979004d8145c255db103efeee7290f9358f841405c",
+          "basis_sha256": "1d24830913b45d992951cd33a1bd10d422a52078a3f5298be626d3775f5aa4d3"
         },
         "origins": []
       },
-      "champion_count": 47,
-      "sha256": "81132d53b03f06bc35c109d4a0019c2bbb7161e84ee00121289016525de14a02"
+      "champion_count": 46,
+      "sha256": "e38e0475c1093c980fa2d553c7d1e77b9195a168777786d1d410bbeeca65be5b"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "emerald",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.893907+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.669577+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2383,24 +2383,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 49,
+        "served_count": 46,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "d41aa6d94055ffcca358131f9958b665b6d406e2bea6e6e9aa2e9ed739686bd8",
-          "solo_sha256": "70c73e619a39a11d68bcb6f36c5bfd79e39c16c59e35c00e9e7edade0e642ce5",
-          "basis_sha256": "5eb47f7e695c861a4cd7f4263f46fb969792742e31283799ae0bb858a12ef009"
+          "teamplay_sha256": "c61037add30e196dee4a7f3e6d1700a4bc769dafbead58083cebbefc93ff3d1e",
+          "solo_sha256": "83c4cb77a3578d78704759e750980b6f5774ae08e68f47d44ba722b1cc36fc90",
+          "basis_sha256": "a6e74d5fd5bdfb86818e2e57bef577b29e392ebf6761a6a8922398ca31632e4c"
         },
         "origins": []
       },
-      "champion_count": 49,
-      "sha256": "136b0719acf565a0eb7c25c1ffb32670fdb0dd5b03257de9afc6cb5dba8af3b1"
+      "champion_count": 46,
+      "sha256": "9d17c4a674728933ef523fcb6320ef5f31b81e5b67840061c8c5d5fb51a20918"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "diamond",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.900302+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.676236+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2418,21 +2418,21 @@
         "served_count": 50,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "f4c0cd0b878af3176cf05fc88bfd15096897d0233ad3a343e9ba69f6113dcfd5",
-          "solo_sha256": "cca989301754781252f786c36cdabc86b4723c837ddcdabdfee61972de87c6ba",
-          "basis_sha256": "fc4378be573b416e912cca1b2bc284097202f0146330520d5c3a3ed389d18dc7"
+          "teamplay_sha256": "f4f4859610617268eac30882b086d8ce44b5f21414a992ee34f864c52ea37a52",
+          "solo_sha256": "a9d43efc8577cfbadabfd53aa3236b4876e4b00f69e626ddd65408cf65853104",
+          "basis_sha256": "1f127ca2ff74a72a369b8afe38587ed88ec4cb306b2eafe99224af42f05b83b4"
         },
         "origins": []
       },
       "champion_count": 50,
-      "sha256": "42afe9a993e50803071e5e6802a16d59a8b0197d24c7024baf881f065cddd7ae"
+      "sha256": "4127418d81a934b49218cf54856c64fc1740d60d0fb49ce63abb2c36ea776d11"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "diamond",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.906544+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.683078+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2447,24 +2447,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 39,
+        "served_count": 40,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "aa258011f833b8a934eb0f320c85b1b62dc9f0eaaeb8216d8e7c90d5d96d4d3a",
-          "solo_sha256": "b8670b563fc7af80a0960054a6f389338e435357391aa0b189492c87f7d5436f",
-          "basis_sha256": "a31beff41113951996dc9480e90adf74f7d43bfcca0e5e0b50afd4ff27cc1461"
+          "teamplay_sha256": "20cd0a71049520040a0220b7c89dae838c9d7d3e59560b9c8756c50a3ef82356",
+          "solo_sha256": "6a6975fb0b350e72b9ca2eafa244adf49956216a8da7aea030f8420f713084dd",
+          "basis_sha256": "44f551e7e0cdf5f6b3ad2d05272ecfc07637609202318a7ab0bc1908080eb844"
         },
         "origins": []
       },
-      "champion_count": 39,
-      "sha256": "b2cad3ac03d7c713de4ac15cb03e111ebdea9820cd859c78fab857b43905427b"
+      "champion_count": 40,
+      "sha256": "a45ce73fd6b751c082ec2f639263899ef92e43fca252959a95c0a49e0a700aec"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "diamond",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.911671+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.688746+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2479,24 +2479,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 47,
+        "served_count": 46,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "3eb2381e4a0507dad3c97e1c70cba01aea013dc781359a23c4ffe037c59cedc9",
-          "solo_sha256": "5ba96665cf77e9cf829da05adffb356c424b7c42f75aee04eb0cc90959c9fc18",
-          "basis_sha256": "0f7d7c53f4de317ea2eb0c19407328863c12dfcd4ec7e3d48588dcba7e4514b9"
+          "teamplay_sha256": "a8b49dd8ac89458ebf3d57488b07dcb2a8cce7120ec2afcb7d2858697417b910",
+          "solo_sha256": "d1a3af192e9fd09759e613e171739d40be59868c87c3a2217148feb4b900f687",
+          "basis_sha256": "740e055849026dc8b15d9596c27a9501be3fcbea6e7a1b94c8eb15c7eb799f4b"
         },
         "origins": []
       },
-      "champion_count": 47,
-      "sha256": "bd9b34fcf07ad96d65a3fd9dd7acc3e405be40444c7c20ec76d9459b65a4999c"
+      "champion_count": 46,
+      "sha256": "f6c26042c48cf83d15528ae746d764258a33144f1cddc01835bae2f6dc55e862"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "master",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.917598+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.695173+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2511,24 +2511,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 47,
+        "served_count": 44,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "bfbe49c627f07d57853886639596d2f132f0f2f8b9f432b4c08249f37e5b7a01",
-          "solo_sha256": "2c34db562396e15ab6f8b0cdee73b25246b9c2b7d38b91855b25b8990db98b8a",
-          "basis_sha256": "56cfd91f070eef1e8b753cb4ec1648f30ada851d342e899adcf7942122dbcddf"
+          "teamplay_sha256": "2ceccf2f64d053d4452768379d6dc710f4de7c25221a4da069d658e6d0c16cc8",
+          "solo_sha256": "2a501ff69668064f64df6af27444f120ea1d5d9670904419d0f2b41b5feb2d97",
+          "basis_sha256": "83d40c5986476d3938337a8c755ac74997c265c306eda14784716ed2159f6446"
         },
         "origins": []
       },
-      "champion_count": 47,
-      "sha256": "1cb58a3abda3cad60c6a936628b53d6964b6987cdf527b40aa40ede1b0a64283"
+      "champion_count": 44,
+      "sha256": "06fe236441d6cf6046499aeafb886d68f5630fdc5e54df1b4d164195760aa7fb"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "master",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.923660+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.701589+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2543,24 +2543,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 42,
+        "served_count": 44,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "316adbee83a5cc0c43d5b39e700c62415f04bbf3dd1f5caa9b240ae7da672edc",
-          "solo_sha256": "ed415541c37886913305b18b86b12bdff319499cbf8bd7066fa04aee3bf95024",
-          "basis_sha256": "b3403c90abe8e5fe0307634ca14a0eb2b7b2148be6c1382bab2fa667da01d844"
+          "teamplay_sha256": "2571c3adc843a478521708023fcafbd2cb36a3b9f806608d7834982daf77983e",
+          "solo_sha256": "baaa031aa5b8d3121c2e507ee285f22320821ae8988bb947b048b271a2aa0e05",
+          "basis_sha256": "7a636b78cc27498b04d45104d15d91ea1eb49a1e8422f9a1c9ceed0688f2df42"
         },
         "origins": []
       },
-      "champion_count": 42,
-      "sha256": "e10c8e9f302f81960dc39e4943a92bca3ebc7447dac08061982811dbba1528c4"
+      "champion_count": 44,
+      "sha256": "1237e2d03d82fd28c9ba68c2e310f459feb0007500667cb5cc1a7e342d1f5551"
     },
     {
       "mode": "teamplay",
       "region": "lan",
       "tier": "master",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.928814+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.707486+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2575,24 +2575,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 41,
+        "served_count": 42,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "4782d83026aab01a0ef174e1225de71f71ac3ed6f5cf732f32596d69323361dc",
-          "solo_sha256": "13246f98757823403ca6869939148b7ee8a53ea10424610d9b5d63d7486c0627",
-          "basis_sha256": "2faf9d31d0102ab0d45d435e2c438813b99b823ddb66a70abf630363f69e3c25"
+          "teamplay_sha256": "5c159b855a9af5ec535aaeadd3b380ed014624dd564fb57a955e770ae338a448",
+          "solo_sha256": "286b7b00b5f67e37a0f80c08ba589515e67c2e56de90ddedaabc23227815b4aa",
+          "basis_sha256": "3112cc7d71be439450df41d8dcc4aa5fcd0d1ad10f35cbe8e9a107760eed817f"
         },
         "origins": []
       },
-      "champion_count": 41,
-      "sha256": "ac8b1ef91342f3208ca3795b2f1d39638f52314571e809726aa787d1822f1457"
+      "champion_count": 42,
+      "sha256": "16422353cb9b29f27f305f65c8a58d70e8ca6088a7c800c25a554a74702206f2"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "iron",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.934143+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.713418+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2607,24 +2607,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 34,
+        "served_count": 33,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "1097f921e91c67bd5376c05ec2259de29d29592e13fc7cb2053aa2c28d56c26b",
-          "solo_sha256": "4411b340f9eb498971e17313ea6e06c1d7862ea1862c7169144b14144b5228d2",
-          "basis_sha256": "2f10f752b64f05ca1ec392ddc2da8b4a5d1bc10ecfe7729429a939fa51709c72"
+          "teamplay_sha256": "14f3b8ad68fd775eb3a6c9e2c70953b955a00f6c641e9b23371558fb098e4673",
+          "solo_sha256": "fdc2aefee2368bd415fcae60e682e5770a990760c56bacec6b1f2d3292bdddaf",
+          "basis_sha256": "8c2bb8822b724d88efced84dac0ecd70ff1f1661ff230701876f0f7fe5d5af66"
         },
         "origins": []
       },
-      "champion_count": 34,
-      "sha256": "c4215189756f83f1c6d78e953da28676d3ddb21b24daacdee4fdf79136cd57eb"
+      "champion_count": 33,
+      "sha256": "5f344e36f869209d006a1e38bd370197f384733e2d7dcf172357de528bc52d8a"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "iron",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.938319+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.717926+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2639,24 +2639,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 35,
+        "served_count": 37,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "4427ff720c7329a9aecf4db9a98202ad3dd130c74f4f56ae99bc9cc38c75193d",
-          "solo_sha256": "7189b55c2c614cf0c0c3472b460160e12659a106378f8fb29c564023ddb79b9a",
-          "basis_sha256": "0438e1a30c2ca05617cb4dd18b6a5d9a8fa641222a15f2d88fda6e9b40fa5f69"
+          "teamplay_sha256": "98f3e0505c00b6c9e49b19ebfd75f6ef55873edd0d02118f49a27eaf7b4657e3",
+          "solo_sha256": "2ae1f90fa8954a152b1648eb9456e4902dcbd350c7f9dac43810c4ea9227783f",
+          "basis_sha256": "5558e17b1fcb455356f3c863cee0cbcfc31b733d57eb81ee244ca6ef5a7bbaff"
         },
         "origins": []
       },
-      "champion_count": 35,
-      "sha256": "5b58b87f115c0f7cb6fe2429e50b06f7bbe9fe6feafeaf0fa7a50e0723075237"
+      "champion_count": 37,
+      "sha256": "f92f5b2b36de4041bb68496ba7113a0ebe503f9bf662a16936ea1599bf8cecbb"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "iron",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.942979+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.723305+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2671,24 +2671,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 38,
+        "served_count": 36,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "d060cdb38420a887944e5c145c146f526e3d4a3930a5be1570d500a495e64854",
-          "solo_sha256": "99f4ddbbf31b7d29ba7cd7ddba064a4119d9992838defea3365b7f5dbc6dc17e",
-          "basis_sha256": "62c1124bfc3f73bde8e392716e17e006ce7ac22ceaaf93fb33764fd32553c045"
+          "teamplay_sha256": "d4d8ab163be216341a1e470709838d32f81d657ba49e7c511c73deb553f65cb6",
+          "solo_sha256": "2676cd8b999566bcd123083f4ecff55f8753c992e817a0dea93bd6d4daa432db",
+          "basis_sha256": "c7e96acf019706e550bc7135b883aa00b62e17e45a95e2b619bdfc136d01c7ab"
         },
         "origins": []
       },
-      "champion_count": 38,
-      "sha256": "623ac78388fed107382028d867e149f7eb1c2436d5a1edc084c83946e9092222"
+      "champion_count": 36,
+      "sha256": "446f2e9d8193fa6853d4481b38d02f01799d84178171a2e08fbca51cb7b8b656"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "bronze",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.947829+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.728482+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2703,24 +2703,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 35,
+        "served_count": 36,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "27d8874e05c03ffae2801de23d4071dabb752431412171d0bf618c1e903be0fe",
-          "solo_sha256": "6c980addce450c4472551eaea310d97711a0a16aaf057c7cef5f6ad9654f4eba",
-          "basis_sha256": "e15b858a1fb4a2783f1991ad32892b237f5b7bee6b7901fb933a538995a89b0d"
+          "teamplay_sha256": "57446b4ef282fbef295e87abb2e71cffb992082bc29010bbc3e1d78a4b45d535",
+          "solo_sha256": "1c89aa29774a8c39bd9cee2c197a5047e3827803a676932222df36c409fe9c04",
+          "basis_sha256": "e042887b97ba551cf91b2a126758aa662e870600b2d4a753225c1d7cfe437be9"
         },
         "origins": []
       },
-      "champion_count": 35,
-      "sha256": "06f0f0e42bbf204402db817f0ae8abe739247cb17b76b91fcc22c5d72631f657"
+      "champion_count": 36,
+      "sha256": "ce8b515e6012e08eb1a19f36fc4ea50a69751c618e7f41ccf8c28ebeece5ee74"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "bronze",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.952329+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.733598+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2735,24 +2735,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 39,
+        "served_count": 37,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "6fe26f6c5dd1156a21a7da48557147eb04074821100dbfcd26da555f2fe148a3",
-          "solo_sha256": "c081de9a57a44f35d8ecb733420d38bd4a935b3eb26fde8444c497034d64b285",
-          "basis_sha256": "a49ba1a2356f1357cc2f13c17f5090a2510342182915d136feebf1746bbb4628"
+          "teamplay_sha256": "fb4c0c11da1ee6558802b7cb7f4c4325677f9335d6689a74b36a8cdbbf1380e4",
+          "solo_sha256": "3f7ccbf41c2f4283730ed6887df7c645a5c59054d43432e416b403cca4a0dc96",
+          "basis_sha256": "8999ae66d87b1b8008609219a044290e8521e4339912b7802776a186ce99914f"
         },
         "origins": []
       },
-      "champion_count": 39,
-      "sha256": "7167f5e3d405c97a03124a9f7bc7dc5907ac49ba8eda36f241521f888d1d78b6"
+      "champion_count": 37,
+      "sha256": "4f1fe8b9c429e9e88c417b3981ff08ebcb28d25477af405d573e92f5c70853df"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "bronze",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.957199+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.738890+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2770,21 +2770,21 @@
         "served_count": 38,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "87a51a5f7c09377fc2eb0d1162c563e8b6dcb76398a5aeb0f540658228927a40",
-          "solo_sha256": "ddb5707c09f438c52da185907451de821efc64d1972529890b5da1021927ab12",
-          "basis_sha256": "d746ad67c8a50d0283696cf83a456b4ccae004143198f19ad14d95eb7e271d14"
+          "teamplay_sha256": "b5ef13a03e081411b83d1fc0f658a6b4e173d22f40808780b97c4234748096eb",
+          "solo_sha256": "541d6eca0a14b8a6d4538641f232ba63751cf6a791e8887c9514e9e2006071f6",
+          "basis_sha256": "67b4bf7d430f35135d5d399ea662650f064a8d858c94cfd8816da02585985513"
         },
         "origins": []
       },
       "champion_count": 38,
-      "sha256": "3a062d23c05d745ba6fe1821fa05113ebddbd8fd8f7c9a95c8a12010eca388ea"
+      "sha256": "d9d85b19fa5e04fd816177b1e10345467ad2c99efd69e0f6be049a221672e59b"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "silver",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.962105+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.744358+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2799,24 +2799,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 34,
+        "served_count": 35,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "a9798668e8b989f4114e2682b384d779a10a27a7418ff255ba320915f22cb743",
-          "solo_sha256": "c5b8f77b221c62afb245f4d8ba66701aacc7789af9e07ef6372ac7e63902ef69",
-          "basis_sha256": "f0a81085d05b346f6348d5d001f40f6300a7e2ae0cc3ff297d5ba3cc86557ee6"
+          "teamplay_sha256": "3e5ce9888d5d9dae6bd670e7a4c2d7287b71e8feab7afaf19f4a7ca37e87703c",
+          "solo_sha256": "7a71a8e4caa08f3535c5e0577f74688ea19c5cece9670ca42723839a290aadb7",
+          "basis_sha256": "7188965fa09410407b29d60356b453d85deab96b74ff57b78783910c6d763db7"
         },
         "origins": []
       },
-      "champion_count": 34,
-      "sha256": "ff5342af5f2f563ca37b84194664942a3ad64f9c6831b660beb7787aeaadf598"
+      "champion_count": 35,
+      "sha256": "94eedd76ecd82b084e77503cf61460b6b259e926b481a1290ff369e6683316e8"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "silver",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.966831+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.749748+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2831,24 +2831,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 38,
+        "served_count": 37,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "ed81cf12ce1a0854c25d6aac04c6161f366fc4fd88c544e5eb5244fdaf2d762c",
-          "solo_sha256": "db4fc5944f4605fd094fe7aa7230afd55fb8e769d15194f89c1f2751f35d5b7b",
-          "basis_sha256": "62ed400159b42407f91c72d89639bebeb8a315e9b4018f06b4242de186f333b3"
+          "teamplay_sha256": "5c112e76f1e353f12d56af9eedae31d6ae84073ced3930df5f8d2b8faa7889ae",
+          "solo_sha256": "c101bf7d4f395e7aac849b2fd30f1598e9f61794a5527a6df79a97dacffd9b4c",
+          "basis_sha256": "fac730b3a30c7162d209d45094859092046b3a1ffcabc8fff141488ee9b743f3"
         },
         "origins": []
       },
-      "champion_count": 38,
-      "sha256": "d6c262b9f3b65b4319951103dc6bdc30626a2e94aec4591f0b6317e4cd98f76b"
+      "champion_count": 37,
+      "sha256": "ffbf24993e5e6b5be93a02078deca594dfe543363667bc7be4767061c26b2788"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "silver",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.971800+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.755194+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2863,24 +2863,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 40,
+        "served_count": 34,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "9128e1e00ef65c398f11c1a4fc706e535e404f8d31ae817fb0b00d93559ca341",
-          "solo_sha256": "0bf1a296b89c4a4f87cdcca0205daf15dfd9c16d52237c8b53e54c4cfaaafe18",
-          "basis_sha256": "b7833a73e1da2bfbf259f43bc296dbbba8cafa589571c08acd3445ff0c096bda"
+          "teamplay_sha256": "21c3708b20535ce7e268d73450df562966ee4beb41f710dbb3d486b15fe80c3d",
+          "solo_sha256": "92bb4872f7f0cecd53bf2a5fd29b6f1661bc7fb4617c4cb53610274122cb224f",
+          "basis_sha256": "b259dfc9392249cb123bfe61ebddf58aaf1df1129b9385e9a565a2ae42cf4f57"
         },
         "origins": []
       },
-      "champion_count": 40,
-      "sha256": "5615fd984421b61aee6e6054a406068ef01e43062e29cc295c97d02355123ae5"
+      "champion_count": 34,
+      "sha256": "ee9c40ef36f62bb3e32fb5cba8a8d735179134e0af73ea0731cb90cc5c76835a"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "gold",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.977015+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.760523+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2898,21 +2898,21 @@
         "served_count": 37,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "b5df9da420e3ae62ec5993194552693a2b16e198e295b784a9574a4a9549d8e3",
-          "solo_sha256": "f7b3fbbbe0c0ee20a5b3e34fdcb7f5485a8b43c4a3836d185e327c73d9f72b4b",
-          "basis_sha256": "c103822de1cfc51354dfb60895918dfd05efcff6c4bc18303359c7c9e5b5f6ed"
+          "teamplay_sha256": "3c0abd53d57f04e6d9b2cff0477a927890bfe8d7079687c972d93ac08a6d7fca",
+          "solo_sha256": "fee1a2cebf97ae91c51d7f95c51d0ce8238204eaf7a42957410687303f4ebc72",
+          "basis_sha256": "5be5d52b9fb1da32cd815d8cc19091a8643ea9b5b5d9f2030db13607f7e64a06"
         },
         "origins": []
       },
       "champion_count": 37,
-      "sha256": "ae7b8ce8762f57a05eac1f54b1a7b9a0d885af1d3b58cac110c53cf6157dd9d9"
+      "sha256": "7940eb1543604dd3fb7fbd026c0b6d3cb9e600dd3cef1adae4797068dce5fd15"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "gold",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.981982+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.766087+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2927,24 +2927,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 35,
+        "served_count": 36,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "279d288ba168a0f6075d8fb899a8bcd0e475c3db89f6c48b6eff49ee6456de0a",
-          "solo_sha256": "44bf3cefcbafe3ae3f42fd59af431b2476478b38a58912fed92c27993d1e621d",
-          "basis_sha256": "3ddde7ca93046e2f513bbeee2c871d98b4dce974a03f67f6c3a31b5481575c9c"
+          "teamplay_sha256": "a627c76c3cbd3777163dd72d09e2115527fb25b536b4b3f54875b86ae39fdf80",
+          "solo_sha256": "04f50ba12c8c72b139bb0510b126c4a059fcae50a49592c303a088a7b5b3993f",
+          "basis_sha256": "c867012de7465339260858759d368771cd67fff33821715dd133a00f1037ea12"
         },
         "origins": []
       },
-      "champion_count": 35,
-      "sha256": "80da3d8ef75effbdf268eb780c291d7f0c815536f5c7b7e60bb415bf519fc969"
+      "champion_count": 36,
+      "sha256": "d0425f256bb8c6d5fdde9b1bcd096469acdcd7a14c535fbb96c2866e71002dc2"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "gold",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:08.986906+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.771673+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2962,21 +2962,21 @@
         "served_count": 36,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "b87c9bacd65e47fd4316bd8c8907011a5027f8f868b45cf381ae409beb97339f",
-          "solo_sha256": "d1c4ec03ea821d9e3f7ab784be440eaa86d86a9690e387009b2220836fad297e",
-          "basis_sha256": "244294f03f5ea468a9377916cd0ffb16374567dfc2170ba8e1e44e8868a37ae5"
+          "teamplay_sha256": "e8a1f6eade714acd6b3e00ecc68f97c408dfc0355107133ed959b96b43fcccd9",
+          "solo_sha256": "dcfefd032360a44e90ae7b6329815b3a357f693d9cfea68b4ec0f1d5cdac26b3",
+          "basis_sha256": "8fdb7f762584e80fc76a1e18671d422606e9d10fdad7671ce043979f9d8fad69"
         },
         "origins": []
       },
       "champion_count": 36,
-      "sha256": "8cea624c44e2fcccf0b67faef08056bfce0347de8082d6cd50ac6d0798e811f4"
+      "sha256": "39ede81cc904d9d3830132280401f830ef8546097cb52250c14dc9f6cd486ae8"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "platinum",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:08.991859+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.777262+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -2994,21 +2994,21 @@
         "served_count": 45,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "382e7711c5c0a7c8f266a784d7f6f5225cfe91f9de24f5ed9be0a4f5828f258a",
-          "solo_sha256": "357930c6acc6828f910c6a52531a7b13768ac1e14f07f0f2c6816950b9f55db7",
-          "basis_sha256": "8df7d0f0720378a2ba3dd6f983d5b2bdceed7c3f71d7b390f406e784b2cefc73"
+          "teamplay_sha256": "94a11301a062186076b7dd2f3296acaf8bdd920c85d4429d1a4934911b55e8d0",
+          "solo_sha256": "34ab1ac679f6b107321be73d6a113dad6f51a8f272d33dca39376111aba9d075",
+          "basis_sha256": "0784f69d3e2813992a7759197ba47992f4f1ee0b902a2bed8b01f7d6d8a5839e"
         },
         "origins": []
       },
       "champion_count": 45,
-      "sha256": "6700ec5d689d2974547caf6263e83c8bcd036c547afd197381c1afea95f95773"
+      "sha256": "00b9798a27df6a5e570505ee02eff58ffc41aeb11dbae19e4f420aceed383c9a"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "platinum",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:08.997583+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.783788+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3023,24 +3023,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 50,
+        "served_count": 48,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "08900e35be676260bbf8857c2ab5653e80cab65c9d0f548b835fac5cc8dca017",
-          "solo_sha256": "e51d520ef96fef162b1478a0771f388fa59059d2b0f4fece5b30939e5d5fcd5f",
-          "basis_sha256": "cb6a71cebca765a8e33226c98d3a6ebe94e56e2868d4a9e9c295c9626c0054aa"
+          "teamplay_sha256": "d6de3a38321308f5646530453b94c99bd6d8c90b6883582a47b89b075dfa218d",
+          "solo_sha256": "19e6f164c4d9296d6d8a7f7b3b22cef81abb7abc8b69d22899066f0e088a3f4c",
+          "basis_sha256": "6d6493780bf669035a39d2e326423c7a7abb15fab531858a56af84bd74a858fa"
         },
         "origins": []
       },
-      "champion_count": 50,
-      "sha256": "626262be4aa460a36a49e7946da329d01b9dcc805ed69b64ad9534e7c5386f7e"
+      "champion_count": 48,
+      "sha256": "ea19b43266d11b9e9449e69a9f1a6d178558769791a51d774edae30189168f29"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "platinum",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:09.003705+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.790568+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3055,24 +3055,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 46,
+        "served_count": 45,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "98e2b009a0587d3bfcee8a4e658a64c662a2de4e29bbe15a12176df8e66a3b45",
-          "solo_sha256": "80bd0dec3a101eeb40e7492952b0080576675b9b90d8bed7c9745c1984e3b285",
-          "basis_sha256": "55fd2b8af47880d3aa5b76616484676cc70cd7f98afac09b7810dbf1679a9a94"
+          "teamplay_sha256": "77191ea0a89cbd1bf85d7a3c353b5344dabcf5713276692e14316b615f4b72e2",
+          "solo_sha256": "1c6fb048375ac51ff72b331af442c6337371a56d7b34f513a88b471c1c182efb",
+          "basis_sha256": "5976ed312f9359256459420658c7a12571881ce0dd149a59e67fb083179cafcb"
         },
         "origins": []
       },
-      "champion_count": 46,
-      "sha256": "175414090c94e8accc92520d993d595cf6d7706b1ab95056ec1998ccfacfaf69"
+      "champion_count": 45,
+      "sha256": "778f2e3ba1152b073fb25a7c307538ddecc6a0a57fbf4c04d8d03017bf9d844e"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "emerald",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:09.009691+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.797181+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3087,24 +3087,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 49,
+        "served_count": 52,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "e60ccde811f95dd65ae7537e086b67243d25ff463b0a7457de3289c38e0f6751",
-          "solo_sha256": "e2562b5edee87d1986bb7fdb574a8ee7961b7f24684f1263cb079de622f52580",
-          "basis_sha256": "2d2afca29bfd6e063bfd5ab547f00aa61695fc3968165d61126e3174cd8d699d"
+          "teamplay_sha256": "d73c1295ae6b8561865f9070eb1a24188f65eca209c6f00f9ef6267256c7247b",
+          "solo_sha256": "a277519fbce518e1622cc1b500752939e9b6d087c893fe3f2b6e8b7b80bde664",
+          "basis_sha256": "dd241770f063e47ced22f5145c817514ef7ca276dc5a9664079a4de7147baeaa"
         },
         "origins": []
       },
-      "champion_count": 49,
-      "sha256": "30365281e2911b9addcb60c399a20a108c15ce287629d86b54b17eceb40577c3"
+      "champion_count": 52,
+      "sha256": "b1dd741f9415a31dcde0b195d1fe06cab6c0098d38f22ca6d566532c4274b2b7"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "emerald",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:09.015755+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.804321+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3119,24 +3119,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 39,
+        "served_count": 42,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "f4e048ae1c1352d92b211a80518c312ae25d4435ca629e963c67106fabb69449",
-          "solo_sha256": "eb6e61b99ba2348a1eac7493d1bba805f0f84b3144717e8f218970d18d06aaca",
-          "basis_sha256": "88d239656d9b9c412fb83c197059a861d4e373c66abec99cc0f24d5193c32813"
+          "teamplay_sha256": "8dd6fcca97ef456589329a988a85fc0c226f1c7111f410a33a5f5eeb205a4008",
+          "solo_sha256": "0de995d7c32f26880761620a1582d7934a8e7f1a839afa877eec5ea4ac3c6426",
+          "basis_sha256": "d7d242888b20e2b076646eef6f32521d04ce669744cba07d531d71c6fe4ccc76"
         },
         "origins": []
       },
-      "champion_count": 39,
-      "sha256": "7328b181a9b782ec85cff6a801f103dd9e5ffd89c6d3fce786db0001c9e147a0"
+      "champion_count": 42,
+      "sha256": "d1b78c4117e9c69a5fd33dd05388480fa44ee720caa1e7b8ca3ccd686c9d6344"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "emerald",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:09.020899+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.810368+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3151,24 +3151,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 48,
+        "served_count": 50,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "f3b05939eb6e174b28d08f3c296942b6e4e4663b0407d643f3c6c2cb12557052",
-          "solo_sha256": "e13f4d44b9189adcd65180b72e9f23d8ef6feebab9dd4e56849365d24ed6912c",
-          "basis_sha256": "4e6776c95f024268611892ab2a971be4a47de4434dddc18fbf38ffec11ce933e"
+          "teamplay_sha256": "cd2062fbd9043e44ac3f1769f134abcdad7565dff48f8560eca0ba29715c631e",
+          "solo_sha256": "62bbd8edfeb64335906f830b5f23f8d865feaee290d4be66894596208c554e51",
+          "basis_sha256": "ab9fd6be05c53c7f90f679878806466c55d82b71faae408483cf4be78f538e53"
         },
         "origins": []
       },
-      "champion_count": 48,
-      "sha256": "fc9513a8641651b25345af9d673138c64340218e85339b160da54b9588be6f47"
+      "champion_count": 50,
+      "sha256": "77a543ea74992f358539cae76a2813beb3b31ae4709581b009b90e1e59524494"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "diamond",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:09.026874+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.817309+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3183,24 +3183,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 57,
+        "served_count": 55,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "65e488bb2d187be62553ef925a2604d6c4f89ed024fc987b2fcb4ea2e02598e7",
-          "solo_sha256": "00195cd625554415438d77248d9515ba0c13e970a7760497857f58daecb8e5df",
-          "basis_sha256": "e404870981d9b843d33c2f558b318864fc381f783d871d09973b019fb1416042"
+          "teamplay_sha256": "cff8056a9f8146da2374e513c56fdb552936f350f40202678689f4cf57866d96",
+          "solo_sha256": "8c7c725f17e50727ed4e0b61ddb2f643d375425e07acd207aaea36bf459569d5",
+          "basis_sha256": "520746df3b947d7fcdd7e12fc47292c0ef6ee8294a77035857235f85fefa6fb9"
         },
         "origins": []
       },
-      "champion_count": 57,
-      "sha256": "6f5bf0dd9bd0326d78c99e1faf63288edd639a72c395af4fa2d23240e150cb0b"
+      "champion_count": 55,
+      "sha256": "1318730d0970463e3253ffac567bcfb82296d42dcb3a9fd4632aa283a6d0d5e4"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "diamond",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:09.036186+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.825948+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3215,24 +3215,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 48,
+        "served_count": 46,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "3c202eb869e64fa95fb34f53db590f0bfd3404d4f68eb22b798144e97b787818",
-          "solo_sha256": "2367fd84e51c56891c4c2a39f8f972fc0dcd0bb2f3e6486e859d694bd5472c45",
-          "basis_sha256": "8a81061c5b2fd5b5f0a5dbd31a0cbe597578042184862c492d09300b56bf09dc"
+          "teamplay_sha256": "504714a70f31ccbe674d0452a2fcf51d7b6a17d08b13ff41efd5865bf11d4c0e",
+          "solo_sha256": "6b304b66863dcd2bbe7dde434cbb2c5edba4f84de9b0cced40891f8a97a07b9c",
+          "basis_sha256": "787ff1c3ba8ed667de9795114c3e85e7514f34d0112ab4007cd752893a462755"
         },
         "origins": []
       },
-      "champion_count": 48,
-      "sha256": "6d77858f869103426ac4c6d19f0fa65e75195e17325ebd5f9f4ad302ce62537d"
+      "champion_count": 46,
+      "sha256": "f8fe9c6dc80b77aef23bee795dff2cfdadfe9e43906f3a68275f25998dafe7ec"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "diamond",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:09.041935+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.832226+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3247,24 +3247,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 46,
+        "served_count": 48,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "8b348c5b6fb21d667be38503c5b398746469abb381b30be2e73d8243700088f6",
-          "solo_sha256": "a0537471512dd3a7fd94458ae93ec900df2122825a1b5c50930f610469d8ad57",
-          "basis_sha256": "d17a74366bf9ccb981a4649f2653f1b9cf97f45214243c41cfc2800af6bc387c"
+          "teamplay_sha256": "ac56fceb79af024e22f2eaeba5f4354f12bb7fe4542136e1dd1b8fb0569db9b7",
+          "solo_sha256": "0e85cf8aa9ad326448243a28f6293594094cc2b5bd55756e2d3633dd0052f713",
+          "basis_sha256": "79083e2e00b9cbd7adf9295569bee9e37cc84f9955d040f0d3896ad7ec1e1ef9"
         },
         "origins": []
       },
-      "champion_count": 46,
-      "sha256": "12b090bee933ce943ab930ee22c3ab10f9fc1f328f9d7b831361d3021a803561"
+      "champion_count": 48,
+      "sha256": "5d43bb8f0bf62b7ed69cd57650fdfa825c9f11e6e18d08944b8f0d12d25e853e"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "master",
       "window": "current",
-      "generated_at_utc": "2026-12-31T20:56:09.047612+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.838844+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3279,24 +3279,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 49,
+        "served_count": 46,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "b7490a34086ea1fbb6d334eaefa3139aca5cfc3fcfb8c00741b5483de8d80101",
-          "solo_sha256": "09f52e21a9613e1153a9cee87584e515424ca91270ebc4c1e054c64106520ba6",
-          "basis_sha256": "7fe83ddf3763b9daeeaa791c4100d9604414ffc1f5a404e656e93e26347613ee"
+          "teamplay_sha256": "eb8c4f69ae54ffa239503bc40e67192f62e03531880658b4d359e84e16e71ec1",
+          "solo_sha256": "a457c3f6ec7536e0575bd309896ad71bef867483f7e1d5e15117e6e8dd81ac52",
+          "basis_sha256": "8efae1e5c06dc55679198a67d0b7d3e1f9c8b0117927d8759b2b55eca55e3975"
         },
         "origins": []
       },
-      "champion_count": 49,
-      "sha256": "816782110687284828bf2144dc53cd850e79d9d2a78578a45c7c891cd705e417"
+      "champion_count": 46,
+      "sha256": "334fc5c61fb08ef0ca2ae662c916347a5af61c5a8a52cb5028d543dff4ad47ba"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "master",
       "window": "7d",
-      "generated_at_utc": "2026-12-31T20:56:09.053570+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.845250+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3311,24 +3311,24 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 47,
+        "served_count": 44,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "b92af159d60e1ce437188b536d824079790fec6f4394c007ebd36860666e61bd",
-          "solo_sha256": "955160dbe2ed2c3e8abc623a650269ad946f7f1057c6c71cea5a8ae1e12eb822",
-          "basis_sha256": "523dec8c1c62a6eb0079137f3b126ff71f21b73521f17cf596f8339bacae9658"
+          "teamplay_sha256": "df5aa73f7e787c8ad088f73d3995252a081b52d6c718bb9298ef4c3284e3cb68",
+          "solo_sha256": "6cd20efb2670f01a9f95b5d9b10a9c383ca9ca628aecc8180733300b2ad18c97",
+          "basis_sha256": "b194828f48d8ee3430dd2f49fe5fa1578467f879eca94455181d1c0e517f566f"
         },
         "origins": []
       },
-      "champion_count": 47,
-      "sha256": "8326491c7bb70fe0598b89c63c9eb36cff0ce6b104630c2ec0f0df5d39274513"
+      "champion_count": 44,
+      "sha256": "56389b625ae0d1fbbb396ff36878c2163762c1942dac2a6d36a038f5a5feb87a"
     },
     {
       "mode": "teamplay",
       "region": "las",
       "tier": "master",
       "window": "14d",
-      "generated_at_utc": "2026-12-31T20:56:09.059200+00:00",
+      "generated_at_utc": "2027-01-01T08:17:14.851858+00:00",
       "availability": {
         "state": "available",
         "reason": null
@@ -3343,17 +3343,17 @@
       "status": "partial",
       "recovery": {
         "version": 1,
-        "served_count": 49,
+        "served_count": 47,
         "historical_lanes": [],
         "current": {
-          "teamplay_sha256": "aec8410a57b3ca046d369447bd974a5269665e9746431848cd3f87a0a4a44a8c",
-          "solo_sha256": "73b5ba7150d6414709d253a78b45935c8936de42c59f8830a1b4705c53ff3721",
-          "basis_sha256": "2b69d43450a461c84eb115b56c109ecd87c84c570be65cec1aed790d59b9e859"
+          "teamplay_sha256": "27a9739ce1886972928ba1a855ef42bb86290ec6477416b37afb0df47f87971b",
+          "solo_sha256": "163503fdbf7f02f96b22c683b47e237b1ca4ceb4bcba41c4a1f119d2235a423d",
+          "basis_sha256": "10d65cfe271be507c47abe9fe9d6efcb0ae2e4a00b7e5dfa4cade97a50a98c81"
         },
         "origins": []
       },
-      "champion_count": 49,
-      "sha256": "ecbb30c087001db363339ccdf1e6309090519a7818384d8aea9e4333e96fd885"
+      "champion_count": 47,
+      "sha256": "64bd65733fac78acbdf376d9054356dd448c590b6ee8618deb430465014109f8"
     }
   ]
 }
