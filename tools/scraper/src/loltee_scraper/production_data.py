@@ -184,7 +184,7 @@ def inspect_matrix(args):
                     if args.generated:
                         require(state and "recovery" in dataset, "Missing generated Teamplay availability or recovery")
                     sources.add(digest([bool(state), "recovery" in dataset, info.get("oracle_season"),
-                                        *(info.get(k) for k in (*PROVENANCE, *COVERAGE))]))
+                                        *(info.get(k) for k in (*PROVENANCE, *COVERAGE, "professional_sample"))]))
                     availability[state["state"] if state else (
                         "available" if entry["champion_count"] else "insufficient_data")] += 1
                     if state and state["reason"]:

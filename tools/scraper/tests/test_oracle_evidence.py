@@ -164,6 +164,29 @@ class OracleEvidenceTests(unittest.TestCase):
                 self.assertEqual((role.pro_pick_count, role.pro_win_count, role.pro_win_rate), (1, 1, 1))
                 self.assertEqual(role.pro_role_pick_rate, 0.5)
 
+    def test_sample_uses_distinct_games_after_validation_and_both_filters(self):
+        # The newest valid *file* row is outside the competition. Neither a
+        # later date on an older patch nor a rejected row belongs in the sample.
+        late = dict(self.player, gameid="late", date="2026-04-01", league="LEC")
+        self.set_rows(
+            self.player, self.player,
+            dict(self.player, gameid="two", league="LPL", date="2026-03-01T01:00:00+01:00", patch="16.19"),
+            dict(self.player, gameid="three", league="LCK", patch="16.18", datacompleteness="partial"),
+            dict(late, league="OTHER", date="2026-05-01"), dict(late, patch="16.17"),
+            dict(late, year="2027"), dict(late, side="green"), dict(late, result=""),
+        )
+        report = validate_oracle_csv(self.path, not_after=NOW, min_bytes=1)
+        self.assertEqual(datetime.fromisoformat(report.last_match_at), datetime.fromisoformat("2026-05-01T00:00:00Z"))
+        pro = self.snapshot()
+        self.assertEqual(pro.patches_used, ["16.18", "16.19", "16.20"])
+        self.assertEqual(pro.total_games_filtered, 3)
+        self.assertEqual(pro.duplicate_pick_rows_skipped, 1)
+        self.assertIn("LEC", pro.leagues_used)
+        self.assertEqual(pro.sample(), {"professional_sample": {
+            "leagues": ["LCK", "LPL"], "last_match_at": "2026-03-01T00:00:00+00:00",
+            "incomplete_records": True,
+        }})
+
     def test_rejected_player_does_not_claim_slot_or_mark_coverage_partial(self):
         bad = dict(self.player, participantid="", champion="Jax", result="0", datacompleteness="partial")
         self.assertEqual(self.set_rows(bad, self.player), 1)

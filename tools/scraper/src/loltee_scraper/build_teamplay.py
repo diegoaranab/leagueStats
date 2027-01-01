@@ -196,6 +196,15 @@ def is_teamplay_eligible(champion: Dict[str, Any]) -> bool:
     return pro_pick_count > 0 and (pro_pick_count + pro_ban_count) >= 5
 
 
+def solo_inputs(states: dict) -> dict:
+    """Only fresh inputs from this context, ranked season and batch participate."""
+    return {
+        lane: {"acquired_at_utc": item["evidence"]["acquired_at_utc"],
+               "source": item["evidence"]["difficulty_observation"]["source"]}
+        for lane, item in states.items() if item["state"] == "fresh"
+    }
+
+
 def build_teamplay_dataset(
     *,
     solo_dataset: Dict[str, Any],
@@ -301,6 +310,8 @@ def build_teamplay_dataset(
     meta = dict(solo_meta) if isinstance(solo_meta, dict) else {}
     if states:
         del meta["lane_states"]
+        if pro_snapshot.last_match_at is not None:
+            meta["solo_inputs"] = solo_inputs(states)
         meta["empty_lanes"] = {
             lane: "solo_unavailable" if lane in excluded else "no_eligible_pro"
             for lane, rows in teamplay_data.items() if not rows
@@ -322,6 +333,7 @@ def build_teamplay_dataset(
             "leagues_used": list(pro_snapshot.leagues_used),
             "patches_used": list(pro_snapshot.patches_used),
             "total_games_filtered": pro_snapshot.total_games_filtered,
+            **pro_snapshot.sample(),
             "is_partial": bool(solo_meta.get("is_partial")) or pro_snapshot.is_partial,
             "failed_lanes": excluded if states else list(solo_meta.get("failed_lanes", [])),
             "warnings": list(dict.fromkeys(combined_warnings)),

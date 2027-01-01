@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from .build_teamplay import (
     ORACLE_METADATA_FIELDS, TEAMPLAY_RANK_MODE, TEAMPLAY_SCORE_FORMULA, TEAMPLAY_PRO_SCORE_FORMULA,
     TEAMPLAY_BAN_SCORE_FORMULA, TEAMPLAY_BAN_SCORE_METHOD, TEAMPLAY_ELIGIBILITY_RULE,
-    compute_solo_strength_score, teamplay_ban_sort_key,
+    compute_solo_strength_score, solo_inputs, teamplay_ban_sort_key,
 )
 from .data_io import count_champions
 from .oracle_season import ACTIVE_SEASON, DRIVE_FILES
@@ -87,8 +87,23 @@ def validate_declaration(team: dict, solo: dict, lanes: list[str], *, previous=F
                     and type(meta["total_games_filtered"]) is int and meta["total_games_filtered"] > 0,
                     "Contradictory professional coverage")
             keys.update(COVERAGE)
+            if "professional_sample" in meta:
+                sample = meta["professional_sample"]
+                require(isinstance(sample, dict) and set(sample) == {"last_match_at", "leagues", "incomplete_records"}
+                        and type(sample["incomplete_records"]) is bool and strings(sample["leagues"])
+                        and sample["leagues"] and sample["leagues"] == sorted(set(sample["leagues"]))
+                        and set(sample["leagues"]) <= set(meta["leagues_used"]), "Invalid competitive sample")
+                latest = utc(sample["last_match_at"])
+                require(latest.year == meta["oracle_season"] and latest <= utc(meta["oracle_last_match_at"]),
+                        "Invalid competitive sample date")
+                keys.add("professional_sample")
     if state == AVAILABLE:
         require(any(data.values()), "Available Teamplay requires recommendations")
+        if "professional_sample" in meta or "solo_inputs" in meta:
+            require("professional_sample" in meta and meta.get("solo_inputs") == solo_inputs(solo["meta"]["lane_states"]),
+                    "Inconsistent Solo inputs")
+            require(meta["is_partial"] == (solo["meta"]["is_partial"] or meta["professional_sample"]["incomplete_records"]),
+                    "Inconsistent partial coverage")
     else:
         require(set(meta) == keys and data == {lane: [] for lane in lanes}
                 and meta["is_partial"] is False and meta["warnings"] == [] and meta["failed_lanes"] == [],

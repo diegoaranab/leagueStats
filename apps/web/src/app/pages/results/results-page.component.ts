@@ -1,5 +1,5 @@
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { CommonModule, formatDate, ViewportScroller } from '@angular/common';
+import { CommonModule, ViewportScroller } from '@angular/common';
 import { Component, DestroyRef, OnInit, inject, ChangeDetectionStrategy, afterNextRender, ElementRef, Injector } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, NavigationStart, Router, RouterLink, Scroll } from '@angular/router';
@@ -38,6 +38,7 @@ import {
   WindowKey,
 } from '../../core/models/tierlist.model';
 import { readResultsQuery } from '../../core/models/results-query';
+import { exactUtc, roleEvidence, RoleEvidence, validDifficulty } from '../../core/utils/role-evidence';
 import { presentation } from '../../core/utils/teamplay-recovery';
 import { TierlistService } from '../../core/services/tierlist.service';
 import {
@@ -85,6 +86,11 @@ export class ResultsPageComponent implements OnInit {
   private historyPosition: [number, number] | null = null;
   private datasetRendered = false;
 
+  readonly exactUtc = exactUtc;
+  evidence?: RoleEvidence;
+  private auxiliary?: TierlistDataset;
+  private auxiliaryRequest?: Subscription;
+  invalidResponse = false;
   competitiveMessage = '';
   requestState: 'competitive' | 'loading' | 'success' | 'unavailable' | 'failure' = 'loading';
   showSpinner = false;
@@ -142,6 +148,7 @@ export class ResultsPageComponent implements OnInit {
     this.destroyRef.onDestroy(() => {
       this.requestId++;
       this.request?.unsubscribe();
+      this.auxiliaryRequest?.unsubscribe();
       clearTimeout(this.spinnerTimer);
       this.stopRetryFocusTracking();
     });
@@ -271,7 +278,7 @@ export class ResultsPageComponent implements OnInit {
   }
 
   trackByChampion(_index: number, champion: Champion): string {
-    return champion.name;
+    return this.query.lane + ':' + champion.name;
   }
 
   jumpToCanonical(): void {
@@ -288,20 +295,32 @@ export class ResultsPageComponent implements OnInit {
     return this.banPriorities.get(champion.name) ?? null;
   }
 
-  get origin() {
-    const recovery = this.dataset?.recovery;
-    const index = recovery?.display[this.query.lane];
-    return index === undefined ? undefined : recovery?.sources[index];
+  get origin() { return this.evidence?.origin; }
+  get datasetMeta() { return this.evidence?.meta; }
+  get teamReason() { return this.evidence?.teamReason; }
+  get laneState() { return this.evidence?.laneState; }
+  get historicalDate() { return this.evidence?.historicalDate ?? ''; }
+  get recoveryNote() { return this.evidence?.recoveryNote ?? ''; }
+
+  onEvidenceToggle(details: HTMLDetailsElement): void {
+    if (details.open) this.loadSoloEvidence();
   }
 
-  get datasetMeta() {
-    return this.origin?.team.meta ?? this.dataset?.meta ?? null;
-  }
-
-  get teamReason() {
-    const current = this.dataset?.meta;
-    if (this.query.mode !== 'teamplay' || !current?.availability) return null;
-    return current.availability.reason ?? current.empty_lanes?.[this.query.lane] ?? null;
+  private loadSoloEvidence(): void {
+    if (!this.evidence?.needsSolo || this.auxiliaryRequest) return;
+    const { region, tier, window } = this.query;
+    const requestId = this.requestId;
+    this.auxiliaryRequest = this.tierlistService.getDataset(region, tier, window)
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe({
+        next: (solo) => {
+          if (requestId !== this.requestId || !this.dataset) return;
+          this.auxiliary = solo;
+          this.evidence = roleEvidence(this.dataset, this.query.lane, this.query.mode, solo);
+        },
+        // The verified ranking remains usable without supplementary dates.
+        error: () => {},
+      });
   }
 
   get hasTeamPicks(): boolean {
@@ -317,46 +336,11 @@ export class ResultsPageComponent implements OnInit {
     return new Set(origins).size === 1 ? 'coherent' : 'mixed';
   }
 
-  get attemptAt() {
-    return this.dataset?.meta.generated_at_utc;
-  }
-
-  get laneState() {
-    return this.datasetMeta?.lane_states?.[this.query.lane];
-  }
-  get historicalDate(): string {
-    const original = this.origin?.team.meta;
-    if (original) {
-      const date = formatDate(original.generated_at_utc, 'MMM d, y', 'en-US', 'UTC');
-      return original.ranked_season === this.dataset?.meta.ranked_season ? date :
-        date + ' (Season ' + original.ranked_season + ')';
-    }
-    const lane = this.laneState;
-    if (lane?.state !== 'historical' || !lane.evidence) return '';
-    const { acquired_at_utc, ranked_season } = lane.evidence;
-    const date = formatDate(acquired_at_utc, 'MMM d, y', 'en-US', 'UTC');
-    return ranked_season === this.datasetMeta?.ranked_season ? date : date + ' (Season ' + ranked_season + ')';
-  }
-  get recoveryNote(): string {
-    switch (this.teamReason) {
-      case 'solo_unavailable': return 'Current Solo data is missing for this role.';
-      case 'no_eligible_pro': return 'No picks have enough pro evidence for this role.';
-      case 'insufficient_professional_evidence': return 'There isn’t enough recent pro data.';
-      case 'teamplay_generation_failed': return 'We couldn’t update Flex / Clash picks.';
-      case 'oracle_unavailable': return this.dataset?.meta.ranked_season !== this.dataset?.meta.oracle_season
-        ? 'Ranked and pro seasons don’t match.' : 'The professional source is unavailable.';
-    }
-    switch (this.laneState?.reason) {
-      case 'no_eligible': return 'No current picks qualify.';
-      case 'insufficient_source': return 'There isn’t enough recent ladder data.';
-      default: return 'We couldn’t load the latest data.';
-    }
-  }
   get warnings(): string[] { return this.datasetMeta?.warnings ?? []; }
   get failedLanes(): Lane[] { return this.datasetMeta?.failed_lanes ?? []; }
   get missingLanes(): Lane[] { return this.dataset ? this.laneOrder.filter(lane => !Array.isArray(this.dataset?.data[lane])) : []; }
   get hasDatasetWarning(): boolean {
-    if (this.teamReason) return true;
+    if (this.teamReason || this.evidence?.transition || this.evidence?.limited) return true;
     if (this.laneState) return this.laneState.state !== 'fresh';
     return Boolean(this.datasetMeta?.is_partial || this.failedLanes.length || this.missingLanes.length ||
       this.warnings.some((warning) => /only had .* patch|datacompleteness|source dataset is partial/i.test(warning)));
@@ -372,7 +356,7 @@ export class ResultsPageComponent implements OnInit {
     const notes: string[] = [];
     if (this.failedLanes.length || this.warnings.some(w => /solo source dataset is partial/i.test(w))) notes.push('Ladder coverage is limited.');
     if (this.missingLanes.length) notes.push('Some lanes are unavailable.');
-    if (this.warnings.some(w => /only had .* patch|datacompleteness/i.test(w))) notes.push('Professional coverage is limited.');
+    if (this.evidence?.limited) notes.push('Professional coverage is limited.');
     if (!notes.length && this.datasetMeta?.is_partial) notes.push('Some underlying data is partial.');
     return notes.join(' ');
   }
@@ -390,7 +374,7 @@ export class ResultsPageComponent implements OnInit {
       case 'unavailable': return 'Dataset unavailable';
       case 'failure': return 'Request failed';
       case 'success': {
-        if (this.teamReason && !this.origin) return this.qualityMessage;
+        if (this.teamReason && !this.origin) return this.laneLabels[this.query.lane] + '. ' + this.qualityMessage;
         if (this.origin || this.laneState && this.laneState.state !== 'fresh') {
           const filtered = this.laneAvailability === 'filtered' ? ' No matching picks.' : '';
           return `${this.laneLabels[this.query.lane]}. ${this.qualityMessage}. ${this.recoveryNote}${filtered}`;
@@ -402,7 +386,9 @@ export class ResultsPageComponent implements OnInit {
             ? 'No matching picks. Selected lane has partial results.'
             : 'No matching picks';
         }
-        const count = `${this.champions.length} ${this.champions.length === 1 ? 'pick' : 'picks'} available`;
+        const context = this.evidence?.ranked ? this.laneLabels[this.query.lane] + '. ' : '';
+        const count = `${context}${this.champions.length} ${this.champions.length === 1 ? 'pick' : 'picks'} available`;
+        if (this.evidence?.windowNote) return count + '. ' + this.evidence.windowNote;
         return this.hasDatasetWarning
           ? `${count}. Limited data coverage.`
           : this.warnings.length || this.datasetMeta?.is_partial === undefined
@@ -430,6 +416,11 @@ export class ResultsPageComponent implements OnInit {
     this.datasetRendered = false;
     this.datasetKey = nextKey;
     this.dataset = null;
+    this.evidence = undefined;
+    this.auxiliaryRequest?.unsubscribe();
+    this.auxiliaryRequest = undefined;
+    this.auxiliary = undefined;
+    this.invalidResponse = false;
     this.competitiveMessage = '';
     this.champions = [];
     this.spotlightChampion = null;
@@ -451,12 +442,14 @@ export class ResultsPageComponent implements OnInit {
       next: (dataset) => {
         if (requestId !== this.requestId) return;
         if (!this.isValidDataset(dataset)) {
+          this.invalidResponse = true;
           this.finishWithoutRanking('failure');
           return;
         }
         clearTimeout(this.spinnerTimer);
         const availability = dataset.meta.availability;
         if (availability && availability.state !== 'available' && !Object.keys(dataset.recovery?.display ?? {}).length) {
+          this.evidence = roleEvidence(dataset, this.query.lane, this.query.mode);
           this.competitiveMessage = availability.state === 'insufficient_data'
             ? 'There isn’t enough competitive data for recommendations yet.'
             : availability.reason === 'teamplay_generation_failed'
@@ -491,6 +484,7 @@ export class ResultsPageComponent implements OnInit {
       },
       error: (error: unknown) => {
         if (requestId !== this.requestId) return;
+        this.invalidResponse = !(error instanceof HttpErrorResponse) || error.status === 200;
         this.finishWithoutRanking(error instanceof HttpErrorResponse && (error.status === 404 || error.status === 410) ? 'unavailable' : 'failure');
       },
     });
@@ -503,8 +497,17 @@ export class ResultsPageComponent implements OnInit {
     if (meta.generated_at_utc && (typeof meta.generated_at_utc !== 'string' || !Number.isFinite(Date.parse(meta.generated_at_utc)))) return false;
     if (meta.warnings != null && (!Array.isArray(meta.warnings) || meta.warnings.some(w => typeof w !== 'string'))) return false;
     if (meta.failed_lanes != null && (!Array.isArray(meta.failed_lanes) || meta.failed_lanes.some(lane => !this.laneOrder.includes(lane)))) return false;
-    if (meta.leagues_used != null && !Array.isArray(meta.leagues_used)) return false;
-    if (meta.patches_used != null && !Array.isArray(meta.patches_used)) return false;
+    for (const values of [meta.leagues_used, meta.patches_used]) {
+      if (values != null && (!Array.isArray(values) || values.some(value => typeof value !== 'string'))) return false;
+    }
+    for (const stamp of [meta.oracle_downloaded_at, meta.oracle_selected_at, meta.oracle_last_match_at]) {
+      if (stamp != null && (typeof stamp !== 'string' || !Number.isFinite(Date.parse(stamp)))) return false;
+    }
+    if (meta.mode && meta.mode !== this.query.mode) return false;
+    if (this.query.mode === 'solo' && (meta.professional_sample || meta.solo_inputs)) return false;
+    if (meta.difficulty_observation && (meta.region !== this.query.region || meta.tier !== this.query.tier ||
+        meta.window !== this.query.window || !meta.difficulty_observation.batch ||
+        !['fresh', 'transition', 'mixed'].includes(meta.difficulty_observation.source))) return false;
     if (meta.availability !== undefined) {
       const value = meta.availability;
       if (this.query.mode !== 'teamplay' || meta.mode !== 'teamplay' || !value || Object.keys(value).length !== 2 || meta.lane_states !== undefined ||
@@ -520,7 +523,8 @@ export class ResultsPageComponent implements OnInit {
           ? value.reason === 'insufficient_professional_evidence'
           : value.state === 'unavailable' &&
             (value.reason === 'oracle_unavailable' || value.reason === 'teamplay_generation_failed');
-        return validReason && !hasPicks && meta.is_partial === false && meta.failed_lanes?.length === 0 &&
+        return validReason && (value.reason === 'oracle_unavailable' || meta.ranked_season === meta.oracle_season) &&
+          !hasPicks && meta.is_partial === false && meta.failed_lanes?.length === 0 &&
           meta.warnings?.length === 0 && !meta.rank_mode && !meta.score_formula && !meta.empty_lanes &&
           !meta.teamplay_ban_score_method && (value.reason !== 'oracle_unavailable' ||
             (!meta.patches_used && !meta.oracle_source && meta.total_games_filtered === undefined));
@@ -542,14 +546,22 @@ export class ResultsPageComponent implements OnInit {
               evidence.ranked_season > meta.ranked_season || !Array.isArray(evidence.warnings) ||
               evidence.warnings.some(warning => typeof warning !== 'string') ||
               typeof evidence.acquired_at_utc !== 'string' || !/(Z|\+00:00)$/.test(evidence.acquired_at_utc) ||
-              !Number.isFinite(Date.parse(evidence.acquired_at_utc)) ||
+              !(Date.parse(evidence.acquired_at_utc) <= Date.parse(meta.generated_at_utc)) ||
+              (evidence.difficulty_observation && (
+                !['fresh', 'transition'].includes(evidence.difficulty_observation.source) ||
+                evidence.difficulty_observation.date !== evidence.acquired_at_utc.slice(0, 10) ||
+                !evidence.difficulty_observation.batch || (item.state === 'fresh' &&
+                  evidence.difficulty_observation.batch !== meta.difficulty_observation?.batch))) ||
               (item.state === 'fresh' && evidence.ranked_season !== meta.ranked_season)) return false;
         } else if (item.state !== (insufficient ? 'insufficient_data' : 'unavailable') || rows.length || item.evidence !== null) return false;
       }
     }
     return this.laneOrder.every(lane => {
       const champions = dataset.data[lane];
-      return champions == null || (Array.isArray(champions) && champions.every(champion => champion && typeof champion === 'object' && typeof champion.name === 'string'));
+      return champions == null || (Array.isArray(champions) && champions.every(champion =>
+        champion && typeof champion === 'object' && typeof champion.name === 'string' &&
+        (!meta.difficulty_observation || (champion.lane === lane &&
+          validDifficulty(champion, meta.difficulty_history_min_samples)))));
     });
   }
 
@@ -591,6 +603,11 @@ export class ResultsPageComponent implements OnInit {
       return;
     }
 
+    if (this.evidence?.lane !== this.query.lane) {
+      this.easyClashLineupExpanded = false;
+      this.evidence = roleEvidence(this.dataset, this.query.lane, this.query.mode, this.auxiliary);
+      if (this.element.nativeElement.querySelector('.data-details[open]')) this.loadSoloEvidence();
+    }
     const laneChampions = this.dataset.data[this.query.lane] ?? [];
     this.selectSpotlight(laneChampions);
     const rankedBans = this.query.mode === 'solo'

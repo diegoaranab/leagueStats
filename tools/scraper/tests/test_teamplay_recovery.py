@@ -20,7 +20,7 @@ from loltee_scraper.oracle_teamplay import load_oracle_teamplay_snapshot
 from loltee_scraper.solo_snapshot import digest
 from loltee_scraper.teamplay_availability import AVAILABLE, NO_SOURCE, NO_EVIDENCE, BUILD_FAILED
 from loltee_scraper.teamplay_history import ancestors, previous_matrix
-from loltee_scraper.teamplay_snapshot import candidates, protect, resolve, seal, validate_snapshot
+from loltee_scraper.teamplay_snapshot import candidates, protect, resolve, seal, summary, validate_snapshot
 from snapshot_fixtures import solo, solo_artifact
 from test_oracle_download import write_csv
 from test_pages_data_recovery import FakeOpener, load_recovery_module
@@ -78,6 +78,49 @@ class TeamplayRecoveryTests(unittest.TestCase):
 
     def make(self, day, **kwargs):
         return generate(self.root, day, **kwargs)
+
+    def test_legacy_v1_and_new_origins_survive_repeated_recovery(self):
+        live = self.make(3)
+        team, pool = read_json(live / TEAM), read_json(live / PATH)
+        self.assertEqual(team["meta"].pop("professional_sample")["leagues"], ["LCS"])
+        self.assertEqual(team["meta"].pop("solo_inputs")["top"], {
+            "acquired_at_utc": pool["meta"]["lane_states"]["top"]["evidence"]["acquired_at_utc"],
+            "source": "fresh"})
+        # Reproduce the pre-extension v1 manifest once. Subsequent publications
+        # must carry the old seals without even adding null properties.
+        manifest = read_json(live / "manifest.json")
+        manifest["datasets"][-1].update(sha256=digest(team), recovery=summary(team, pool))
+        write_json(live / TEAM, team)
+        write_json(live / "manifest.json", manifest)
+        previous_matrix(live, {PATH: pool})
+        partial = self.make(4, prior=live, no_pro=["bottom"])
+        down = self.make(5, prior=partial, failure=NO_SOURCE)
+        repeat = self.make(6, prior=down, failure=NO_SOURCE)
+        ext = read_json(down / TEAM)["recovery"]
+        self.assertEqual(ext, read_json(repeat / TEAM)["recovery"])
+        self.assertEqual(ext["display"], dict.fromkeys(LANES, 1))
+        self.assertEqual(ext["sources"][1]["origin"], manifest["datasets"][-1]["recovery"]["current"])
+        self.assertEqual(ext["sources"][1]["team"]["meta"], team["meta"])
+        self.assertIn("professional_sample", ext["sources"][0]["team"]["meta"])
+        restored = self.make(7, prior=repeat)
+        self.assertFalse(read_json(restored / TEAM)["recovery"]["sources"])
+        previous_matrix(live, {PATH: pool})
+
+    def test_resealed_hidden_sample_or_solo_contradictions_fail_closed(self):
+        live = self.make(3)
+        partial = self.make(4, prior=live, no_pro=["bottom"])
+        down = self.make(5, prior=partial, failure=NO_SOURCE)
+        for change in ({"leagues": ["OTHER"]}, {"leagues": ["LCK", "LCK"]},
+                       {"last_match_at": "2026-01-02T00:00:00Z"}, {"incomplete_records": 1},
+                       {"extra": True}, {"solo_inputs": {}}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                team = read_json(down / TEAM)
+                source = team["recovery"]["sources"][0]
+                self.assertNotIn(0, team["recovery"]["display"].values())
+                meta = source["team"]["meta"]
+                (meta if "solo_inputs" in change else meta["professional_sample"]).update(change)
+                source["origin"] = seal(source["team"], source["solo"], source["basis"])
+                validate_snapshot(team, read_json(down / PATH), LANES, previous=True)
 
     def test_cycle_preserves_latest_complete_and_individual_roles(self):
         good = self.make(3)

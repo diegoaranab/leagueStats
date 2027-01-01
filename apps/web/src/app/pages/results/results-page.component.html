@@ -67,6 +67,7 @@
           <app-ranked-icon name="warning"></app-ranked-icon>
           {{ competitiveMessage }}
         </h2>
+        <ng-container [ngTemplateOutlet]="attemptDetails"></ng-container>
         <p>Solo Queue is still available.</p>
         <button type="button" class="plain-action" (click)="viewSolo()">View Solo Queue picks</button>
       </section>
@@ -78,11 +79,14 @@
     }
     @if (requestState === 'failure') {
       <section class="state recovery-state error" aria-label="Request recovery">
-        <p>Recommendations did not load for this context.</p>
+        <p>{{ invalidResponse ? 'The response was invalid for these filters.' : 'Recommendations did not load for this context.' }}</p>
         <button class="recovery-state__action" mat-stroked-button type="button" (click)="retry($event)">Retry</button>
       </section>
     }
 
+    @if ((requestState === 'failure' || requestState === 'unavailable') && query.mode === 'teamplay') {
+      <button type="button" class="plain-action" (click)="viewSolo()">View Solo Queue picks</button>
+    }
     @if (requestState === 'success') {
       @if (query.mode === 'teamplay' ? hasTeamPicks : laneAvailability !== 'unavailable') {
         <div class="quick-jumps">
@@ -99,7 +103,13 @@
             <div>
               <h2 id="picks-heading" tabindex="-1">Ranked picks</h2>
               @if (laneAvailability !== 'unavailable') {
-                <p class="eligible-count">{{ champions.length }} {{ champions.length === 1 ? 'eligible pick' : 'eligible picks' }}</p>
+                <p class="eligible-count">
+                  @if (laneState?.state === 'fresh') {
+                    {{ champions.length }} {{ champions.length === 1 ? 'pick' : 'picks' }} · Ranked {{ evidence?.ranked }} · {{ evidence?.displayDate }}
+                  } @else {
+                    {{ champions.length }} {{ champions.length === 1 ? 'eligible pick' : 'eligible picks' }}
+                  }
+                </p>
               }
             </div>
             <div class="ranking-filters">
@@ -133,6 +143,7 @@
             </p>
           }
           @if (teamReason && !hasTeamPicks) {
+            <ng-container [ngTemplateOutlet]="attemptDetails"></ng-container>
             <button type="button" class="plain-action" (click)="viewSolo()">View Solo Queue picks</button>
           } @else if (laneAvailability === 'filtered') {
             <p class="picks-state-note">
@@ -153,11 +164,16 @@
           } @else if (failedLanes.includes(query.lane)) {
             <p class="quality-note">This lane has partial results.</p>
           }
+          @if (query.mode === 'teamplay' && !hasTeamPicks && !teamReason) {
+            <p>Lineup unavailable because lane data is missing.</p>
+            <button type="button" class="plain-action" (click)="viewSolo()">View Solo Queue picks</button>
+          }
           <ol class="picks-list" aria-label="Champions in selected sort order">
             @for (champion of champions; track trackByChampion($index, champion)) {
               <li>
                 <app-champion-card
                   [champion]="champion"
+                  [minSamples]="evidence?.minSamples"
                   [mode]="query.mode"
                   [lane]="query.lane"
                   [sort]="query.sort"
@@ -169,16 +185,14 @@
           </ol>
         </section>
 
-        @if (query.mode === 'teamplay' && (hasTeamPicks || !datasetMeta?.availability)) {
+        @if (query.mode === 'teamplay' && hasTeamPicks) {
           <aside class="draft side-rail" aria-labelledby="draft-heading">
             @let coverage = lineupCoverage;
             <h2 id="draft-heading" tabindex="-1">Draft</h2>
             @if (origin) {
               <p class="draft-date">Historical {{ coverage === 'coherent' ? 'draft' : 'bans' }} from {{ historicalDate }}</p>
             }
-            @if (hasTeamPicks) {
-              <app-recommended-bans class="teamplay" [champions]="recommendedBans" [mode]="query.mode" [lane]="query.lane" [difficultyFiltered]="difficultyFilter !== 'all'"></app-recommended-bans>
-            }
+            <app-recommended-bans class="teamplay" [champions]="recommendedBans" [mode]="query.mode" [lane]="query.lane" [difficultyFiltered]="difficultyFilter !== 'all'"></app-recommended-bans>
             @if (coverage === 'missing') {
               <p>Lineup unavailable because lane data is missing.</p>
             } @else if (coverage === 'mixed') {
@@ -207,51 +221,119 @@
   </mat-drawer-content>
 </mat-drawer-container>
 
+<ng-template #attemptDetails>
+  @if (evidence; as info) {
+    <div class="attempt">
+      @if (info.mismatch) {
+        <p>Ranked {{ info.attempt.ranked_season }} and Oracle {{ info.attempt.oracle_season }} cannot be combined. A new ranking needs matching seasons.</p>
+      } @else if (info.attempt.ranked_season) {
+        <p>Ranked {{ info.attempt.ranked_season }} @if (info.attempt.oracle_season) { · Oracle {{ info.attempt.oracle_season }} }</p>
+      }
+      <p>Latest attempt {{ exactUtc(info.attempt.generated_at_utc) }}</p>
+    </div>
+  }
+</ng-template>
+
 <ng-template #dataDetails>
-  @if (datasetMeta; as meta) {
-    <details class="data-details" [class.data-details--warning]="hasDatasetWarning">
+  @if (evidence; as info) {
+    @let meta = info.meta;
+    <details #details class="data-details" [class.data-details--warning]="hasDatasetWarning"
+      (toggle)="onEvidenceToggle(details)">
       <summary>
-        @if (hasDatasetWarning) {
-          <app-ranked-icon name="warning"></app-ranked-icon>
-          @if (laneState || origin) {
-            <span class="lane-notice">{{ qualityMessage }}
-              <span>{{ recoveryNote }} @if (origin && meta.oracle_source === 'cache') { The original ranking used a verified cache. }</span>
+        @if (hasDatasetWarning) { <app-ranked-icon name="warning"></app-ranked-icon> }
+        @else if (laneState?.state === 'fresh') { <app-ranked-icon name="check"></app-ranked-icon> }
+        @if (info.historical || (laneState && laneState.state !== 'fresh')) {
+          <span class="lane-notice">{{ qualityMessage }}
+            <span>{{ recoveryNote }}
+              @if (origin && meta.oracle_source === 'cache') { Verified cache. }
             </span>
-          } @else { {{ qualityMessage }} }
-        } @else if (laneState?.state === 'fresh' || (meta.generated_at_utc && query.mode === 'solo' && meta.is_partial === false && !warnings.length)) {
-          <app-ranked-icon name="check"></app-ranked-icon>
-          Ladder data updated {{ (laneState?.evidence?.acquired_at_utc ?? meta.generated_at_utc) | date: 'MMMM d' : 'UTC' }}
+            @if (info.historical && query.window === 'current') { Patch at that date. }
+            @if (info.windowNote) { {{ info.windowNote }} }
+            @if (origin && info.coverage) { {{ info.coverage }}. }
+          </span>
+        } @else if (teamReason) {
+          {{ recoveryNote }}
+        } @else if (laneState?.state === 'fresh') {
+          @if (info.transition) { {{ info.windowNote }} }
+          @else { Ladder data updated {{ info.acquired | date: 'MMMM d, y' : 'UTC' }} · Ranked {{ info.ranked }} }
+        } @else if (meta.availability && hasTeamPicks) {
+          <span class="pro-summary">
+            <span>Ranked &amp; Oracle {{ info.ranked }} · {{ info.displayDate }}</span>
+            @if (meta.total_games_filtered) {
+              <span class="sample-count">
+                {{ meta.total_games_filtered }} pro games @if (info.coverage) { · {{ info.coverage }} }
+              </span>
+            }
+            @if (info.windowNote) { <span class="sample-count">{{ info.windowNote }}</span> }
+            @if (meta.oracle_source === 'cache') { <span>Cached professional source</span> }
+          </span>
         } @else {
-          Data details
+          <span>{{ qualityMessage || 'Data details' }}
+            @if (meta.oracle_source === 'cache') { <span>Cached professional source</span> }
+          </span>
         }
-        @if (!origin && meta.oracle_source === 'cache') { <span>Cached professional source</span> }
         <app-ranked-icon name="down" class="data-chevron"></app-ranked-icon>
       </summary>
       <div class="dataset-evidence">
-        @if (meta.source) { <p>Source: {{ meta.source }}</p> }
-        @if (laneState?.evidence; as evidence) {
-          <p>{{ laneLabels[query.lane] }} ladder data from {{ evidence.acquired_at_utc }} (Season {{ evidence.ranked_season }})</p>
-          @if (historicalDate && evidence.warnings.length) {
-            <p>Original source warnings</p>
-            <ul>@for (warning of evidence.warnings; track $index) { <li>{{ warning }}</li> }</ul>
-          }
+        @if (meta.source) { <p class="source-label">Source: {{ meta.source }}</p> }
+        @if (info.ranked) {
+          <p>Ranked {{ info.ranked }} @if (meta.oracle_season) { · Oracle {{ meta.oracle_season }} }</p>
         }
-        @if (origin; as snapshot) {
-          <p>Ranking generated {{ meta.generated_at_utc }} (Season {{ meta.ranked_season }})</p>
-          <p>{{ laneLabels[query.lane] }} ladder data from {{ snapshot.solo.meta.lane_states?.[query.lane]?.evidence?.acquired_at_utc }}</p>
-          @if (query.window === 'current') { <p>Current patch refers to the patch on {{ historicalDate }}.</p> }
-          <p>Professional sample of {{ meta.total_games_filtered }} games. Source selected {{ meta.oracle_selected_at }}</p>
-          <p>Latest attempt {{ attemptAt }}</p>
-          <button type="button" class="plain-action" (click)="viewSolo()">View Solo Queue picks</button>
-        } @else if (meta.generated_at_utc) { <p>Generated: {{ meta.generated_at_utc }}</p> }
+        @if (info.acquired) {
+          <p>{{ laneLabels[query.lane] }} ladder data from {{ exactUtc(info.acquired) }}</p>
+        } @else if (info.needsSolo) {
+          <p>Solo acquisition time unavailable.</p>
+        }
+        @if (info.batch) { <p>Source batch {{ info.batch }}</p> }
+        @if (info.historical && query.window === 'current') {
+          <p>Current patch refers to the patch on {{ historicalDate }}.</p>
+        }
+        @if (info.transition) {
+          <p>This window does not qualify for Difficulty history. A season overlap is possible but unconfirmed.</p>
+        }
+        @if (query.mode === 'teamplay') {
+          @if (hasTeamPicks && meta.generated_at_utc) { <p>Ranking generated {{ exactUtc(meta.generated_at_utc) }}</p> }
+          @if (meta.total_games_filtered) {
+            <p class="source-label">Professional sample</p>
+            <p>{{ meta.total_games_filtered }} games across all champions in the ranking.</p>
+          }
+          @if (meta.patches_used?.length) { <p>Patches: {{ meta.patches_used?.join(', ') }}</p> }
+          @if (info.limitedPatches) { <p>Fewer than three patches were available, so the sample covers a narrower range of play.</p> }
+          @if (info.incomplete) { <p>Some professional records are incomplete.</p> }
+          @if (meta.professional_sample; as sample) {
+            <p>Last match in the sample: {{ exactUtc(sample.last_match_at) }}</p>
+            <p>Leagues represented: {{ sample.leagues.join(', ') }}</p>
+          } @else if (meta.total_games_filtered) {
+            <p>The last included match and represented leagues were not recorded.</p>
+          }
+          @if (meta.oracle_source) {
+            <p class="source-label">Oracle source: {{ meta.oracle_source === 'cache' ? 'verified cache' : meta.oracle_source === 'google-drive-api-oauth' ? 'direct download' : meta.oracle_source }}</p>
+          }
+          @if (meta.leagues_used?.length) { <p>Configured leagues: {{ meta.leagues_used?.join(', ') }}</p> }
+          @if (meta.oracle_downloaded_at) { <p>Oracle downloaded: {{ exactUtc(meta.oracle_downloaded_at) }}</p> }
+          @if (meta.oracle_selected_at) { <p>Source selected {{ exactUtc(meta.oracle_selected_at) }}</p> }
+          @if (meta.oracle_last_match_at) {
+            <p>Full file before league and patch filters</p>
+            <p>Latest professional match: {{ exactUtc(meta.oracle_last_match_at) }}</p>
+          }
+        } @else if (meta.generated_at_utc && !info.historical) {
+          <p>File generated {{ exactUtc(meta.generated_at_utc) }}</p>
+        }
+        @if (info.historical || (laneState && !laneState.evidence)) {
+          <p class="source-label">Latest update</p>
+          <ng-container [ngTemplateOutlet]="attemptDetails"></ng-container>
+        }
+        @if (origin) { <button type="button" class="plain-action" (click)="viewSolo()">View Solo Queue picks</button> }
+        @if (laneState?.evidence?.warnings?.length) {
+          <p>Original source warnings</p>
+          <ul>@for (warning of laneState?.evidence?.warnings; track $index) { <li>{{ warning }}</li> }</ul>
+        }
         @if (failedLanes.length) { <p>Affected lanes: {{ failedLanes.join(', ') }}</p> }
         @if (missingLanes.length) { <p>Unavailable lanes: {{ missingLanes.join(', ') }}</p> }
-        @if (meta.leagues_used?.length) { <p>Professional leagues: {{ meta.leagues_used?.join(', ') }}</p> }
-        @if (meta.patches_used?.length) { <p>Patches: {{ meta.patches_used?.join(', ') }}</p> }
-        @if (meta.oracle_last_match_at) { <p>Latest professional match: {{ meta.oracle_last_match_at }}</p> }
-        @if (meta.oracle_source) { <p>Oracle source: {{ meta.oracle_source }}</p> }
-        @if (meta.oracle_downloaded_at) { <p>Oracle downloaded: {{ meta.oracle_downloaded_at }}</p> }
-        @if (warnings.length) { <p>Warnings:</p><ul>@for (warning of warnings; track $index) { <li>{{ warning }}</li> }</ul> }
+        @if (warnings.length) {
+          <p class="source-label">{{ origin ? 'Original ranking warnings' : 'File warnings' }}</p>
+          <ul>@for (warning of warnings; track $index) { <li>{{ warning }}</li> }</ul>
+        }
       </div>
     </details>
   }

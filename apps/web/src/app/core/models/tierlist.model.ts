@@ -42,12 +42,24 @@ export type SortOption = 'tier' | 'win_rate' | 'pick_rate' | 'difficulty' | 'ban
 export type DifficultyTag = 'easy' | 'medium' | 'hard' | null;
 export type DifficultyFilter = DifficultyTag | 'all';
 
+export interface DifficultyObservation {
+  batch: string;
+  date: string;
+  source: 'fresh' | 'transition' | 'mixed';
+}
+
+export interface SoloInput {
+  acquired_at_utc: string;
+  source: 'fresh' | 'transition';
+}
+
 export interface SoloLaneState {
   state: 'fresh' | 'historical' | 'insufficient_data' | 'unavailable';
   reason: string | null;
   evidence: {
     acquired_at_utc: string;
     ranked_season: number;
+    difficulty_observation?: DifficultyObservation;
     warnings: string[];
   } | null;
 }
@@ -62,7 +74,13 @@ export interface TierlistMeta {
   availability?: TeamplayAvailability;
   oracle_season?: number;
   empty_lanes?: Partial<Record<Lane, 'solo_unavailable' | 'no_eligible_pro'>>;
-  difficulty_observation?: { batch: string; date: string; source: string };
+  difficulty_observation?: DifficultyObservation;
+  solo_inputs?: Partial<Record<Lane, SoloInput>>;
+  professional_sample?: {
+    last_match_at: string;
+    leagues: string[];
+    incomplete_records: boolean;
+  };
   ranked_season?: number;
   lane_states?: Record<Lane, SoloLaneState>;
   source?: string;

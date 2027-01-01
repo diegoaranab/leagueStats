@@ -63,5 +63,8 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
 
+      - name: Check role evidence and UTC dates
+        run: node --experimental-strip-types --test tests/role-evidence.test.mjs
+
       - name: Build Angular app
         run: npm run build -- --configuration production --base-href /

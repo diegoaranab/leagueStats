@@ -18,12 +18,19 @@
 - Scheduled production generation and GitHub Pages deployment at 00:23 and 12:23 UTC
 - PR validation CI with offline Python tests, compile validation, and Angular production build
 
-## Phase 4 candidate · publication pending
+## Phase 4 published
 
-- [Teamplay recovery](TEAMPLAY_RECOVERY.md) keeps a validated complete draft
-  and per-role reserves for missing evidence. Visual acceptance, independent
-  review and production validation remain separate gates.
-- Both active seasons remain 2026. Season activation requires separate review.
+- [PR #63](https://github.com/diegoaranab/leagueStats/pull/63) delivered
+  [Teamplay recovery](TEAMPLAY_RECOVERY.md) and the missing-role Draft fix.
+  Accepted HEAD `f38383280f6a78d436a1fc81785e2dbbe8074a47` merged as
+  `9e240e3c32e87a84b761a56de02ee7e66eeeb41b` and reached
+  [Pages run 52957978000](https://github.com/diegoaranab/leagueStats/actions/runs/52957978000).
+
+## Phase 5 candidate · visual acceptance pending
+
+- [Results evidence](RESULTS_EVIDENCE.md) identifies original clocks and
+  seasons, competitive coverage and daily Difficulty history for the selected role.
+- Ranked and Oracle remain on 2026. Activation requires a separate decision.
 
 ## Near-term technical priorities
 

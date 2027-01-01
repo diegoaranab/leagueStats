@@ -73,7 +73,8 @@ def check_scores(team, solo, basis):
     if meta.get("availability") != AVAILABLE:
         require(basis is None, "Declaration contains scoring inputs")
         return
-    require(set(meta) == (set(solo["meta"]) - {"lane_states"}) | {
+    provenance = {"professional_sample", "solo_inputs"} if "professional_sample" in meta else set()
+    require(set(meta) == (set(solo["meta"]) - {"lane_states"}) | provenance | {
         "mode", "oracle_season", "availability", "empty_lanes", "inclusion_mode",
         "excluded_low_evidence_count", "excluded_zero_pro_count", "score_formula",
         "pro_score_formula", "ban_credit_mode", "teamplay_ban_score_method",

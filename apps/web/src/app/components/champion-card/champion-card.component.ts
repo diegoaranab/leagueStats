@@ -3,6 +3,7 @@ import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RankedIconComponent } from '../ranked-icon/ranked-icon.component';
 
 import { LANE_LABELS, ProductMode } from '../../core/models/selection.model';
+import { difficultyExplanation } from '../../core/utils/role-evidence';
 import { Champion, Lane, SortOption } from '../../core/models/tierlist.model';
 
 @Component({
@@ -21,6 +22,8 @@ export class ChampionCardComponent {
   @Input() mode: ProductMode = 'solo';
   @Input() lane: Lane = 'top';
   @Input() canonical = false;
+  @Input() minSamples?: number;
+  readonly difficultyExplanation = difficultyExplanation;
   @Input() sort: SortOption = 'tier';
   @Input() banPriority: number | null = null;
 
